@@ -3,448 +3,683 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta name="theme-color" content="#0a0a14">
+    <meta name="theme-color" content="#0b0816">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon.png">
-    <title>Neon Hard Mode</title>
+    <title>GTA Core: Coast 80</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* --- NEON HARD MODE PALET (Iets roder/agressiever) --- */
-            --bg-dark: #050505;
-            --bg-grad: linear-gradient(135deg, #050000, #120000, #0a0a14); 
-            
-            --neon-blue: #00f3ff;   /* XP */
-            --neon-green: #0aff00;  /* Success */
-            --neon-pink: #ff0055;   /* Accents (Rodere tint voor Hard Mode) */
-            --neon-gold: #ffd700;   /* Ranks */
-            
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: 1px solid rgba(255, 255, 255, 0.08);
-            --radius: 24px; --text: #ffffff; --text-mute: #999;
+            /* --- DEFAULT: GTA VI VICE CITY COAST NEON --- */
+            --bg-dark: #090612;
+            --bg-grad: radial-gradient(circle at top right, #2b0a3d 0%, #0d081d 45%, #06060b 100%);
+            --panel-bg: rgba(14, 10, 26, 0.88);
+            --panel-border: rgba(255, 46, 147, 0.45);
+            --accent-primary: #ff2e93;   /* Vice Pink */
+            --accent-secondary: #00f0ff; /* Coast Cyan */
+            --accent-health: #38e54d;    /* GTA Health Green */
+            --accent-gold: #ffc83d;      /* Mission Gold */
+            --accent-danger: #ff3b30;    /* Wasted Red */
+            --text: #ffffff;
+            --text-mute: #a9a4bd;
+            --font-display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+            --font-ui: 'Oswald', 'Segoe UI', Roboto, sans-serif;
         }
+
+        /* --- ALTERNATIEF THEMA: GTA V LOS SANTOS --- */
+        body.theme-ls {
+            --bg-dark: #0a0c0a;
+            --bg-grad: linear-gradient(160deg, #101611 0%, #090b09 60%, #050505 100%);
+            --panel-bg: rgba(15, 18, 15, 0.92);
+            --panel-border: rgba(76, 175, 80, 0.5);
+            --accent-primary: #4caf50;   /* Money Green */
+            --accent-secondary: #4fc3f7; /* Armor Blue */
+            --accent-health: #56c95b;
+            --accent-gold: #f0b90b;
+            --accent-danger: #e53935;
+            --text-mute: #9da89f;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
         body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background: var(--bg-grad); background-attachment: fixed; 
-            color: var(--text); margin: 0; padding: 0; min-height: 100vh;
-            overflow-x: hidden; user-select: none;
+            font-family: var(--font-ui);
+            background: var(--bg-grad);
+            background-attachment: fixed;
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            letter-spacing: 0.4px;
         }
-        .screen { display: none; flex-direction: column; min-height: 100vh; padding: 20px; padding-bottom: 140px; box-sizing: border-box; }
+
+        /* Subtiele GTA scanlines op achtergrond */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.018) 0px,
+                rgba(255, 255, 255, 0.018) 1px,
+                transparent 1px,
+                transparent 4px
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 16px 16px 120px 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
         .screen.active { display: flex; }
 
-        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        h1 { font-size: 1.5rem; margin: 0; font-weight: 800; letter-spacing: 1px; text-shadow: 2px 2px 0px var(--neon-pink), -1px -1px 10px var(--neon-blue); }
-        
-        /* LEVEL UI */
-        .level-container { margin-bottom: 25px; text-align: center; }
-        .rank-symbol { font-size: 3.5rem; margin-bottom: 5px; display: inline-block; filter: drop-shadow(0 0 10px var(--neon-gold)); animation: float 3s ease-in-out infinite; }
-        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
-        .level-title { font-size: 1.2rem; font-weight: bold; color: var(--neon-gold); letter-spacing: 2px; }
-        .xp-track { width: 100%; height: 12px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; position: relative; }
-        .xp-fill { height: 100%; background: var(--neon-blue); width: 0%; box-shadow: 0 0 10px var(--neon-blue); transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
-        
-        .glass-panel { background: var(--glass-bg); backdrop-filter: blur(10px); border: var(--glass-border); border-radius: var(--radius); padding: 25px; margin-bottom: 25px; position: relative; overflow: hidden; }
-        .panel-blue::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background: var(--neon-blue); box-shadow: 0 0 10px var(--neon-blue); }
-        .panel-pink::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background: var(--neon-pink); box-shadow: 0 0 10px var(--neon-pink); }
+        /* HEADER & WANTED STARS */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            border-bottom: 2px solid var(--accent-primary);
+            padding-bottom: 10px;
+        }
+        .brand-wrap { display: flex; flex-direction: column; }
+        h1 {
+            font-family: var(--font-display);
+            font-size: 2.1rem;
+            line-height: 0.95;
+            margin: 0;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 3px 3px 0px #000, -1px -1px 0px var(--accent-primary);
+        }
+        .brand-sub {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            color: var(--accent-secondary);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        .header-actions { display: flex; gap: 8px; align-items: center; }
 
-        .btn-icon { background: rgba(255,255,255,0.05); border: var(--glass-border); color: var(--text); border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; }
-        .week-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .week-title { font-weight: 800; font-size: 1.4rem; text-align: center; }
-        .tracker-container { display: flex; justify-content: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
-        .check-circle { width: 35px; height: 35px; border-radius: 50%; background: rgba(255,255,255,0.03); border: 2px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
-        .check-circle.completed { background: var(--neon-green); border: none; color: #000; box-shadow: 0 0 15px var(--neon-green); }
+        .btn-hud {
+            background: rgba(0, 0, 0, 0.65);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            height: 40px;
+            min-width: 40px;
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-ui);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: border-color 0.2s, transform 0.1s;
+        }
+        .btn-hud:active { transform: scale(0.95); }
+        .btn-hud:hover { border-color: var(--accent-secondary); }
 
-        .preview-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .preview-item span:last-child { color: var(--neon-blue); font-weight: 800; }
+        /* WANTED STARS & RANK BAR */
+        .wanted-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            background: rgba(0, 0, 0, 0.7);
+            border-left: 4px solid var(--accent-gold);
+            border-right: 1px solid rgba(255,255,255,0.12);
+        }
+        .rank-info { display: flex; flex-direction: column; }
+        .rank-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            letter-spacing: 1.5px;
+            color: var(--accent-gold);
+            line-height: 1;
+            text-shadow: 2px 2px 0 #000;
+        }
+        .rank-sub { font-size: 0.78rem; color: var(--text-mute); text-transform: uppercase; margin-top: 2px; }
+        .wanted-stars { font-size: 1.35rem; letter-spacing: 3px; }
+        .star { color: rgba(255, 255, 255, 0.16); transition: all 0.3s; }
+        .star.lit {
+            color: #fff;
+            text-shadow: 0 0 10px var(--accent-secondary), 0 0 4px #fff;
+        }
 
-        /* PLAYER */
-        #playerScreen { background: rgba(5, 5, 10, 0.98); text-align: center; justify-content: center; align-items: center; padding-bottom: 20px; z-index: 50; }
-        .player-xp-container { position: absolute; top: 0; left: 0; width: 100%; padding: 15px 20px; box-sizing: border-box; background: rgba(0,0,0,0.6); border-bottom: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
-        .xp-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-        .xp-level-group { display: flex; align-items: center; gap: 10px; }
-        .game-symbol { font-size: 2rem; filter: drop-shadow(0 0 5px var(--neon-gold)); animation: pulseSymbol 2s infinite; }
-        @keyframes pulseSymbol { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
-        
-        .session-timer { position: absolute; top: 90px; width: 100%; text-align: center; font-family: monospace; font-size: 1.5rem; font-weight: bold; color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink); }
-        .timer-circle { width: 220px; height: 220px; border-radius: 50%; border: 4px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; margin: 120px auto 30px auto; font-size: 4.5rem; font-weight: 900; font-variant-numeric: tabular-nums; transition: all 0.5s ease; }
-        
-        .xp-float { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 3rem; font-weight: 900; color: var(--neon-blue); text-shadow: 0 0 20px var(--neon-blue); opacity: 0; pointer-events: none; z-index: 60; }
-        .xp-float.animate { animation: xpUp 1s ease-out forwards; }
-        @keyframes xpUp { 0% { opacity: 0; transform: translate(-50%, 0); } 20% { opacity: 1; transform: translate(-50%, -30px); } 100% { opacity: 0; transform: translate(-50%, -80px); } }
+        /* HUD PROGRESS BARS */
+        .hud-bars-wrap { margin-bottom: 16px; }
+        .hud-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-mute);
+            margin-bottom: 4px;
+        }
+        .hud-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+        .hud-fill-health {
+            height: 100%;
+            background: var(--accent-health);
+            width: 0%;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 10px var(--accent-health);
+        }
+        .hud-fill-armor {
+            height: 100%;
+            background: var(--accent-secondary);
+            width: 0%;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 10px var(--accent-secondary);
+        }
 
-        .state-rest .timer-circle { box-shadow: 0 0 50px var(--neon-pink), inset 0 0 20px var(--neon-pink); color: var(--neon-pink); border-color: var(--neon-pink); }
-        .state-work .timer-circle { box-shadow: 0 0 60px var(--neon-blue), inset 0 0 30px var(--neon-blue); color: var(--neon-blue); border-color: var(--neon-blue); }
-        .state-manual .timer-circle { box-shadow: 0 0 50px var(--neon-green), inset 0 0 20px var(--neon-green); color: var(--neon-green); border-style: dashed; border-color: var(--neon-green); }
+        /* GTA PANELS (HOEKIG & STRAK) */
+        .gta-panel {
+            background: var(--panel-bg);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top: 3px solid var(--accent-primary);
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+        }
+        .gta-panel.panel-cyan { border-top-color: var(--accent-secondary); }
+        .gta-panel.panel-gold { border-top-color: var(--accent-gold); }
 
-        .bottom-action-bar { position: fixed; bottom: 0; left: 0; width: 100%; padding: 25px; background: linear-gradient(to top, #000 80%, transparent); text-align: center; z-index: 100; box-sizing: border-box; }
-        .big-btn { background: var(--neon-blue); color: #000; border: none; width: 100%; max-width: 500px; padding: 20px; font-size: 1.3rem; font-weight: 900; border-radius: 50px; cursor: pointer; box-shadow: 0 0 30px var(--neon-blue); text-transform: uppercase; letter-spacing: 2px; }
+        .week-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .week-meta { text-align: center; flex: 1; }
+        .week-title {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            letter-spacing: 1.5px;
+            line-height: 1;
+            color: #fff;
+        }
+        .mission-name {
+            font-size: 0.82rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 3px;
+        }
+        .rounds-badge {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 2px 10px;
+            background: rgba(0, 0, 0, 0.65);
+            border: 1px solid var(--accent-secondary);
+            color: var(--accent-secondary);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* SESSIE CHECKS */
+        .tracker-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        .mission-slot {
+            width: 44px;
+            height: 36px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--text-mute);
+        }
+        .mission-slot.completed {
+            background: var(--accent-health);
+            border-color: var(--accent-health);
+            color: #000;
+            font-weight: 900;
+            box-shadow: 0 0 12px rgba(56, 229, 77, 0.5);
+        }
+        .tracker-caption {
+            text-align: center;
+            margin-top: 8px;
+            color: var(--text-mute);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* CIRCUIT PREVIEW LIST */
+        .panel-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding-bottom: 8px;
+            margin-bottom: 6px;
+        }
+        .panel-header-row h3 {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            letter-spacing: 1.5px;
+            color: var(--accent-secondary);
+        }
+        .tap-hint { font-size: 0.72rem; color: var(--text-mute); text-transform: uppercase; }
+
+        .preview-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .preview-item:last-child { border-bottom: none; }
+        .preview-item:active { background: rgba(255, 255, 255, 0.08); }
+        .preview-left { display: flex; align-items: center; gap: 8px; }
+        .cat-tag {
+            font-size: 0.62rem;
+            padding: 2px 5px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            border: 1px solid;
+            min-width: 44px;
+            text-align: center;
+        }
+        .cat-CORE { color: var(--accent-health); border-color: var(--accent-health); }
+        .cat-ARMOR { color: var(--accent-secondary); border-color: var(--accent-secondary); }
+        .cat-UPPER { color: var(--accent-gold); border-color: var(--accent-gold); }
+        .preview-name { font-size: 0.96rem; color: #fff; }
+        .preview-val {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+            color: var(--accent-secondary);
+        }
+
+        /* BOTTOM ACTION BAR */
+        .bottom-action-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to top, rgba(0,0,0,0.96) 70%, transparent);
+            display: flex;
+            justify-content: center;
+            z-index: 50;
+        }
+        .big-btn {
+            background: var(--accent-primary);
+            color: #fff;
+            border: 2px solid #fff;
+            width: 100%;
+            max-width: 568px;
+            padding: 15px 20px;
+            font-family: var(--font-display);
+            font-size: 1.7rem;
+            letter-spacing: 2.5px;
+            cursor: pointer;
+            box-shadow: 0 0 22px rgba(255, 46, 147, 0.45);
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0 #000;
+        }
+        body.theme-ls .big-btn { box-shadow: 0 0 22px rgba(76, 175, 80, 0.4); }
         .big-btn:active { transform: scale(0.98); }
-        .action-btn { background: var(--neon-green); box-shadow: 0 0 30px var(--neon-green); color: #000; }
-        .stop-link { color: var(--neon-pink); text-decoration: underline; background: none; border: none; margin-top: 15px; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; }
-
-        /* MODAL */
-        #modalOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); backdrop-filter: blur(5px); z-index: 999; display: none; align-items: center; justify-content: center; }
-        #modalOverlay.show { display: flex; }
-        .modal-content { background: #0f0518; border: 2px solid var(--neon-pink); padding: 40px; border-radius: 30px; text-align: center; max-width: 85%; box-shadow: 0 0 60px var(--neon-pink); }
-        .close-modal-btn { background: transparent; border: 2px solid var(--neon-pink); color: var(--neon-pink); margin-top: 20px; padding: 15px 30px; border-radius: 30px; font-weight:bold; cursor: pointer; box-shadow: 0 0 15px var(--neon-pink); text-transform: uppercase; }
-
-        /* STATS */
-        #statsScreen { background: #050505; z-index: 100; }
-        .grand-total-box { background: rgba(255,255,255,0.05); border: 1px solid var(--neon-pink); padding: 20px; border-radius: var(--radius); margin-bottom: 20px; box-shadow: 0 0 30px rgba(255, 0, 255, 0.2); color: #fff; }
-        .stats-detail-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem; }
-    </style>
-</head>
-<body>
-
-    <div id="dashboardScreen" class="screen active">
-        <header>
-            <h1>NEON CORE</h1>
-            <button class="btn-icon" onclick="showStats()">📊</button>
-        </header>
-
-        <div class="level-container">
-            <div class="rank-symbol" id="dashSymbol">🌱</div>
-            <div class="level-title" id="dashLevelTitle">LEVEL 1</div>
-            <div class="level-sub" id="dashNextLevel">Hard Mode Geactiveerd</div>
-            <div style="width: 80%; margin: 0 auto;">
-                <div class="xp-track"><div class="xp-fill" id="dashXpBar"></div></div>
-            </div>
-        </div>
-
-        <div class="glass-panel panel-pink">
-            <div class="week-nav">
-                <button class="btn-icon" onclick="changeWeek(-1)">←</button>
-                <div>
-                    <div class="week-title" id="weekDisplay">Week 1</div>
-                    <div style="font-size:0.8rem; color:var(--text-mute); margin-top:5px; text-align:center;">HARD MODE</div>
-                </div>
-                <button class="btn-icon" onclick="changeWeek(1)">→</button>
-            </div>
-            <div class="tracker-container" id="weekTracker"></div>
-            <div style="text-align: center; margin-top: 10px; color: var(--text-mute); font-size: 0.8rem;">DOEL: 3 SESSIES / WEEK</div>
-        </div>
-
-        <div class="glass-panel panel-blue">
-            <h3 style="margin-top:0; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:10px; color:var(--neon-blue);">CIRCUIT VANDAAG</h3>
-            <div id="previewList"></div>
-        </div>
-
-        <div class="bottom-action-bar">
-            <button class="big-btn" onclick="startWorkout()">START TRAINING ▶</button>
-        </div>
-    </div>
-
-    <div id="playerScreen" class="screen">
-        <div class="player-xp-container">
-            <div class="xp-header">
-                <div class="xp-level-group">
-                    <span class="game-symbol" id="gameSymbol">🌱</span>
-                    <span class="xp-text" id="gameLevel">LVL 1</span>
-                </div>
-                <span class="xp-text" style="font-size:0.7rem; opacity:0.7;">XP</span>
-            </div>
-            <div class="xp-track"><div class="xp-fill" id="gameXpBar"></div></div>
-        </div>
-
-        <div class="session-timer" id="sessionTimerDisplay">00:00</div>
-        <div class="xp-float" id="xpFloat">+XP</div>
-
-        <div style="width: 100%;">
-            <div class="timer-circle" id="timerDisplay">6</div>
-            <div style="text-align:center; font-size:1.8rem; font-weight:800; margin-bottom:5px;" id="exName">Klaarmaken...</div>
-            <div style="text-align:center; font-size:1.2rem; color:var(--text-mute);" id="exDetail">Start in</div>
-            <div id="roundDisplay" style="text-align:center; color:var(--text-mute); margin-top:15px; font-weight:bold;">Ronde 1 / 3</div>
-        </div>
-
-        <div style="width: 100%; display: flex; flex-direction: column; align-items: center; margin-top: 30px;">
-            <button id="actionBtn" class="big-btn action-btn" onclick="handleAction()" style="display:none; width:80%;">VOLGENDE</button>
-            <button class="stop-link" onclick="quitWorkout()">Afbreken</button>
-        </div>
-    </div>
-
-    <div id="statsScreen" class="screen">
-        <header>
-            <h1>STATISTIEKEN</h1>
-            <button class="btn-icon" onclick="closeStats()">✕</button>
-        </header>
-        <div style="overflow-y: auto; padding-bottom: 20px;" id="statsContent"></div>
-    </div>
-
-    <div id="modalOverlay">
-        <div class="modal-content">
-            <div style="font-size: 4rem; margin-bottom: 10px;" id="modalIcon">🏆</div>
-            <h2 style="font-size: 2rem; margin: 0; color: #fff; text-shadow: 0 0 10px var(--neon-green);" id="modalTitle">TRAINING COMPLEET!</h2>
-            <p style="color: var(--text-mute); font-size: 1.2rem; margin-top:10px;" id="modalText">XP opgeslagen.</p>
-            <button class="close-modal-btn" onclick="closeModal()">SLUITEN</button>
-        </div>
-    </div>
-
-<script>
-    const RANK_SYMBOLS = ["🌱","🦠","🧬","🥚","🪵","🪨","🧱","🔧","🪛","🔨","🐞","🪱","🦟","🪳","🕷️","🦗","🦋","🐛","🐌","🦂","🐭","🐹","🐰","🐿️","🦔","🦎","🐢","🐍","🐸","🦀","🐓","🦃","🦆","🦢","🦜","🦩","🦚","🦉","🦅","🦇","🐈","🐕","🦊","🦝","🦡","🦦","🦨","🦘","🐒","🦍","zebra","🐎","🐂","🐃","🐄","🐖","🐏","🐑","🐐","🦌","🐆","🐅","🦁","🐺","🐻","🐻‍❄️","🐼","🐨","🐘","🦏","🌪️","🔥","🌊","⚡","❄️","☄️","🌑","🌕","☀️","⭐","🤺","🏇","🏋️","🤸","🥷","🦸","🧞","🧜","🧛","🧟","🐉","🐲","🦖","🦕","🦈","🐋","🐙","🦑","🐊","🦕","👑"];
-
-    const TOTAL_EXERCISES_IN_PROGRAM = 8 * 3 * 3 * 10; 
-    const TOTAL_ROUNDS = 3;
-    const PREP_TIME = 6;    // 6 sec rust tussen oefeningen
-    const ROUND_REST = 90;  // 90 sec rust na ronde
-
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playBeep(freq = 440, duration = 0.1, type = 'sine') {
-        if(audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type; osc.frequency.value = freq;
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
-        osc.stop(audioCtx.currentTime + duration);
-    }
-
-    let wakeLock = null;
-    async function requestWakeLock() { try { wakeLock = await navigator.wakeLock.request('screen'); } catch (err) {} }
-    async function releaseWakeLock() { if (wakeLock !== null) { await wakeLock.release(); wakeLock = null; } }
-
-    // DATA: 10 OEFENINGEN
-    const exercises = [
-        { id: 'plank', name: 'De Plank', type: 'time', unit: 'sec' }, // 1
-        { id: 'pushup', name: 'Push-ups', type: 'reps', unit: 'x' },  // 2
-        { id: 'row_r', name: 'DB Row (Rechts)', type: 'reps', unit: 'x' }, // 3
-        { id: 'row_l', name: 'DB Row (Links)', type: 'reps', unit: 'x' },  // 4
-        { id: 'dips', name: 'Tricep Dips', type: 'reps', unit: 'x' },      // 5
-        { id: 'squats', name: 'Goblet Squats', type: 'reps', unit: 'x' },  // 6 (Halter tegen borst)
-        { id: 'legraise', name: 'Lying Leg Raises', type: 'reps', unit: 'x' }, // 7
-        { id: 'bicycle', name: 'Bicycle Crunches', type: 'reps', unit: 'x' },  // 8
-        { id: 'twists', name: 'Russian Twists', type: 'reps', unit: 'x' },     // 9
-        { id: 'leghold', name: 'Leg Hold (5cm)', type: 'time', unit: 'sec' }   // 10
-    ];
-
-    // HARD MODE PROGRESSION (Aangepast voor max 50 Squats/60 Abs)
-    const weeklyProgression = {
-        1: { plank: 60, pushup: 15, row_r:12, row_l:12, dips:12, squats:20, legraise: 15, bicycle: 24, twists: 24, leghold: 30 },
-        2: { plank: 70, pushup: 18, row_r:14, row_l:14, dips:14, squats:24, legraise: 18, bicycle: 30, twists: 30, leghold: 35 },
-        3: { plank: 80, pushup: 20, row_r:15, row_l:15, dips:15, squats:28, legraise: 20, bicycle: 34, twists: 34, leghold: 40 },
-        4: { plank: 90, pushup: 22, row_r:16, row_l:16, dips:18, squats:32, legraise: 22, bicycle: 40, twists: 40, leghold: 45 },
-        5: { plank: 100, pushup: 25, row_r:18, row_l:18, dips:20, squats:36, legraise: 25, bicycle: 44, twists: 44, leghold: 50 },
-        6: { plank: 120, pushup: 28, row_r:20, row_l:20, dips:22, squats:40, legraise: 28, bicycle: 50, twists: 50, leghold: 60 },
-        7: { plank: 150, pushup: 30, row_r:22, row_l:22, dips:25, squats:45, legraise: 30, bicycle: 56, twists: 56, leghold: 75 },
-        8: { plank: 180, pushup: 35, row_r:25, row_l:25, dips:30, squats:50, legraise: 35, bicycle: 60, twists: 60, leghold: 90 }
-    };
-
-    let state = { currentWeek: 1, history: [], totalExercisesDone: 0, isActive: false, round: 1, exIndex: 0, phase: 'idle', timeLeft: 0, timerInterval: null, sessionStartTime: 0, sessionInterval: null, sessionDuration: 0 };
-
-    window.onload = function() {
-        // BELANGRIJK: Nieuwe 'save key' voor Hard Mode = Reset Stats & Checks
-        let saved = localStorage.getItem('neon_hard_v1');
-        if(saved) {
-            const parsed = JSON.parse(saved);
-            state.currentWeek = parsed.currentWeek || 1;
-            state.history = parsed.history || [];
-            state.totalExercisesDone = parsed.totalExercisesDone || 0;
+        .big-btn.btn-green {
+            background: var(--accent-health);
+            color: #000;
+            border-color: #fff;
+            text-shadow: none;
+            box-shadow: 0 0 24px rgba(56, 229, 77, 0.5);
         }
-        updateLevelUI(); renderDashboard();
-    };
-
-    function saveData() { localStorage.setItem('neon_hard_v1', JSON.stringify({ currentWeek: state.currentWeek, history: state.history, totalExercisesDone: state.totalExercisesDone })); }
-
-    function getLevelInfo() {
-        let rawLevel = (state.totalExercisesDone / TOTAL_EXERCISES_IN_PROGRAM) * 100;
-        let level = Math.floor(rawLevel) + 1; if(level > 100) level = 100;
-        let progress = (rawLevel % 1) * 100; if(level === 100) progress = 100;
-        let symbolIndex = level - 1; if(symbolIndex >= RANK_SYMBOLS.length) symbolIndex = RANK_SYMBOLS.length - 1;
-        return { level, progress, symbol: RANK_SYMBOLS[symbolIndex] };
-    }
-
-    function updateLevelUI() {
-        const info = getLevelInfo();
-        document.getElementById('dashSymbol').innerText = info.symbol;
-        document.getElementById('dashLevelTitle').innerText = `LEVEL ${info.level}`;
-        document.getElementById('dashXpBar').style.width = `${info.progress}%`;
-        document.getElementById('gameLevel').innerText = `LVL ${info.level}`;
-        document.getElementById('gameSymbol').innerText = info.symbol; 
-        document.getElementById('gameXpBar').style.width = `${info.progress}%`;
-    }
-
-    function renderDashboard() {
-        document.getElementById('weekDisplay').innerText = `Week ${state.currentWeek}`;
-        const targets = weeklyProgression[state.currentWeek];
-        const list = document.getElementById('previewList');
-        list.innerHTML = '';
-        exercises.forEach(ex => { list.innerHTML += `<div class="preview-item"><span>${ex.name}</span><span>${targets[ex.id]} ${ex.unit}</span></div>`; });
-
-        const workoutsThisWeek = state.history.filter(h => h.week === state.currentWeek).length;
-        const tracker = document.getElementById('weekTracker');
-        tracker.innerHTML = '';
-        const dotsToShow = Math.max(3, workoutsThisWeek);
-        for(let i=0; i < dotsToShow; i++) {
-            const isDone = i < workoutsThisWeek;
-            tracker.innerHTML += `<div class="check-circle ${isDone ? 'completed' : ''}">${isDone ? '✓' : ''}</div>`;
-        }
-    }
-
-    function changeWeek(dir) {
-        if((state.currentWeek === 1 && dir === -1) || (state.currentWeek === 8 && dir === 1)) return;
-        state.currentWeek += dir; renderDashboard();
-    }
-
-    function startWorkout() {
-        requestWakeLock(); if(audioCtx.state === 'suspended') audioCtx.resume();
-        state.isActive = true; state.round = 1; state.exIndex = 0;
-        updateLevelUI(); 
-        state.sessionStartTime = Date.now(); state.sessionDuration = 0;
-        if(state.sessionInterval) clearInterval(state.sessionInterval);
-        state.sessionInterval = setInterval(updateSessionTimer, 1000);
-        document.getElementById('dashboardScreen').classList.remove('active');
-        document.getElementById('playerScreen').classList.add('active');
-        startPrep();
-    }
-
-    function updateSessionTimer() {
-        const diff = Math.floor((Date.now() - state.sessionStartTime) / 1000);
-        state.sessionDuration = diff;
-        const m = Math.floor(diff / 60).toString().padStart(2, '0');
-        const s = (diff % 60).toString().padStart(2, '0');
-        document.getElementById('sessionTimerDisplay').innerText = `${m}:${s}`;
-    }
-
-    function startPrep() {
-        if(state.timerInterval) clearInterval(state.timerInterval);
-        state.phase = 'prep'; state.timeLeft = PREP_TIME;
-        const currentEx = exercises[state.exIndex];
-        document.getElementById('playerScreen').className = 'screen active state-rest';
-        document.getElementById('roundDisplay').innerText = `Ronde ${state.round} / ${TOTAL_ROUNDS}`;
-        document.getElementById('exName').innerText = "RUST / WISSEL";
-        document.getElementById('exDetail').innerText = "Volgende: " + currentEx.name;
-        document.getElementById('actionBtn').style.display = 'none';
-        updateTimerDisplay();
-        state.timerInterval = setInterval(() => {
-            state.timeLeft--; updateTimerDisplay();
-            if(state.timeLeft > 0 && state.timeLeft <= 3) playBeep(600, 0.05);
-            if(state.timeLeft <= 0) startExercise();
-        }, 1000);
-    }
-
-    function startExercise() {
-        if(state.timerInterval) clearInterval(state.timerInterval);
-        const currentEx = exercises[state.exIndex];
-        const targetVal = weeklyProgression[state.currentWeek][currentEx.id];
-        document.getElementById('exName').innerText = currentEx.name;
-        
-        if (currentEx.type === 'time') {
-            state.phase = 'work'; state.timeLeft = targetVal;
-            document.getElementById('playerScreen').className = 'screen active state-work';
-            document.getElementById('exDetail').innerText = "HOU VOL!";
-            document.getElementById('actionBtn').style.display = 'none';
-            updateTimerDisplay();
-            state.timerInterval = setInterval(() => {
-                state.timeLeft--; updateTimerDisplay();
-                if(state.timeLeft > 0 && state.timeLeft <= 5) playBeep(880, 0.1);
-                if(state.timeLeft <= 0) { playBeep(1200, 0.3); completeStep(); }
-            }, 1000);
-        } else {
-            state.phase = 'manual';
-            document.getElementById('playerScreen').className = 'screen active state-manual';
-            document.getElementById('exDetail').innerText = `Doe ${targetVal} herhalingen`;
-            document.getElementById('timerDisplay').innerText = targetVal;
-            document.getElementById('actionBtn').style.display = 'block';
-        }
-    }
-
-    function handleAction() { if(state.phase === 'manual') completeStep(); }
-
-    function completeStep() {
-        state.totalExercisesDone++; saveData(); updateLevelUI(); 
-        const floatEl = document.getElementById('xpFloat');
-        floatEl.classList.remove('animate'); void floatEl.offsetWidth; floatEl.classList.add('animate');
-        nextStep();
-    }
-
-    function nextStep() {
-        if(state.timerInterval) clearInterval(state.timerInterval);
-        if (state.exIndex < exercises.length - 1) {
-            state.exIndex++; startPrep();
-        } else {
-            if (state.round < TOTAL_ROUNDS) {
-                state.round++; state.exIndex = 0; startRoundRest();
-            } else {
-                finishWorkout(true);
-            }
-        }
-    }
-
-    function startRoundRest() {
-        state.timeLeft = ROUND_REST; state.phase = 'prep'; 
-        document.getElementById('playerScreen').className = 'screen active state-rest';
-        document.getElementById('exName').innerText = "GROTE PAUZE";
-        document.getElementById('exDetail').innerText = "Even op adem komen...";
-        document.getElementById('actionBtn').style.display = 'none';
-        state.timerInterval = setInterval(() => {
-            state.timeLeft--; updateTimerDisplay();
-            if(state.timeLeft > 0 && state.timeLeft <= 5) playBeep(600, 0.05);
-            if(state.timeLeft <= 0) startExercise();
-        }, 1000);
-    }
-
-    function updateTimerDisplay() { document.getElementById('timerDisplay').innerText = state.timeLeft; }
-
-    function quitWorkout() {
-        if(state.sessionInterval) clearInterval(state.sessionInterval);
-        openModal("TRAINING GESTOPT", "XP is opgeslagen. Sessie telt niet voor weekdoel.", false);
-    }
-
-    function finishWorkout(success) {
-        if(state.timerInterval) clearInterval(state.timerInterval);
-        if(state.sessionInterval) clearInterval(state.sessionInterval);
-        releaseWakeLock();
-        if(success) {
-            state.history.push({ date: new Date().toISOString(), week: state.currentWeek, duration: state.sessionDuration });
-            saveData(); openModal("TRAINING COMPLEET!", "XP & Sessie Opgeslagen!", true);
-        }
-    }
-
-    function openModal(title, text, isSuccess) {
-        document.getElementById('modalTitle').innerText = title;
-        document.getElementById('modalTitle').style.textShadow = isSuccess ? '0 0 10px var(--neon-green)' : '0 0 10px var(--neon-pink)';
-        document.getElementById('modalIcon').innerText = isSuccess ? '🏆' : '💾';
-        document.getElementById('modalText').innerText = text;
-        document.getElementById('modalOverlay').classList.add('show');
-    }
-
-    function closeModal() {
-        document.getElementById('modalOverlay').classList.remove('show');
-        document.getElementById('playerScreen').classList.remove('active');
-        document.getElementById('dashboardScreen').classList.add('active');
-        renderDashboard();
-    }
-
-    function showStats() { document.getElementById('dashboardScreen').classList.remove('active'); document.getElementById('statsScreen').classList.add('active'); calculateStats(); }
-    function closeStats() { document.getElementById('statsScreen').classList.remove('active'); document.getElementById('dashboardScreen').classList.add('active'); }
-
-    function calculateStats() {
-        const container = document.getElementById('statsContent'); container.innerHTML = '';
-        let grandTotal = {}; exercises.forEach(ex => grandTotal[ex.id] = 0);
-        let totalSecondsTrained = 0;
-
-        for(let w=1; w<=8; w++) {
-            const workouts = state.history.filter(h => h.week === w);
-            const count = workouts.length;
-            if(count === 0) continue;
-            workouts.forEach(w => { if(w.duration) totalSecondsTrained += w.duration; });
-            const targets = weeklyProgression[w];
-            let weekHtml = `<div class="glass-panel panel-blue"><h3 style="margin:0; color:#fff;">Week ${w} <span style="font-size:0.8rem; color:var(--text-mute)">(${count} trainingen)</span></h3><div style="margin-top:10px;">`;
-            exercises.forEach(ex => {
-                const totalForEx = targets[ex.id] * 3 * count; 
-                grandTotal[ex.id] += totalForEx;
-                weekHtml += `<div class="stats-detail-row"><span>${ex.name}</span><span>${totalForEx} ${ex.unit}</span></div>`;
-            });
-            weekHtml += `</div></div>`;
-            container.innerHTML += weekHtml; 
+        .big-btn.btn-skip {
+            background: rgba(0, 0, 0, 0.75);
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+            font-size: 1.35rem;
+            padding: 12px 18px;
+            box-shadow: none;
         }
 
-        let hours = Math.floor(totalSecondsTrained / 3600); let mins = Math.floor((totalSecondsTrained % 3600) / 60);
-        let timeString = hours > 0 ? `${hours}u ${mins}m` : `${mins} min`;
-        let grandTotalHtml = `<div class="grand-total-box"><h2 style="margin:0 0 5px 0; color:var(--neon-pink); text-align:center;">TOTAAL ALLER TIJDEN</h2><div style="text-align:center; margin-bottom:15px; color:var(--neon-blue); font-size:1.5rem; font-weight:bold;">⏱️ ${timeString}</div>`;
-        exercises.forEach(ex => { grandTotalHtml += `<div class="stats-detail-row"><span>${ex.name}</span><span style="font-size:1.1rem; color:var(--neon-gold);">${grandTotal[ex.id]} ${ex.unit}</span></div>`; });
-        grandTotalHtml += `</div>`;
-        container.innerHTML = grandTotalHtml + container.innerHTML;
-        if(state.history.length === 0) container.innerHTML = '<div style="text-align:center; padding:40px; color:var(--text-mute);">Nog geen data.</div>';
-    }
-</script>
-</body>
-</html>
+        /* ================= PLAYER SCREEN (FLEXBOX - GEEN OVERLAP) ================= */
+        #playerScreen {
+            padding: 12px 16px 20px 16px;
+            justify-content: space-between;
+            background: rgba(6, 5, 12, 0.98);
+        }
+        .player-top-hud {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-bottom: 2px solid var(--accent-primary);
+            padding: 10px 12px;
+        }
+        .player-hud-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .hud-level-badge {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+        }
+        .session-clock {
+            font-family: monospace;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent-secondary);
+            background: rgba(0,0,0,0.6);
+            padding: 2px 8px;
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+        .dual-bars {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .mini-bar-label {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            color: var(--text-mute);
+            margin-bottom: 2px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* PLAYER CENTER */
+        .player-center {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+        }
+        .phase-banner {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            letter-spacing: 2px;
+            padding: 3px 14px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            border: 1px solid;
+        }
+        .state-rest .phase-banner { color: var(--accent-gold); border-color: var(--accent-gold); background: rgba(255, 200, 61, 0.1); }
+        .state-work .phase-banner { color: var(--accent-secondary); border-color: var(--accent-secondary); background: rgba(0, 240, 255, 0.1); }
+        .state-manual .phase-banner { color: var(--accent-health); border-color: var(--accent-health); background: rgba(56, 229, 77, 0.1); }
+
+        .ex-title-player {
+            font-family: var(--font-display);
+            font-size: 2.3rem;
+            line-height: 1;
+            letter-spacing: 1.5px;
+            margin: 0 0 6px 0;
+            text-shadow: 2px 2px 0 #000;
+        }
+        .round-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-mute);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        /* GIF CONTAINER + FALLBACK */
+        .gif-frame {
+            width: 100%;
+            max-width: 320px;
+            min-height: 120px;
+            max-height: 185px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .gif-frame img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            background: #000;
+            display: none;
+        }
+        .gif-fallback {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .gif-fallback-title {
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+        }
+        .gif-fallback-tip {
+            font-size: 0.92rem;
+            color: #e6e6e6;
+            line-height: 1.35;
+        }
+        .player-tip-bar {
+            font-size: 0.84rem;
+            color: var(--text-mute);
+            max-width: 360px;
+            margin-bottom: 10px;
+            min-height: 20px;
+        }
+
+        /* TIMER BOX (GTA HUD STIJL) */
+        .timer-hud-box {
+            width: 165px;
+            height: 125px;
+            background: rgba(0, 0, 0, 0.85);
+            border: 3px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .timer-number {
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            line-height: 0.9;
+            font-variant-numeric: tabular-nums;
+        }
+        .timer-unit-label {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-mute);
+            margin-top: 2px;
+        }
+        .state-rest .timer-hud-box {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            box-shadow: 0 0 28px rgba(255, 200, 61, 0.28);
+        }
+        .state-work .timer-hud-box {
+            border-color: var(--accent-secondary);
+            color: var(--accent-secondary);
+            box-shadow: 0 0 32px rgba(0, 240, 255, 0.32);
+        }
+        .state-manual .timer-hud-box {
+            border-color: var(--accent-health);
+            border-style: dashed;
+            color: var(--accent-health);
+            box-shadow: 0 0 28px rgba(56, 229, 77, 0.28);
+        }
+
+        .switch-alert {
+            position: absolute;
+            top: 46%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--accent-gold);
+            color: #000;
+            font-family: var(--font-display);
+            font-size: 2rem;
+            letter-spacing: 2px;
+            padding: 8px 22px;
+            border: 3px solid #fff;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 30;
+        }
+        .switch-alert.flash { animation: switchFlash 2s ease forwards; }
+        @keyframes switchFlash {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            15% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+            80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -65%) scale(1); }
+        }
+
+        .xp-float {
+            position: absolute;
+            top: 32%;
+            left: 50%;
+            transform: translate(-50%, 0);
+            font-family: var(--font-display);
+            font-size: 2.6rem;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            text-shadow: 2px 2px 0 #000, 0 0 15px var(--accent-gold);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 40;
+        }
+        .xp-float.animate { animation: xpUp 1s ease-out forwards; }
+        @keyframes xpUp {
+            0% { opacity: 0; transform: translate(-50%, 10px); }
+            25% { opacity: 1; transform: translate(-50%, -18px); }
+            100% { opacity: 0; transform: translate(-50%, -60px); }
+        }
+
+        /* PLAYER CONTROLS */
+        .player-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+        .control-row-secondary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .btn-ctrl {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            padding: 11px;
+            font-family: var(--font-ui);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .btn-ctrl.paused {
+            background: var(--accent-gold);
+            color: #000;
+            border-color: #fff;
+        }
+        .btn-ctrl.danger {
+            border-color: rgba(255, 59, 48, 0.6);
+            color: var(--accent-danger);
+        }
+
+        /* ================= MODALS (MISSION PASSED / FAILED / PREVIEW) ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal-box {
+            background: #0d0a16;
+            border: 2px solid var(--accent-gold);
+            padding: 28px 22px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+        }
+        .modal-box.failed { border-color: var(--accent-danger); }
+        .gta-banner-title {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            line-height: 0.95;
+            letter-spacing: 3px;
+            margin: 0;
+            color: var(--accent-gold);
+            text-shadow: 3px 3px 0 #000;
+        }
+        .modal-box.failed .gta-banner-title { color: var(--accent-danger); }
+        .gta-respect {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: #fff;
+            margin: 8px 0 12px 0;
+        }
+        .modal-text {
+            color: var(--text-mute);
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin: 0 0 18px 0;
+        }
+        .modal-btn {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            width: 100%;
+            padding: 13px;
+            font-family: var(--font-display);
+            font-size: 1.4
