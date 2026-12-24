@@ -3,43 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta name="theme-color" content="#0b0816">
+    <meta name="theme-color" content="#090612">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon.png">
-    <title>GTA Core: Coast 80</title>
+    <title>Vice Core: Coast 80</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* --- DEFAULT: GTA VI VICE CITY COAST NEON --- */
-            --bg-dark: #090612;
-            --bg-grad: radial-gradient(circle at top right, #2b0a3d 0%, #0d081d 45%, #06060b 100%);
-            --panel-bg: rgba(14, 10, 26, 0.88);
-            --panel-border: rgba(255, 46, 147, 0.45);
-            --accent-primary: #ff2e93;   /* Vice Pink */
-            --accent-secondary: #00f0ff; /* Coast Cyan */
-            --accent-health: #38e54d;    /* GTA Health Green */
-            --accent-gold: #ffc83d;      /* Mission Gold */
-            --accent-danger: #ff3b30;    /* Wasted Red */
+            --bg-grad: radial-gradient(circle at top right, #2e0944 0%, #100822 45%, #06060c 100%);
+            --panel-bg: rgba(13, 9, 25, 0.9);
+            --vice-pink: #ff2e93;
+            --vice-cyan: #00f0ff;
+            --vice-sunset: #ff7b54;
+            --gta-green: #38e54d;
+            --gta-gold: #ffc83d;
+            --gta-red: #ff3b30;
             --text: #ffffff;
             --text-mute: #a9a4bd;
             --font-display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
             --font-ui: 'Oswald', 'Segoe UI', Roboto, sans-serif;
-        }
-
-        /* --- ALTERNATIEF THEMA: GTA V LOS SANTOS --- */
-        body.theme-ls {
-            --bg-dark: #0a0c0a;
-            --bg-grad: linear-gradient(160deg, #101611 0%, #090b09 60%, #050505 100%);
-            --panel-bg: rgba(15, 18, 15, 0.92);
-            --panel-border: rgba(76, 175, 80, 0.5);
-            --accent-primary: #4caf50;   /* Money Green */
-            --accent-secondary: #4fc3f7; /* Armor Blue */
-            --accent-health: #56c95b;
-            --accent-gold: #f0b90b;
-            --accent-danger: #e53935;
-            --text-mute: #9da89f;
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -50,14 +34,12 @@
             background-attachment: fixed;
             color: var(--text);
             margin: 0;
-            padding: 0;
             min-height: 100vh;
             overflow-x: hidden;
             user-select: none;
             letter-spacing: 0.4px;
         }
 
-        /* Subtiele GTA scanlines op achtergrond */
         body::after {
             content: '';
             position: fixed;
@@ -77,7 +59,7 @@
             display: none;
             flex-direction: column;
             min-height: 100vh;
-            padding: 16px 16px 120px 16px;
+            padding: 16px 16px 115px 16px;
             max-width: 600px;
             margin: 0 auto;
             position: relative;
@@ -85,37 +67,40 @@
         }
         .screen.active { display: flex; }
 
-        /* HEADER & WANTED STARS */
+        /* HEADER */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 14px;
-            border-bottom: 2px solid var(--accent-primary);
             padding-bottom: 10px;
+            border-bottom: 2px solid var(--vice-pink);
+            box-shadow: 0 4px 18px -6px rgba(255, 46, 147, 0.5);
         }
         .brand-wrap { display: flex; flex-direction: column; }
         h1 {
             font-family: var(--font-display);
-            font-size: 2.1rem;
-            line-height: 0.95;
+            font-size: 2.2rem;
+            line-height: 0.92;
             margin: 0;
             letter-spacing: 2px;
-            color: #fff;
-            text-shadow: 3px 3px 0px #000, -1px -1px 0px var(--accent-primary);
+            background: linear-gradient(90deg, #fff 15%, var(--vice-pink) 65%, var(--vice-sunset) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(2px 2px 0px #000);
         }
         .brand-sub {
             font-size: 0.72rem;
-            letter-spacing: 2px;
-            color: var(--accent-secondary);
+            letter-spacing: 2.2px;
+            color: var(--vice-cyan);
             text-transform: uppercase;
             margin-top: 2px;
         }
-        .header-actions { display: flex; gap: 8px; align-items: center; }
+        .header-actions { display: flex; gap: 8px; }
 
         .btn-hud {
             background: rgba(0, 0, 0, 0.65);
-            border: 2px solid rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.22);
             color: var(--text);
             height: 40px;
             min-width: 40px;
@@ -124,44 +109,44 @@
             align-items: center;
             justify-content: center;
             font-family: var(--font-ui);
-            font-size: 0.95rem;
+            font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
-            text-transform: uppercase;
             transition: border-color 0.2s, transform 0.1s;
         }
         .btn-hud:active { transform: scale(0.95); }
-        .btn-hud:hover { border-color: var(--accent-secondary); }
+        .btn-hud:hover { border-color: var(--vice-cyan); }
 
-        /* WANTED STARS & RANK BAR */
+        /* WANTED & RANK */
         .wanted-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
             padding: 10px 14px;
-            background: rgba(0, 0, 0, 0.7);
-            border-left: 4px solid var(--accent-gold);
-            border-right: 1px solid rgba(255,255,255,0.12);
+            background: rgba(0, 0, 0, 0.72);
+            border-left: 4px solid var(--gta-gold);
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
         }
-        .rank-info { display: flex; flex-direction: column; }
         .rank-title {
             font-family: var(--font-display);
-            font-size: 1.5rem;
+            font-size: 1.55rem;
             letter-spacing: 1.5px;
-            color: var(--accent-gold);
+            color: var(--gta-gold);
             line-height: 1;
             text-shadow: 2px 2px 0 #000;
         }
-        .rank-sub { font-size: 0.78rem; color: var(--text-mute); text-transform: uppercase; margin-top: 2px; }
-        .wanted-stars { font-size: 1.35rem; letter-spacing: 3px; }
-        .star { color: rgba(255, 255, 255, 0.16); transition: all 0.3s; }
-        .star.lit {
-            color: #fff;
-            text-shadow: 0 0 10px var(--accent-secondary), 0 0 4px #fff;
+        .rank-sub {
+            font-size: 0.76rem;
+            color: var(--text-mute);
+            text-transform: uppercase;
+            margin-top: 2px;
         }
+        .wanted-stars { font-size: 1.3rem; letter-spacing: 3px; white-space: nowrap; }
+        .star { color: rgba(255, 255, 255, 0.16); transition: all 0.3s; }
+        .star.lit { color: #fff; text-shadow: 0 0 10px var(--vice-cyan), 0 0 4px #fff; }
 
-        /* HUD PROGRESS BARS */
+        /* HUD BARS */
         .hud-bars-wrap { margin-bottom: 16px; }
         .hud-bar-label {
             display: flex;
@@ -175,55 +160,48 @@
         .hud-track {
             width: 100%;
             height: 10px;
-            background: rgba(0, 0, 0, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             overflow: hidden;
-            position: relative;
         }
         .hud-fill-health {
             height: 100%;
-            background: var(--accent-health);
+            background: linear-gradient(90deg, #1fb834, var(--gta-green));
             width: 0%;
             transition: width 0.4s ease;
-            box-shadow: 0 0 10px var(--accent-health);
+            box-shadow: 0 0 10px var(--gta-green);
         }
         .hud-fill-armor {
             height: 100%;
-            background: var(--accent-secondary);
+            background: linear-gradient(90deg, #0099cc, var(--vice-cyan));
             width: 0%;
             transition: width 0.4s ease;
-            box-shadow: 0 0 10px var(--accent-secondary);
+            box-shadow: 0 0 10px var(--vice-cyan);
         }
 
-        /* GTA PANELS (HOEKIG & STRAK) */
+        /* GTA PANELS */
         .gta-panel {
             background: var(--panel-bg);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            border-top: 3px solid var(--accent-primary);
+            border-top: 3px solid var(--vice-pink);
             padding: 16px;
             margin-bottom: 16px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
         }
-        .gta-panel.panel-cyan { border-top-color: var(--accent-secondary); }
-        .gta-panel.panel-gold { border-top-color: var(--accent-gold); }
+        .gta-panel.panel-cyan { border-top-color: var(--vice-cyan); }
+        .gta-panel.panel-gold { border-top-color: var(--gta-gold); }
 
-        .week-nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
+        .week-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
         .week-meta { text-align: center; flex: 1; }
         .week-title {
             font-family: var(--font-display);
-            font-size: 1.8rem;
+            font-size: 1.85rem;
             letter-spacing: 1.5px;
             line-height: 1;
-            color: #fff;
         }
         .mission-name {
             font-size: 0.82rem;
-            color: var(--accent-gold);
+            color: var(--gta-gold);
             text-transform: uppercase;
             letter-spacing: 1.5px;
             margin-top: 3px;
@@ -233,25 +211,18 @@
             margin-top: 6px;
             padding: 2px 10px;
             background: rgba(0, 0, 0, 0.65);
-            border: 1px solid var(--accent-secondary);
-            color: var(--accent-secondary);
-            font-size: 0.75rem;
+            border: 1px solid var(--vice-cyan);
+            color: var(--vice-cyan);
+            font-size: 0.74rem;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
-        /* SESSIE CHECKS */
-        .tracker-container {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 14px;
-            flex-wrap: wrap;
-        }
+        .tracker-container { display: flex; justify-content: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
         .mission-slot {
-            width: 44px;
+            width: 46px;
             height: 36px;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(0, 0, 0, 0.65);
             border: 2px solid rgba(255, 255, 255, 0.18);
             display: flex;
             align-items: center;
@@ -261,22 +232,21 @@
             color: var(--text-mute);
         }
         .mission-slot.completed {
-            background: var(--accent-health);
-            border-color: var(--accent-health);
+            background: var(--gta-green);
+            border-color: var(--gta-green);
             color: #000;
-            font-weight: 900;
-            box-shadow: 0 0 12px rgba(56, 229, 77, 0.5);
+            box-shadow: 0 0 12px rgba(56, 229, 77, 0.55);
         }
         .tracker-caption {
             text-align: center;
             margin-top: 8px;
             color: var(--text-mute);
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
-        /* CIRCUIT PREVIEW LIST */
+        /* CIRCUIT PREVIEW */
         .panel-header-row {
             display: flex;
             justify-content: space-between;
@@ -290,7 +260,7 @@
             font-family: var(--font-display);
             font-size: 1.35rem;
             letter-spacing: 1.5px;
-            color: var(--accent-secondary);
+            color: var(--vice-cyan);
         }
         .tap-hint { font-size: 0.72rem; color: var(--text-mute); text-transform: uppercase; }
 
@@ -304,7 +274,7 @@
             transition: background 0.15s;
         }
         .preview-item:last-child { border-bottom: none; }
-        .preview-item:active { background: rgba(255, 255, 255, 0.08); }
+        .preview-item:active { background: rgba(255, 46, 147, 0.15); }
         .preview-left { display: flex; align-items: center; gap: 8px; }
         .cat-tag {
             font-size: 0.62rem;
@@ -316,15 +286,16 @@
             min-width: 44px;
             text-align: center;
         }
-        .cat-CORE { color: var(--accent-health); border-color: var(--accent-health); }
-        .cat-ARMOR { color: var(--accent-secondary); border-color: var(--accent-secondary); }
-        .cat-UPPER { color: var(--accent-gold); border-color: var(--accent-gold); }
-        .preview-name { font-size: 0.96rem; color: #fff; }
+        .cat-CORE { color: var(--gta-green); border-color: var(--gta-green); }
+        .cat-ARMOR { color: var(--vice-cyan); border-color: var(--vice-cyan); }
+        .cat-UPPER { color: var(--gta-gold); border-color: var(--gta-gold); }
+        .preview-name { font-size: 0.95rem; color: #fff; }
         .preview-val {
             font-family: var(--font-display);
             font-size: 1.25rem;
             letter-spacing: 1px;
-            color: var(--accent-secondary);
+            color: var(--vice-cyan);
+            white-space: nowrap;
         }
 
         /* BOTTOM ACTION BAR */
@@ -334,54 +305,53 @@
             left: 0;
             width: 100%;
             padding: 16px;
-            background: linear-gradient(to top, rgba(0,0,0,0.96) 70%, transparent);
+            background: linear-gradient(to top, rgba(6, 4, 12, 0.98) 70%, transparent);
             display: flex;
             justify-content: center;
             z-index: 50;
         }
         .big-btn {
-            background: var(--accent-primary);
+            background: linear-gradient(90deg, var(--vice-pink), #d61c79);
             color: #fff;
             border: 2px solid #fff;
             width: 100%;
             max-width: 568px;
-            padding: 15px 20px;
+            padding: 14px 20px;
             font-family: var(--font-display);
-            font-size: 1.7rem;
+            font-size: 1.75rem;
             letter-spacing: 2.5px;
             cursor: pointer;
-            box-shadow: 0 0 22px rgba(255, 46, 147, 0.45);
+            box-shadow: 0 0 24px rgba(255, 46, 147, 0.5);
             text-transform: uppercase;
             text-shadow: 2px 2px 0 #000;
         }
-        body.theme-ls .big-btn { box-shadow: 0 0 22px rgba(76, 175, 80, 0.4); }
         .big-btn:active { transform: scale(0.98); }
         .big-btn.btn-green {
-            background: var(--accent-health);
+            background: var(--gta-green);
             color: #000;
-            border-color: #fff;
             text-shadow: none;
             box-shadow: 0 0 24px rgba(56, 229, 77, 0.5);
         }
         .big-btn.btn-skip {
-            background: rgba(0, 0, 0, 0.75);
-            color: var(--accent-gold);
-            border: 2px solid var(--accent-gold);
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--gta-gold);
+            border: 2px solid var(--gta-gold);
             font-size: 1.35rem;
-            padding: 12px 18px;
+            padding: 11px 18px;
             box-shadow: none;
+            text-shadow: none;
         }
 
-        /* ================= PLAYER SCREEN (FLEXBOX - GEEN OVERLAP) ================= */
+        /* ================= PLAYER SCREEN ================= */
         #playerScreen {
-            padding: 12px 16px 20px 16px;
+            padding: 12px 16px 18px 16px;
             justify-content: space-between;
-            background: rgba(6, 5, 12, 0.98);
+            background: rgba(7, 5, 14, 0.98);
         }
         .player-top-hud {
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.82);
             border: 1px solid rgba(255, 255, 255, 0.15);
-            border-bottom: 2px solid var(--accent-primary);
+            border-bottom: 2px solid var(--vice-pink);
             padding: 10px 12px;
         }
         .player-hud-row {
@@ -389,27 +359,24 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 8px;
+            gap: 8px;
         }
         .hud-level-badge {
             font-family: var(--font-display);
             font-size: 1.25rem;
-            color: var(--accent-gold);
+            color: var(--gta-gold);
             letter-spacing: 1px;
         }
         .session-clock {
             font-family: monospace;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 700;
-            color: var(--accent-secondary);
-            background: rgba(0,0,0,0.6);
-            padding: 2px 8px;
-            border: 1px solid rgba(255,255,255,0.18);
+            color: var(--vice-cyan);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 3px 9px;
+            border: 1px solid rgba(0, 240, 255, 0.35);
         }
-        .dual-bars {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
+        .dual-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .mini-bar-label {
             font-size: 0.62rem;
             text-transform: uppercase;
@@ -419,7 +386,6 @@
             justify-content: space-between;
         }
 
-        /* PLAYER CENTER */
         .player-center {
             flex: 1;
             display: flex;
@@ -427,52 +393,50 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 10px 0;
+            padding: 8px 0;
             position: relative;
         }
         .phase-banner {
             font-family: var(--font-display);
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             letter-spacing: 2px;
             padding: 3px 14px;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             text-transform: uppercase;
             border: 1px solid;
         }
-        .state-rest .phase-banner { color: var(--accent-gold); border-color: var(--accent-gold); background: rgba(255, 200, 61, 0.1); }
-        .state-work .phase-banner { color: var(--accent-secondary); border-color: var(--accent-secondary); background: rgba(0, 240, 255, 0.1); }
-        .state-manual .phase-banner { color: var(--accent-health); border-color: var(--accent-health); background: rgba(56, 229, 77, 0.1); }
+        .state-rest .phase-banner { color: var(--gta-gold); border-color: var(--gta-gold); background: rgba(255, 200, 61, 0.1); }
+        .state-work .phase-banner { color: var(--vice-cyan); border-color: var(--vice-cyan); background: rgba(0, 240, 255, 0.1); }
+        .state-manual .phase-banner { color: var(--gta-green); border-color: var(--gta-green); background: rgba(56, 229, 77, 0.1); }
 
         .ex-title-player {
             font-family: var(--font-display);
-            font-size: 2.3rem;
-            line-height: 1;
+            font-size: 2.35rem;
+            line-height: 0.98;
             letter-spacing: 1.5px;
-            margin: 0 0 6px 0;
+            margin: 0 0 4px 0;
             text-shadow: 2px 2px 0 #000;
         }
         .round-subtitle {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--text-mute);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
             margin-bottom: 10px;
         }
 
-        /* GIF CONTAINER + FALLBACK */
         .gif-frame {
             width: 100%;
             max-width: 320px;
-            min-height: 120px;
+            min-height: 115px;
             max-height: 185px;
-            background: rgba(0, 0, 0, 0.7);
-            border: 2px solid rgba(255, 255, 255, 0.18);
+            background: rgba(0, 0, 0, 0.72);
+            border: 2px solid rgba(255, 46, 147, 0.4);
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            margin-bottom: 12px;
-            position: relative;
+            margin-bottom: 10px;
         }
         .gif-frame img {
             width: 100%;
@@ -486,18 +450,17 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 6px;
+            gap: 5px;
         }
         .gif-fallback-title {
             font-size: 0.72rem;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            color: var(--accent-gold);
+            color: var(--gta-gold);
         }
         .gif-fallback-tip {
             font-size: 0.92rem;
-            color: #e6e6e6;
+            color: #ececec;
             line-height: 1.35;
         }
         .player-tip-bar {
@@ -508,17 +471,16 @@
             min-height: 20px;
         }
 
-        /* TIMER BOX (GTA HUD STIJL) */
         .timer-hud-box {
             width: 165px;
-            height: 125px;
-            background: rgba(0, 0, 0, 0.85);
+            height: 120px;
+            background: rgba(0, 0, 0, 0.88);
             border: 3px solid rgba(255, 255, 255, 0.25);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: border-color 0.3s, box-shadow 0.3s;
+            transition: border-color 0.25s, box-shadow 0.25s;
         }
         .timer-number {
             font-family: var(--font-display);
@@ -527,35 +489,22 @@
             font-variant-numeric: tabular-nums;
         }
         .timer-unit-label {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--text-mute);
             margin-top: 2px;
         }
-        .state-rest .timer-hud-box {
-            border-color: var(--accent-gold);
-            color: var(--accent-gold);
-            box-shadow: 0 0 28px rgba(255, 200, 61, 0.28);
-        }
-        .state-work .timer-hud-box {
-            border-color: var(--accent-secondary);
-            color: var(--accent-secondary);
-            box-shadow: 0 0 32px rgba(0, 240, 255, 0.32);
-        }
-        .state-manual .timer-hud-box {
-            border-color: var(--accent-health);
-            border-style: dashed;
-            color: var(--accent-health);
-            box-shadow: 0 0 28px rgba(56, 229, 77, 0.28);
-        }
+        .state-rest .timer-hud-box { border-color: var(--gta-gold); color: var(--gta-gold); box-shadow: 0 0 26px rgba(255, 200, 61, 0.28); }
+        .state-work .timer-hud-box { border-color: var(--vice-cyan); color: var(--vice-cyan); box-shadow: 0 0 30px rgba(0, 240, 255, 0.34); }
+        .state-manual .timer-hud-box { border-color: var(--gta-green); border-style: dashed; color: var(--gta-green); box-shadow: 0 0 26px rgba(56, 229, 77, 0.28); }
 
         .switch-alert {
             position: absolute;
             top: 46%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: var(--accent-gold);
+            background: var(--gta-gold);
             color: #000;
             font-family: var(--font-display);
             font-size: 2rem;
@@ -576,14 +525,14 @@
 
         .xp-float {
             position: absolute;
-            top: 32%;
+            top: 30%;
             left: 50%;
             transform: translate(-50%, 0);
             font-family: var(--font-display);
-            font-size: 2.6rem;
+            font-size: 2.5rem;
             letter-spacing: 2px;
-            color: var(--accent-gold);
-            text-shadow: 2px 2px 0 #000, 0 0 15px var(--accent-gold);
+            color: var(--gta-gold);
+            text-shadow: 2px 2px 0 #000, 0 0 15px var(--gta-gold);
             opacity: 0;
             pointer-events: none;
             z-index: 40;
@@ -595,18 +544,8 @@
             100% { opacity: 0; transform: translate(-50%, -60px); }
         }
 
-        /* PLAYER CONTROLS */
-        .player-controls {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            width: 100%;
-        }
-        .control-row-secondary {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
+        .player-controls { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+        .control-row-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .btn-ctrl {
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.25);
@@ -619,17 +558,11 @@
             text-transform: uppercase;
             cursor: pointer;
         }
-        .btn-ctrl.paused {
-            background: var(--accent-gold);
-            color: #000;
-            border-color: #fff;
-        }
-        .btn-ctrl.danger {
-            border-color: rgba(255, 59, 48, 0.6);
-            color: var(--accent-danger);
-        }
+        .btn-ctrl.paused { background: var(--gta-gold); color: #000; border-color: #fff; }
+        .btn-ctrl.danger { border-color: rgba(255, 59, 48, 0.65); color: var(--gta-red); }
+        .btn-ctrl.confirm-stop { background: var(--gta-red); color: #fff; border-color: #fff; }
 
-        /* ================= MODALS (MISSION PASSED / FAILED / PREVIEW) ================= */
+        /* ================= MODALS ================= */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -643,25 +576,26 @@
         }
         .modal-overlay.show { display: flex; }
         .modal-box {
-            background: #0d0a16;
-            border: 2px solid var(--accent-gold);
-            padding: 28px 22px;
+            background: #0e091b;
+            border: 2px solid var(--gta-gold);
+            padding: 26px 22px;
             width: 100%;
             max-width: 420px;
             text-align: center;
-            box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.95);
         }
-        .modal-box.failed { border-color: var(--accent-danger); }
+        .modal-box.failed { border-color: var(--gta-red); }
+        .modal-box.preview-box { border-color: var(--vice-cyan); }
         .gta-banner-title {
             font-family: var(--font-display);
             font-size: 3rem;
             line-height: 0.95;
             letter-spacing: 3px;
             margin: 0;
-            color: var(--accent-gold);
+            color: var(--gta-gold);
             text-shadow: 3px 3px 0 #000;
         }
-        .modal-box.failed .gta-banner-title { color: var(--accent-danger); }
+        .modal-box.failed .gta-banner-title { color: var(--gta-red); }
         .gta-respect {
             font-family: var(--font-display);
             font-size: 1.5rem;
@@ -669,17 +603,916 @@
             color: #fff;
             margin: 8px 0 12px 0;
         }
-        .modal-text {
-            color: var(--text-mute);
-            font-size: 0.95rem;
-            line-height: 1.4;
-            margin: 0 0 18px 0;
-        }
+        .modal-text { color: var(--text-mute); font-size: 0.95rem; line-height: 1.4; margin: 0 0 18px 0; }
         .modal-btn {
-            background: var(--accent-gold);
+            background: var(--gta-gold);
             color: #000;
             border: none;
             width: 100%;
             padding: 13px;
             font-family: var(--font-display);
-            font-size: 1.4
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .modal-box.failed .modal-btn { background: var(--gta-red); color: #fff; }
+        .modal-box.preview-box .modal-btn { background: var(--vice-cyan); color: #000; }
+
+        /* ================= STATS (GTA PAUSE MENU) ================= */
+        .skill-row { margin-bottom: 12px; }
+        .skill-row:last-child { margin-bottom: 0; }
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .skill-segments {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+            height: 10px;
+        }
+        .skill-seg { background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+        .skill-seg-fill { height: 100%; background: var(--vice-cyan); width: 0%; }
+
+        .stats-detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.9rem;
+        }
+        .stats-detail-row:last-child { border-bottom: none; }
+        .stats-val-gold { color: var(--gta-gold); font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 1px; }
+        .stats-time-big {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--vice-cyan);
+            letter-spacing: 2px;
+            text-align: center;
+            margin: 6px 0 12px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DASHBOARD / MISSION BRIEFING -->
+    <div id="dashboardScreen" class="screen active">
+        <header>
+            <div class="brand-wrap">
+                <h1>VICE CORE</h1>
+                <div class="brand-sub">COAST WALK 80KM • EDITION</div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-hud" id="muteBtn" onclick="toggleMute()" title="Geluid">🔊</button>
+                <button class="btn-hud" onclick="showStats()" title="Statistieken">📊</button>
+            </div>
+        </header>
+
+        <div class="wanted-row">
+            <div>
+                <div class="rank-title" id="dashRankTitle">BEACH TOURIST</div>
+                <div class="rank-sub" id="dashLevelSub">LEVEL 1 • 0% VOLTOOID</div>
+            </div>
+            <div class="wanted-stars" id="wantedStars">★★★★★</div>
+        </div>
+
+        <div class="hud-bars-wrap">
+            <div class="hud-bar-label">
+                <span>CORE RESPECT / XP</span>
+                <span id="dashXpPct">0%</span>
+            </div>
+            <div class="hud-track"><div class="hud-fill-health" id="dashXpBar"></div></div>
+        </div>
+
+        <div class="gta-panel">
+            <div class="week-nav">
+                <button class="btn-hud" onclick="changeWeek(-1)">◀</button>
+                <div class="week-meta">
+                    <div class="week-title" id="weekDisplay">WEEK 1</div>
+                    <div class="mission-name" id="missionName">MISSION 01: BEACH RECON</div>
+                    <div class="rounds-badge" id="roundsBadge">2 RONDES • BEGINNER OPBOUW</div>
+                </div>
+                <button class="btn-hud" onclick="changeWeek(1)">▶</button>
+            </div>
+            <div class="tracker-container" id="weekTracker"></div>
+            <div class="tracker-caption">WEEKDOEL: 3 MISSIES / WEEK</div>
+        </div>
+
+        <div class="gta-panel panel-cyan">
+            <div class="panel-header-row">
+                <h3>MISSIE-CIRCUIT (11 OEFENINGEN)</h3>
+                <span class="tap-hint">TIK VOOR GIF / TIP</span>
+            </div>
+            <div id="previewList"></div>
+        </div>
+
+        <div class="bottom-action-bar">
+            <button class="big-btn" onclick="startWorkout()">START MISSIE ▶</button>
+        </div>
+    </div>
+
+    <!-- PLAYER / ACTIVE MISSION HUD -->
+    <div id="playerScreen" class="screen">
+        <div class="player-top-hud">
+            <div class="player-hud-row">
+                <div class="hud-level-badge"><span id="gameLevel">LVL 1</span> • <span id="gameRankShort" style="color:#fff;">BEACH TOURIST</span></div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <div class="session-clock" id="sessionTimerDisplay">00:00</div>
+                    <button class="btn-hud" style="height:32px; min-width:34px; font-size:0.85rem;" id="playerMuteBtn" onclick="toggleMute()">🔊</button>
+                </div>
+            </div>
+            <div class="dual-bars">
+                <div>
+                    <div class="mini-bar-label"><span>CORE XP</span><span>RANK</span></div>
+                    <div class="hud-track" style="height:8px;"><div class="hud-fill-health" id="gameXpBar"></div></div>
+                </div>
+                <div>
+                    <div class="mini-bar-label"><span>COAST ARMOR</span><span id="gameArmorText">0/22</span></div>
+                    <div class="hud-track" style="height:8px;"><div class="hud-fill-armor" id="gameArmorBar"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="player-center">
+            <div class="xp-float" id="xpFloat">+RESPECT</div>
+            <div class="switch-alert" id="switchAlert">WISSEL KANT!</div>
+
+            <div class="phase-banner" id="phaseBanner">KLAARMAKEN</div>
+            <h2 class="ex-title-player" id="exName">DE PLANK</h2>
+            <div class="round-subtitle" id="roundDisplay">RONDE 1 / 2 • OEFENING 1 / 11</div>
+
+            <div class="gif-frame">
+                <img id="playerGif" alt="Oefening voorbeeld">
+                <div class="gif-fallback" id="playerGifFallback">
+                    <div class="gif-fallback-title">UITVOERINGSTIP</div>
+                    <div class="gif-fallback-tip" id="playerGifTip"></div>
+                </div>
+            </div>
+
+            <div class="player-tip-bar" id="playerTipBar"></div>
+
+            <div class="timer-hud-box">
+                <div class="timer-number" id="timerDisplay">15</div>
+                <div class="timer-unit-label" id="timerUnit">SECONDEN</div>
+            </div>
+        </div>
+
+        <div class="player-controls">
+            <button id="actionBtn" class="big-btn btn-green" onclick="handleAction()" style="display:none;">KLAAR / VOLGENDE ✓</button>
+            <button id="skipBtn" class="big-btn btn-skip" onclick="skipRest()" style="display:none;">SKIP RUST ⏭</button>
+            <div class="control-row-secondary">
+                <button id="pauseBtn" class="btn-ctrl" onclick="togglePause()">⏸ PAUZE</button>
+                <button id="stopBtn" class="btn-ctrl danger" onclick="handleStopClick()">✕ AFBREKEN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATS / GTA PAUSE MENU -->
+    <div id="statsScreen" class="screen">
+        <header>
+            <div class="brand-wrap">
+                <h1>STATISTIEKEN</h1>
+                <div class="brand-sub">COAST 80 PROFILE &amp; LOGS</div>
+            </div>
+            <button class="btn-hud" onclick="closeStats()">✕</button>
+        </header>
+        <div id="statsContent"></div>
+    </div>
+
+    <!-- MODAL: MISSION PASSED / FAILED -->
+    <div id="resultModal" class="modal-overlay">
+        <div class="modal-box" id="resultModalBox">
+            <h2 class="gta-banner-title" id="modalTitle">MISSION PASSED!</h2>
+            <div class="gta-respect" id="modalRespect">+RESPECT</div>
+            <p class="modal-text" id="modalText">Sessie &amp; XP opgeslagen.</p>
+            <button class="modal-btn" onclick="closeResultModal()">VERDER</button>
+        </div>
+    </div>
+
+    <!-- MODAL: PREVIEW GIF / TIP -->
+    <div id="previewModal" class="modal-overlay" onclick="if(event.target===this) closePreviewModal()">
+        <div class="modal-box preview-box">
+            <div class="cat-tag" id="previewModalCat" style="display:inline-block; margin-bottom:8px;">CORE</div>
+            <h2 class="gta-banner-title" id="previewModalTitle" style="font-size:2.1rem; color:#fff; margin-bottom:12px;">DE PLANK</h2>
+            <div class="gif-frame" style="margin:0 auto 14px auto;">
+                <img id="previewGif" alt="Oefening voorbeeld">
+                <div class="gif-fallback" id="previewGifFallback">
+                    <div class="gif-fallback-title">VOEG GIF TOE IN MAPJE /gifs</div>
+                    <div class="gif-fallback-tip" id="previewGifTip"></div>
+                </div>
+            </div>
+            <p class="modal-text" id="previewModalTip"></p>
+            <button class="modal-btn" onclick="closePreviewModal()">SLUITEN</button>
+        </div>
+    </div>
+
+<script>
+    const SAVE_KEY = 'gta6_coast80_v1';
+    const PREP_TIME = 15;   // 15 sec rust/wissel voor beginners
+    const ROUND_REST = 90;  // 90 sec rust na volledige ronde
+
+    const RANKS = [
+        { min: 1,  name: 'BEACH TOURIST' },
+        { min: 10, name: 'BOARDWALK ROOKIE' },
+        { min: 20, name: 'DUNE RUNNER' },
+        { min: 35, name: 'VICE HUSTLER' },
+        { min: 50, name: 'COAST ENFORCER' },
+        { min: 65, name: 'SAND COMMANDER' },
+        { min: 80, name: 'IRON UNDERBOSS' },
+        { min: 95, name: '80KM KINGPIN' }
+    ];
+
+    const MISSION_NAMES = {
+        1: 'MISSION 01: BEACH RECON',
+        2: 'MISSION 02: BOARDWALK PATROL',
+        3: 'MISSION 03: DUNE RUNNER',
+        4: 'MISSION 04: CORE LOCKDOWN',
+        5: 'MISSION 05: VICE ENDURANCE',
+        6: 'MISSION 06: SANDSTORM PREP',
+        7: 'MISSION 07: IRON SHINS',
+        8: 'FINALE: THE 80KM HEIST'
+    };
+
+    // 11 OEFENINGEN (100% LICHAAMSGEWICHT - FOCUS BUIK + 80KM COAST ARMOR + RUG)
+    const exercises = [
+        { id: 'plank',       name: 'De Plank',                  cat: 'CORE',  type: 'time', unit: 'sec', gif: 'gifs/plank.gif',       tip: 'Ellebogen onder schouders, billen en buik aanspannen. Niet doorhangen in je onderrug.' },
+        { id: 'lunges',      name: 'Reverse Lunges (L+R)',      cat: 'ARMOR', type: 'reps', unit: 'x',   gif: 'gifs/lunges.gif',      tip: 'Stap rustig achteruit en zak recht omlaag. Wissel links en rechts af (totaal aantal).' },
+        { id: 'legraise',    name: 'Lying Leg Raises',          cat: 'CORE',  type: 'reps', unit: 'x',   gif: 'gifs/legraise.gif',    tip: 'Duw je onderrug stevig tegen de mat. Knieën licht buigen mag als je rug hol trekt.' },
+        { id: 'glutebridge', name: 'Single-Leg Glute Bridges',  cat: 'ARMOR', type: 'reps', unit: 'x',   gif: 'gifs/glutebridge.gif', tip: 'Duw op vanuit één hiel en knijp je bil 1 sec samen. Doe de helft links, helft rechts.' },
+        { id: 'sideplank',   name: 'Side Plank (L + R)',        cat: 'CORE',  type: 'time', unit: 'sec', gif: 'gifs/sideplank.gif',   tip: 'Wissel van kant bij het piepje halverwege! Onderste knie op de mat mag in week 1–2.', halfwayAlert: true },
+        { id: 'tibialis',    name: 'Tibialis Raises (muur)',    cat: 'ARMOR', type: 'reps', unit: 'x',   gif: 'gifs/tibialis.gif',    tip: 'Rug tegen de muur, benen recht, trek tenen hoog op richting schenen. Beschermt tegen shin splints.' },
+        { id: 'bicycle',     name: 'Bicycle Crunches (traag)',  cat: 'CORE',  type: 'reps', unit: 'x',   gif: 'gifs/bicycle.gif',     tip: 'Draai traag en gecontroleerd vanuit je schouder naar je knie. Niet aan je nek trekken.' },
+        { id: 'calfraises',  name: 'Calf Raises',               cat: 'ARMOR', type: 'reps', unit: 'x',   gif: 'gifs/calfraises.gif',  tip: 'Week 1–4 op 2 benen traag op en neer; vanaf week 5 per been (helft L, helft R) voor extra kracht.' },
+        { id: 'pushup',      name: 'Push-ups',                  cat: 'UPPER', type: 'reps', unit: 'x',   gif: 'gifs/pushup.gif',      tip: 'Lichaam als één rechte plank. Op de knieën of handen op een stevige tafel/bank mag altijd.' },
+        { id: 'superman',    name: 'Superman Pulls (rug)',      cat: 'UPPER', type: 'reps', unit: 'x',   gif: 'gifs/superman.gif',    tip: 'Lig op je buik, til borst licht op en trek je ellebogen krachtig naar je ribben (knijp schouderbladen samen).' },
+        { id: 'leghold',     name: 'Leg Hold',                  cat: 'CORE',  type: 'time', unit: 'sec', gif: 'gifs/leghold.gif',     tip: 'Benen gestrekt net boven de grond houden. Komt je onderrug los? Houd je benen hoger (45°).' }
+    ];
+
+    // 8-WEKEN BEGINNER -> COAST READY SCHEMA
+    const weeklyProgression = {
+        1: { rounds: 2, plank: 25, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 20, tibialis: 12, bicycle: 12, calfraises: 12, pushup: 6,  superman: 8,  leghold: 15 },
+        2: { rounds: 2, plank: 30, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 24, tibialis: 14, bicycle: 14, calfraises: 14, pushup: 8,  superman: 10, leghold: 20 },
+        3: { rounds: 3, plank: 35, lunges: 14, legraise: 10, glutebridge: 14, sideplank: 30, tibialis: 16, bicycle: 16, calfraises: 16, pushup: 10, superman: 10, leghold: 25 },
+        4: { rounds: 3, plank: 45, lunges: 16, legraise: 12, glutebridge: 16, sideplank: 36, tibialis: 18, bicycle: 20, calfraises: 18, pushup: 12, superman: 12, leghold: 30 },
+        5: { rounds: 3, plank: 50, lunges: 18, legraise: 14, glutebridge: 18, sideplank: 40, tibialis: 20, bicycle: 22, calfraises: 20, pushup: 14, superman: 14, leghold: 35 },
+        6: { rounds: 3, plank: 60, lunges: 20, legraise: 15, glutebridge: 20, sideplank: 46, tibialis: 22, bicycle: 24, calfraises: 22, pushup: 16, superman: 15, leghold: 40 },
+        7: { rounds: 3, plank: 65, lunges: 22, legraise: 16, glutebridge: 22, sideplank: 50, tibialis: 24, bicycle: 26, calfraises: 24, pushup: 18, superman: 16, leghold: 42 },
+        8: { rounds: 3, plank: 75, lunges: 24, legraise: 18, glutebridge: 24, sideplank: 60, tibialis: 25, bicycle: 30, calfraises: 26, pushup: 20, superman: 18, leghold: 45 }
+    };
+
+    // Totaal oefeningen over 8 weken (3 sessies/week) = 726
+    const TOTAL_EXERCISES_IN_PROGRAM = Object.values(weeklyProgression).reduce((sum, w) => sum + (w.rounds * 3 * exercises.length), 0);
+
+    let state = {
+        currentWeek: 1,
+        history: [],
+        totalExercisesDone: 0,
+        muted: false,
+        isActive: false,
+        isPaused: false,
+        round: 1,
+        totalRounds: 2,
+        exIndex: 0,
+        sessionStepsDone: 0,
+        phase: 'idle',
+        timeLeft: 0,
+        timerInterval: null,
+        sessionInterval: null,
+        sessionDuration: 0,
+        stopConfirmTimeout: null,
+        halfwayTriggered: false
+    };
+
+    // ================= AUDIO (VEILIG OP MOBIEL) =================
+    let audioCtx = null;
+    function getAudioCtx() {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.12, type = 'sine', delay = 0, vol = 0.18) {
+        if (state.muted) return;
+        try {
+            const ctx = getAudioCtx();
+            const now = ctx.currentTime + delay;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(vol, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+        } catch (e) {}
+    }
+
+    function playMissionPassedSound() {
+        playTone(392.00, 0.16, 'triangle', 0.00, 0.22); // G4
+        playTone(493.88, 0.16, 'triangle', 0.14, 0.22); // B4
+        playTone(587.33, 0.20, 'triangle', 0.28, 0.22); // D5
+        playTone(783.99, 0.55, 'triangle', 0.44, 0.24); // G5
+        playTone(392.00, 0.55, 'sine',     0.44, 0.15);
+    }
+
+    function playWastedSound() {
+        playTone(180, 0.35, 'sawtooth', 0.0, 0.14);
+        playTone(130, 0.50, 'sawtooth', 0.25, 0.14);
+    }
+
+    function toggleMute() {
+        state.muted = !state.muted;
+        saveData();
+        updateMuteButtons();
+    }
+
+    function updateMuteButtons() {
+        const icon = state.muted ? '🔇' : '🔊';
+        document.getElementById('muteBtn').innerText = icon;
+        document.getElementById('playerMuteBtn').innerText = icon;
+    }
+
+    // ================= WAKE LOCK =================
+    let wakeLock = null;
+    async function requestWakeLock() {
+        try {
+            if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
+        } catch (e) {}
+    }
+    async function releaseWakeLock() {
+        try {
+            if (wakeLock !== null) { await wakeLock.release(); wakeLock = null; }
+        } catch (e) { wakeLock = null; }
+    }
+
+    // ================= INIT & OPSLAG =================
+    window.onload = function() {
+        const saved = localStorage.getItem(SAVE_KEY);
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                state.currentWeek = parsed.currentWeek || 1;
+                state.history = parsed.history || [];
+                state.totalExercisesDone = parsed.totalExercisesDone || 0;
+                state.muted = !!parsed.muted;
+            } catch (e) {}
+        }
+        updateMuteButtons();
+        updateLevelUI();
+        renderDashboard();
+    };
+
+    function saveData() {
+        localStorage.setItem(SAVE_KEY, JSON.stringify({
+            currentWeek: state.currentWeek,
+            history: state.history,
+            totalExercisesDone: state.totalExercisesDone,
+            muted: state.muted
+        }));
+    }
+
+    // ================= LEVEL & RANG =================
+    function getLevelInfo() {
+        const rawLevel = (state.totalExercisesDone / TOTAL_EXERCISES_IN_PROGRAM) * 100;
+        const level = Math.min(100, Math.floor(rawLevel) + 1);
+        const progress = level === 100 ? 100 : (rawLevel % 1) * 100;
+        const overallPct = Math.min(100, Math.round((state.totalExercisesDone / TOTAL_EXERCISES_IN_PROGRAM) * 100));
+        let rankName = RANKS[0].name;
+        for (const r of RANKS) {
+            if (level >= r.min) rankName = r.name;
+        }
+        return { level, progress, overallPct, rankName };
+    }
+
+    function updateLevelUI() {
+        const info = getLevelInfo();
+        document.getElementById('dashRankTitle').innerText = info.rankName;
+        document.getElementById('dashLevelSub').innerText = `LEVEL ${info.level} • ${info.overallPct}% COAST READY`;
+        document.getElementById('dashXpPct').innerText = `${Math.round(info.progress)}% NAAR LVL ${Math.min(100, info.level + 1)}`;
+        document.getElementById('dashXpBar').style.width = `${info.progress}%`;
+
+        document.getElementById('gameLevel').innerText = `LVL ${info.level}`;
+        document.getElementById('gameRankShort').innerText = info.rankName;
+        document.getElementById('gameXpBar').style.width = `${info.progress}%`;
+    }
+
+    function renderWantedStars(workoutsThisWeek) {
+        const totalSessions = state.history.length;
+        // 1 ster per sessie deze week (max 3) + bonussterren bij 8 en 16 totale sessies
+        let stars = Math.min(3, workoutsThisWeek);
+        if (totalSessions >= 8) stars = Math.min(5, stars + 1);
+        if (totalSessions >= 16) stars = Math.min(5, stars + 1);
+        let html = '';
+        for (let i = 1; i <= 5; i++) {
+            html += `<span class="star ${i <= stars ? 'lit' : ''}">★</span>`;
+        }
+        document.getElementById('wantedStars').innerHTML = html;
+    }
+
+    // ================= DASHBOARD =================
+    function renderDashboard() {
+        const weekData = weeklyProgression[state.currentWeek];
+        document.getElementById('weekDisplay').innerText = `WEEK ${state.currentWeek}`;
+        document.getElementById('missionName').innerText = MISSION_NAMES[state.currentWeek];
+        document.getElementById('roundsBadge').innerText =
+            weekData.rounds === 2 ? '2 RONDES • BEGINNER OPBOUW' : '3 RONDES • VOLLEDIG CIRCUIT';
+
+        const list = document.getElementById('previewList');
+        list.innerHTML = '';
+        exercises.forEach((ex, idx) => {
+            list.innerHTML += `
+                <div class="preview-item" onclick="openPreviewModal(${idx})">
+                    <div class="preview-left">
+                        <span class="cat-tag cat-${ex.cat}">${ex.cat}</span>
+                        <span class="preview-name">${ex.name}</span>
+                    </div>
+                    <span class="preview-val">${weekData[ex.id]} ${ex.unit}</span>
+                </div>`;
+        });
+
+        const workoutsThisWeek = state.history.filter(h => h.week === state.currentWeek).length;
+        const tracker = document.getElementById('weekTracker');
+        tracker.innerHTML = '';
+        const slots = Math.max(3, workoutsThisWeek);
+        for (let i = 0; i < slots; i++) {
+            const done = i < workoutsThisWeek;
+            tracker.innerHTML += `<div class="mission-slot ${done ? 'completed' : ''}">${done ? '✓' : (i + 1)}</div>`;
+        }
+        renderWantedStars(workoutsThisWeek);
+    }
+
+    function changeWeek(dir) {
+        const next = state.currentWeek + dir;
+        if (next < 1 || next > 8) return;
+        state.currentWeek = next;
+        saveData();
+        renderDashboard();
+    }
+
+    // ================= GIF HELPER (MET FALLBACK) =================
+    function loadGifInto(imgEl, fallbackEl, tipEl, gifPath, fallbackText) {
+        imgEl.onload = null;
+        imgEl.onerror = null;
+        imgEl.style.display = 'none';
+        fallbackEl.style.display = 'flex';
+        tipEl.innerText = fallbackText;
+
+        if (!gifPath) return;
+
+        imgEl.onload = function() {
+            imgEl.style.display = 'block';
+            fallbackEl.style.display = 'none';
+        };
+        imgEl.onerror = function() {
+            imgEl.style.display = 'none';
+            fallbackEl.style.display = 'flex';
+        };
+        imgEl.src = gifPath;
+    }
+
+    function openPreviewModal(index) {
+        const ex = exercises[index];
+        const catEl = document.getElementById('previewModalCat');
+        catEl.innerText = ex.cat;
+        catEl.className = `cat-tag cat-${ex.cat}`;
+        document.getElementById('previewModalTitle').innerText = ex.name;
+        document.getElementById('previewModalTip').innerText = ex.tip;
+
+        loadGifInto(
+            document.getElementById('previewGif'),
+            document.getElementById('previewGifFallback'),
+            document.getElementById('previewGifTip'),
+            ex.gif,
+            `Bestand: ${ex.gif}`
+        );
+        document.getElementById('previewModal').classList.add('show');
+    }
+
+    function closePreviewModal() {
+        document.getElementById('previewModal').classList.remove('show');
+    }
+
+    // ================= WORKOUT ENGINE =================
+    function startWorkout() {
+        getAudioCtx();
+        requestWakeLock();
+        clearAllTimers();
+
+        state.isActive = true;
+        state.isPaused = false;
+        state.round = 1;
+        state.totalRounds = weeklyProgression[state.currentWeek].rounds;
+        state.exIndex = 0;
+        state.sessionStepsDone = 0;
+        state.sessionDuration = 0;
+
+        resetStopButton();
+        updatePauseButton();
+        updateLevelUI();
+        updateArmorBar();
+        updateSessionClockUI();
+
+        state.sessionInterval = setInterval(() => {
+            if (!state.isPaused && state.isActive) {
+                state.sessionDuration++;
+                updateSessionClockUI();
+            }
+        }, 1000);
+
+        document.getElementById('dashboardScreen').classList.remove('active');
+        document.getElementById('playerScreen').classList.add('active');
+        startPrep();
+    }
+
+    function clearAllTimers() {
+        if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+        if (state.sessionInterval) { clearInterval(state.sessionInterval); state.sessionInterval = null; }
+        if (state.stopConfirmTimeout) { clearTimeout(state.stopConfirmTimeout); state.stopConfirmTimeout = null; }
+    }
+
+    function updateSessionClockUI() {
+        const m = Math.floor(state.sessionDuration / 60).toString().padStart(2, '0');
+        const s = (state.sessionDuration % 60).toString().padStart(2, '0');
+        document.getElementById('sessionTimerDisplay').innerText = `${m}:${s}`;
+    }
+
+    function updateArmorBar() {
+        const totalSteps = state.totalRounds * exercises.length;
+        const pct = Math.min(100, (state.sessionStepsDone / totalSteps) * 100);
+        document.getElementById('gameArmorBar').style.width = `${pct}%`;
+        document.getElementById('gameArmorText').innerText = `${state.sessionStepsDone}/${totalSteps}`;
+    }
+
+    function startPrep() {
+        if (state.timerInterval) clearInterval(state.timerInterval);
+        state.phase = 'prep';
+        state.timeLeft = PREP_TIME;
+        const ex = exercises[state.exIndex];
+        const target = weeklyProgression[state.currentWeek][ex.id];
+
+        document.getElementById('playerScreen').className = 'screen active state-rest';
+        document.getElementById('phaseBanner').innerText = 'KLAARMAKEN / WISSEL';
+        document.getElementById('exName').innerText = ex.name;
+        document.getElementById('roundDisplay').innerText = `RONDE ${state.round} / ${state.totalRounds} • OEFENING ${state.exIndex + 1} / ${exercises.length}`;
+        document.getElementById('playerTipBar').innerText = `Straks: ${target} ${ex.unit} — ${ex.tip}`;
+        document.getElementById('timerUnit').innerText = 'SECONDEN';
+        document.getElementById('actionBtn').style.display = 'none';
+        document.getElementById('skipBtn').style.display = 'block';
+
+        loadGifInto(
+            document.getElementById('playerGif'),
+            document.getElementById('playerGifFallback'),
+            document.getElementById('playerGifTip'),
+            ex.gif,
+            ex.tip
+        );
+
+        updateTimerDisplay();
+        state.timerInterval = setInterval(() => {
+            if (state.isPaused) return;
+            state.timeLeft--;
+            updateTimerDisplay();
+            if (state.timeLeft > 0 && state.timeLeft <= 3) playTone(600, 0.08);
+            if (state.timeLeft <= 0) {
+                playTone(920, 0.18, 'triangle');
+                startExercise();
+            }
+        }, 1000);
+    }
+
+    function startExercise() {
+        if (state.timerInterval) clearInterval(state.timerInterval);
+        const ex = exercises[state.exIndex];
+        const targetVal = weeklyProgression[state.currentWeek][ex.id];
+        state.halfwayTriggered = false;
+
+        document.getElementById('exName').innerText = ex.name;
+        document.getElementById('roundDisplay').innerText = `RONDE ${state.round} / ${state.totalRounds} • OEFENING ${state.exIndex + 1} / ${exercises.length}`;
+        document.getElementById('playerTipBar').innerText = ex.tip;
+        document.getElementById('skipBtn').style.display = 'none';
+
+        loadGifInto(
+            document.getElementById('playerGif'),
+            document.getElementById('playerGifFallback'),
+            document.getElementById('playerGifTip'),
+            ex.gif,
+            ex.tip
+        );
+
+        if (ex.type === 'time') {
+            state.phase = 'work';
+            state.timeLeft = targetVal;
+            const halfwayPoint = Math.floor(targetVal / 2);
+
+            document.getElementById('playerScreen').className = 'screen active state-work';
+            document.getElementById('phaseBanner').innerText = 'HOU VOL!';
+            document.getElementById('timerUnit').innerText = 'SECONDEN';
+            document.getElementById('actionBtn').style.display = 'none';
+            updateTimerDisplay();
+
+            state.timerInterval = setInterval(() => {
+                if (state.isPaused) return;
+                state.timeLeft--;
+                updateTimerDisplay();
+
+                if (ex.halfwayAlert && !state.halfwayTriggered && state.timeLeft === halfwayPoint && halfwayPoint > 0) {
+                    state.halfwayTriggered = true;
+                    playTone(1046, 0.15, 'triangle', 0);
+                    playTone(1318, 0.20, 'triangle', 0.14);
+                    triggerSwitchAlert();
+                } else if (state.timeLeft > 0 && state.timeLeft <= 3) {
+                    playTone(880, 0.09);
+                }
+
+                if (state.timeLeft <= 0) {
+                    playTone(1200, 0.25, 'triangle');
+                    completeStep();
+                }
+            }, 1000);
+        } else {
+            state.phase = 'manual';
+            document.getElementById('playerScreen').className = 'screen active state-manual';
+            document.getElementById('phaseBanner').innerText = 'HERHALINGEN';
+            document.getElementById('timerDisplay').innerText = targetVal;
+            document.getElementById('timerUnit').innerText = 'HERHALINGEN';
+            document.getElementById('actionBtn').style.display = 'block';
+        }
+    }
+
+    function triggerSwitchAlert() {
+        const el = document.getElementById('switchAlert');
+        el.classList.remove('flash');
+        void el.offsetWidth;
+        el.classList.add('flash');
+    }
+
+    function handleAction() {
+        if (state.phase !== 'manual' || state.isPaused) return;
+        state.phase = 'transition';
+        playTone(980, 0.12, 'triangle');
+        completeStep();
+    }
+
+    function skipRest() {
+        if (state.isPaused) return;
+        if (state.phase === 'prep' || state.phase === 'round_rest') {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            playTone(750, 0.1);
+            startExercise();
+        }
+    }
+
+    function completeStep() {
+        state.totalExercisesDone++;
+        state.sessionStepsDone++;
+        saveData();
+        updateLevelUI();
+        updateArmorBar();
+
+        const floatEl = document.getElementById('xpFloat');
+        floatEl.classList.remove('animate');
+        void floatEl.offsetWidth;
+        floatEl.classList.add('animate');
+
+        nextStep();
+    }
+
+    function nextStep() {
+        if (state.timerInterval) clearInterval(state.timerInterval);
+        if (state.exIndex < exercises.length - 1) {
+            state.exIndex++;
+            startPrep();
+        } else if (state.round < state.totalRounds) {
+            state.round++;
+            state.exIndex = 0;
+            startRoundRest();
+        } else {
+            finishWorkout(true);
+        }
+    }
+
+    function startRoundRest() {
+        state.phase = 'round_rest';
+        state.timeLeft = ROUND_REST;
+
+        document.getElementById('playerScreen').className = 'screen active state-rest';
+        document.getElementById('phaseBanner').innerText = 'GROTE PAUZE';
+        document.getElementById('exName').innerText = 'OP ADEM KOMEN';
+        document.getElementById('roundDisplay').innerText = `STRAKS: RONDE ${state.round} / ${state.totalRounds}`;
+        document.getElementById('playerTipBar').innerText = `Volgende oefening: ${exercises[0].name}`;
+        document.getElementById('timerUnit').innerText = 'SECONDEN';
+        document.getElementById('actionBtn').style.display = 'none';
+        document.getElementById('skipBtn').style.display = 'block';
+
+        loadGifInto(
+            document.getElementById('playerGif'),
+            document.getElementById('playerGifFallback'),
+            document.getElementById('playerGifTip'),
+            null,
+            'Drink een slokje water, schud je benen los en maak je klaar voor de volgende ronde.'
+        );
+
+        updateTimerDisplay();
+        state.timerInterval = setInterval(() => {
+            if (state.isPaused) return;
+            state.timeLeft--;
+            updateTimerDisplay();
+            if (state.timeLeft > 0 && state.timeLeft <= 5) playTone(600, 0.08);
+            if (state.timeLeft <= 0) {
+                playTone(950, 0.2, 'triangle');
+                startExercise();
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        document.getElementById('timerDisplay').innerText = Math.max(0, state.timeLeft);
+    }
+
+    // ================= PAUZE & AFBREKEN =================
+    function togglePause() {
+        state.isPaused = !state.isPaused;
+        updatePauseButton();
+    }
+
+    function updatePauseButton() {
+        const btn = document.getElementById('pauseBtn');
+        if (state.isPaused) {
+            btn.innerText = '▶ HERVAT';
+            btn.classList.add('paused');
+        } else {
+            btn.innerText = '⏸ PAUZE';
+            btn.classList.remove('paused');
+        }
+    }
+
+    function handleStopClick() {
+        const btn = document.getElementById('stopBtn');
+        if (!btn.classList.contains('confirm-stop')) {
+            btn.classList.add('confirm-stop');
+            btn.innerText = 'ZEKER STOPPEN?';
+            if (state.stopConfirmTimeout) clearTimeout(state.stopConfirmTimeout);
+            state.stopConfirmTimeout = setTimeout(resetStopButton, 4000);
+        } else {
+            quitWorkout();
+        }
+    }
+
+    function resetStopButton() {
+        const btn = document.getElementById('stopBtn');
+        btn.classList.remove('confirm-stop');
+        btn.innerText = '✕ AFBREKEN';
+    }
+
+    function quitWorkout() {
+        state.isActive = false;
+        clearAllTimers();
+        releaseWakeLock();
+        resetStopButton();
+        playWastedSound();
+        openResultModal('MISSION FAILED', 'WASTED', 'Je behaalde XP is wel opgeslagen, maar de sessie telt niet mee voor je weekdoel.', false);
+    }
+
+    function finishWorkout(success) {
+        state.isActive = false;
+        clearAllTimers();
+        releaseWakeLock();
+        resetStopButton();
+        if (success) {
+            state.history.push({
+                date: new Date().toISOString(),
+                week: state.currentWeek,
+                rounds: state.totalRounds,
+                duration: state.sessionDuration
+            });
+            saveData();
+            playMissionPassedSound();
+            const m = Math.floor(state.sessionDuration / 60);
+            const s = state.sessionDuration % 60;
+            openResultModal('MISSION PASSED!', '+RESPECT', `${MISSION_NAMES[state.currentWeek]} voltooid in ${m}m ${s}s.`, true);
+        }
+    }
+
+    function openResultModal(title, respect, text, isSuccess) {
+        const box = document.getElementById('resultModalBox');
+        box.className = isSuccess ? 'modal-box' : 'modal-box failed';
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalRespect').innerText = respect;
+        document.getElementById('modalText').innerText = text;
+        document.getElementById('resultModal').classList.add('show');
+    }
+
+    function closeResultModal() {
+        document.getElementById('resultModal').classList.remove('show');
+        document.getElementById('playerScreen').classList.remove('active');
+        document.getElementById('dashboardScreen').classList.add('active');
+        updateLevelUI();
+        renderDashboard();
+    }
+
+    // ================= STATISTIEKEN (GTA PAUSE MENU) =================
+    function showStats() {
+        document.getElementById('dashboardScreen').classList.remove('active');
+        document.getElementById('statsScreen').classList.add('active');
+        calculateStats();
+    }
+
+    function closeStats() {
+        document.getElementById('statsScreen').classList.remove('active');
+        document.getElementById('dashboardScreen').classList.add('active');
+    }
+
+    function buildSkillBar(label, pct, color) {
+        let segs = '';
+        for (let i = 0; i < 5; i++) {
+            const segFill = Math.max(0, Math.min(100, (pct - i * 20) * 5));
+            segs += `<div class="skill-seg"><div class="skill-seg-fill" style="width:${segFill}%; background:${color};"></div></div>`;
+        }
+        return `
+            <div class="skill-row">
+                <div class="skill-header"><span>${label}</span><span style="color:${color}">${Math.round(pct)}%</span></div>
+                <div class="skill-segments">${segs}</div>
+            </div>`;
+    }
+
+    function calculateStats() {
+        const container = document.getElementById('statsContent');
+        const grandTotal = {};
+        exercises.forEach(ex => grandTotal[ex.id] = 0);
+
+        let totalSecondsTrained = 0;
+        let weeksHtml = '';
+
+        for (let w = 1; w <= 8; w++) {
+            const workouts = state.history.filter(h => h.week === w);
+            if (workouts.length === 0) continue;
+
+            const targets = weeklyProgression[w];
+            let totalRoundsInWeek = 0;
+            workouts.forEach(h => {
+                if (h.duration) totalSecondsTrained += h.duration;
+                totalRoundsInWeek += (h.rounds || targets.rounds);
+            });
+
+            let rows = '';
+            exercises.forEach(ex => {
+                const sumEx = targets[ex.id] * totalRoundsInWeek;
+                grandTotal[ex.id] += sumEx;
+                rows += `<div class="stats-detail-row"><span>${ex.name}</span><span>${sumEx} ${ex.unit}</span></div>`;
+            });
+
+            weeksHtml += `
+                <div class="gta-panel panel-cyan">
+                    <div class="panel-header-row">
+                        <h3>WEEK ${w} — ${MISSION_NAMES[w]}</h3>
+                        <span class="tap-hint">${workouts.length}x VOLTOOID</span>
+                    </div>
+                    ${rows}
+                </div>`;
+        }
+
+        const totalPct = Math.min(100, (state.totalExercisesDone / TOTAL_EXERCISES_IN_PROGRAM) * 100);
+        const disciplinePct = Math.min(100, (state.history.length / 24) * 100);
+
+        const skillsHtml = `
+            <div class="gta-panel panel-gold">
+                <div class="panel-header-row"><h3 style="color:var(--gta-gold);">GTA PLAYER STATS</h3><span class="tap-hint">${state.history.length} / 24 MISSIES</span></div>
+                ${buildSkillBar('CORE & BUIK', totalPct, 'var(--gta-green)')}
+                ${buildSkillBar('COAST ARMOR (80KM)', totalPct, 'var(--vice-cyan)')}
+                ${buildSkillBar('UPPER & RUG', totalPct, 'var(--gta-gold)')}
+                ${buildSkillBar('DISCIPLINE', disciplinePct, 'var(--vice-pink)')}
+            </div>`;
+
+        if (state.history.length === 0) {
+            container.innerHTML = skillsHtml + '<div class="gta-panel" style="text-align:center; padding:30px; color:var(--text-mute);">Nog geen voltooide missies. Start Week 1 om je eerste stats vrij te spelen!</div>';
+            return;
+        }
+
+        const hrs = Math.floor(totalSecondsTrained / 3600);
+        const mins = Math.floor((totalSecondsTrained % 3600) / 60);
+        const timeStr = hrs > 0 ? `${hrs}u ${mins}m` : `${mins} min`;
+
+        let grandRows = '';
+        exercises.forEach(ex => {
+            grandRows += `<div class="stats-detail-row"><span>${ex.name}</span><span class="stats-val-gold">${grandTotal[ex.id]} ${ex.unit}</span></div>`;
+        });
+
+        const grandHtml = `
+            <div class="gta-panel">
+                <div class="panel-header-row"><h3 style="color:var(--vice-pink);">TOTAAL ALLER TIJDEN</h3></div>
+                <div class="stats-time-big">⏱️ ${timeStr}</div>
+                ${grandRows}
+            </div>`;
+
+        container.innerHTML = skillsHtml + grandHtml + weeksHtml;
+    }
+</script>
+</body>
+</html>
