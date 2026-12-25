@@ -66,7 +66,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             padding: 12px 14px;
             background: linear-gradient(135deg, rgba(255, 46, 147, 0.2), rgba(0, 240, 255, 0.1));
             border: 2px solid rgba(255, 46, 147, 0.55);
@@ -120,13 +120,72 @@
         }
         .btn-hud:active { transform: scale(0.94); }
         .btn-hud:hover { border-color: var(--vice-cyan); }
-        .btn-profile-pill {
-            border-color: rgba(255, 200, 61, 0.65);
-            color: var(--gta-gold);
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+
+        /* ================= ACTIEF PROFIEL BALK (NA INLOGGEN) ================= */
+        .active-user-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            margin-bottom: 14px;
+            background: var(--card-bg-strong);
+            border: 2.5px solid var(--active-color, var(--gta-gold));
+            border-radius: var(--radius);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
+        .active-user-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .active-user-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            color: #0b0618;
+            background: var(--active-color, var(--gta-gold));
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+        }
+        .active-user-label {
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            color: var(--text-mute);
+            text-transform: uppercase;
+        }
+        .active-user-name {
+            font-family: var(--font-display);
+            font-size: 1.85rem;
+            line-height: 0.95;
+            letter-spacing: 1.5px;
+            color: var(--active-color, var(--gta-gold));
+            margin-top: 2px;
+        }
+        .btn-switch-user {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            color: #fff;
+            padding: 9px 13px;
+            font-family: var(--font-ui);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.12s, border-color 0.2s;
+        }
+        .btn-switch-user:active { transform: scale(0.95); }
+        .btn-switch-user:hover { border-color: var(--active-color, var(--gta-gold)); }
 
         /* ================= CHARACTER SELECT SCREEN ================= */
         #profileScreen {
@@ -563,7 +622,6 @@
         }
         .tracker-caption { text-align: center; margin-top: 9px; color: var(--text-mute); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
 
-        /* MOEILIJKHEIDSGRAAD SELECTOR */
         .diff-wrap {
             margin-top: 14px;
             padding-top: 12px;
@@ -687,8 +745,8 @@
             max-width: 528px;
             padding: 15px 20px;
             font-family: var(--font-display);
-            font-size: 1.9rem;
-            letter-spacing: 2.5px;
+            font-size: 1.85rem;
+            letter-spacing: 2.2px;
             cursor: pointer;
             box-shadow: 0 8px 28px rgba(255, 46, 147, 0.5);
             text-transform: uppercase;
@@ -757,7 +815,6 @@
         .dual-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .mini-bar-label { font-size: 0.62rem; font-weight: 800; text-transform: uppercase; color: var(--text-soft); margin-bottom: 3px; display: flex; justify-content: space-between; }
 
-        /* MAIN BODY WRAPPER (PORTRAIT: STACKED, LANDSCAPE: 2 KOLOMMEN) */
         .player-body {
             flex: 1;
             display: flex;
@@ -836,7 +893,6 @@
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
         }
 
-        /* VOLLE BREEDTE 4:3 FOTO-KAART */
         .photo-frame {
             width: 100%;
             aspect-ratio: 4 / 3;
@@ -878,7 +934,6 @@
             border-radius: 8px;
         }
 
-        /* CHUNKY TIMER + L/R SPLIT INFO */
         .timer-hud-box {
             width: 100%;
             max-width: 320px;
@@ -977,7 +1032,7 @@
         .btn-ctrl.danger { background: rgba(255, 71, 87, 0.14); border-color: rgba(255, 71, 87, 0.75); color: #ff7b86; }
         .btn-ctrl.confirm-stop { background: var(--gta-red); color: #fff; border-color: #fff; }
 
-        /* ================= LANDSCAPE SPLIT-SCREEN (TELEFOON DWARS OP MATJE) ================= */
+        /* ================= LANDSCAPE SPLIT-SCREEN ================= */
         @media (orientation: landscape) and (min-width: 580px) {
             #playerScreen {
                 max-width: 980px;
@@ -1178,11 +1233,22 @@
                 <div class="brand-sub" id="dashCloudStatus">● CLOUD SYNC</div>
             </div>
             <div class="header-actions">
-                <button class="btn-hud btn-profile-pill" id="switchProfileBtn" onclick="openProfileSelect()" title="Wissel profiel">👤 JORDEN</button>
                 <button class="btn-hud" id="muteBtn" onclick="toggleMute()" title="Geluid">🔊</button>
                 <button class="btn-hud" onclick="showStats()" title="Statistieken">📊</button>
             </div>
         </header>
+
+        <!-- DUIDELIJKE PROFIELBEVESTIGING NA INLOGGEN -->
+        <div class="active-user-banner" id="activeUserBanner">
+            <div class="active-user-left">
+                <div class="active-user-avatar" id="activeUserAvatar">J</div>
+                <div>
+                    <div class="active-user-label">INGELOGD ALS</div>
+                    <div class="active-user-name" id="activeUserName">JORDEN</div>
+                </div>
+            </div>
+            <button class="btn-switch-user" onclick="openProfileSelect()">⇄ WISSEL</button>
+        </div>
 
         <div class="profile-card">
             <div class="wanted-row">
@@ -1231,7 +1297,7 @@
         </div>
 
         <div class="bottom-action-bar">
-            <button class="big-btn" onclick="startWorkout()">START MISSIE ▶</button>
+            <button class="big-btn" id="startMissionBtn" onclick="startWorkout()">START MISSIE ▶</button>
         </div>
     </div>
 
@@ -1357,7 +1423,7 @@
         { id: 'joel',   name: 'Joël',   letter: 'J', color: '#00f0ff' },
         { id: 'lore',   name: 'Lore',   letter: 'L', color: '#ff2e93' },
         { id: 'jorden', name: 'Jorden', letter: 'J', color: '#ffc83d' },
-        { id: 'yarni',  name: 'Yarni',  letter: 'Y', color: '#38e54d' }
+        { id: 'dana',   name: 'Dana',   letter: 'D', color: '#38e54d' }
     ];
 
     const DIFF_LABELS = {
@@ -1606,7 +1672,6 @@
                 const localTs = local.updated_at ? new Date(local.updated_at).getTime() : 0;
                 const cloudTs = row.updated_at ? new Date(row.updated_at).getTime() : 0;
 
-                // Offline-bescherming: nieuwere lokale data met pendingSync wint van oudere clouddata
                 if (local.pendingSync && localTs > cloudTs) {
                     toPushUp.push(local);
                 } else {
@@ -1900,8 +1965,18 @@
     async function selectProfile(profileId) {
         state.activeProfileId = profileId;
         const meta = PROFILE_META.find(m => m.id === profileId);
-        document.getElementById('switchProfileBtn').innerText = `👤 ${meta.name}`;
-        document.getElementById('gamePlayerName').innerText = meta.name.toUpperCase();
+
+        // Actieve profielbalk + startknop + player HUD bijwerken
+        const banner = document.getElementById('activeUserBanner');
+        banner.style.setProperty('--active-color', meta.color);
+        document.getElementById('activeUserAvatar').innerText = meta.letter;
+        document.getElementById('activeUserName').innerText = meta.name.toUpperCase();
+        document.getElementById('startMissionBtn').innerText = `START MISSIE • ${meta.name.toUpperCase()} ▶`;
+
+        const gameNameEl = document.getElementById('gamePlayerName');
+        gameNameEl.innerText = meta.name.toUpperCase();
+        gameNameEl.style.color = meta.color;
+
         document.getElementById('statsSubtitle').innerText = `${meta.name.toUpperCase()} • CREW OVERZICHT`;
 
         syncActiveStateFromMap();
@@ -2043,7 +2118,6 @@
         try { if (wakeLock !== null) { await wakeLock.release(); wakeLock = null; } } catch (e) { wakeLock = null; }
     }
 
-    // WakeLock & klokvaste timer direct herstellen bij terugkeer naar tab/app
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && state.isActive) {
             requestWakeLock();
@@ -2182,7 +2256,6 @@
         updateArmorBar();
         updateSessionClockUI();
 
-        // Preload eerste 2 oefeningen direct
         preloadExerciseJpg(exercises[0].id);
         if (exercises[1]) preloadExerciseJpg(exercises[1].id);
 
@@ -2657,7 +2730,6 @@
             return;
         }
 
-        // Sessie-log met verwijderknop voor testsessies (nieuwste bovenaan)
         const indexedLogs = state.history
             .map((h, idx) => ({ h, idx }))
             .sort((a, b) => new Date(b.h.date || 0) - new Date(a.h.date || 0));
