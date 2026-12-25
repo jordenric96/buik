@@ -275,12 +275,12 @@
         leghold: 'deadbugs'
     };
 
-    // DE 4 PROFIELEN
+    // DE 4 PROFIELEN (MET VROUWENFOTO'S & AANGEPASTE OEFENINGEN VOOR LORE & DANA)
     const PROFILE_META = [
         { id: 'joel',   name: 'Joël',   letter: 'J', color: '#00f0ff' },
-        { id: 'lore',   name: 'Lore',   letter: 'L', color: '#ff2e93', overrides: WOMEN_OVERRIDES },
+        { id: 'lore',   name: 'Lore',   letter: 'L', color: '#ff2e93', overrides: WOMEN_OVERRIDES, imgSuffix: '_vrouw' },
         { id: 'jorden', name: 'Jorden', letter: 'J', color: '#ffc83d' },
-        { id: 'dana',   name: 'Dana',   letter: 'D', color: '#38e54d', overrides: WOMEN_OVERRIDES }
+        { id: 'dana',   name: 'Dana',   letter: 'D', color: '#38e54d', overrides: WOMEN_OVERRIDES, imgSuffix: '_vrouw' }
     ];
 
     const DIFF_LABELS = { 0.8: 'LICHT', 1: 'NORMAAL', 1.25: 'ZWAAR' };
@@ -978,21 +978,47 @@
         if (isSupabaseConfigured()) refreshProfilesFromCloud();
     }
 
-    /* ================= SLIMME JPG-LADER + CACHE FIX + PRELOADING ================= */
+    /* ================= SLIMME JPG-LADER (INCL. _VROUW VARIANT + CACHE FIX) ================= */
+    function getActiveImgSuffix() {
+        const meta = PROFILE_META.find(m => m.id === state.activeProfileId);
+        return (meta && meta.imgSuffix) ? meta.imgSuffix : '';
+    }
+
     function getJpgCandidates(exId) {
-        if (preloadedSrcCache[exId]) return [preloadedSrcCache[exId]];
-        return [`img/${exId}.jpg`, `img/${exId}.jpeg`, `img/${exId}.JPG`, `${exId}.jpg`, `${exId}.jpeg`, `${exId}.JPG`];
+        const suffix = getActiveImgSuffix();
+        const cacheKey = `${exId}${suffix}`;
+        if (preloadedSrcCache[cacheKey]) return [preloadedSrcCache[cacheKey]];
+
+        const list = [];
+        if (suffix) {
+            list.push(
+                `img/${exId}${suffix}.jpg`,
+                `img/${exId}${suffix}.jpeg`,
+                `img/${exId}${suffix}.JPG`,
+                `${exId}${suffix}.jpg`
+            );
+        }
+        list.push(
+            `img/${exId}.jpg`,
+            `img/${exId}.jpeg`,
+            `img/${exId}.JPG`,
+            `${exId}.jpg`,
+            `${exId}.jpeg`,
+            `${exId}.JPG`
+        );
+        return list;
     }
 
     function preloadExerciseJpg(exId) {
-        if (preloadedSrcCache[exId]) return;
+        const cacheKey = `${exId}${getActiveImgSuffix()}`;
+        if (preloadedSrcCache[cacheKey]) return;
         const candidates = getJpgCandidates(exId);
         let idx = 0;
         const probe = new Image();
         function tryNext() {
             if (idx >= candidates.length) return;
             const src = candidates[idx++];
-            probe.onload = () => { preloadedSrcCache[exId] = src; };
+            probe.onload = () => { preloadedSrcCache[cacheKey] = src; };
             probe.onerror = tryNext;
             probe.src = src;
         }
@@ -1000,6 +1026,7 @@
     }
 
     function loadExerciseJpg(imgEl, fallbackEl, pathEl, tipEl, ex) {
+        const cacheKey = `${ex.id}${getActiveImgSuffix()}`;
         const candidates = getJpgCandidates(ex.id);
         let idx = 0;
 
@@ -1014,16 +1041,16 @@
             if (pathEl) pathEl.style.display = 'inline-block';
         }
 
-        if (pathEl) pathEl.innerText = `img/${ex.id}.jpg`;
+        if (pathEl) pathEl.innerText = candidates[0];
         if (tipEl) tipEl.innerText = ex.tip;
 
         function showLoaded(src) {
-            preloadedSrcCache[ex.id] = src;
+            preloadedSrcCache[cacheKey] = src;
             imgEl.style.display = 'block';
             if (fallbackEl) fallbackEl.style.display = 'none';
         }
 
-        if (!preloadedSrcCache[ex.id]) {
+        if (!preloadedSrcCache[cacheKey]) {
             imgEl.style.display = 'none';
             if (fallbackEl) fallbackEl.style.display = 'flex';
         }
