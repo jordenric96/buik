@@ -182,7 +182,7 @@
             color: #ff8b95;
         }
 
-        /* CREW CHALLENGE BANNER OP INLOGSCHERM */
+        /* CREW CHALLENGE BANNER */
         .challenge-banner {
             background: linear-gradient(135deg, rgba(255, 200, 61, 0.16), rgba(255, 46, 147, 0.16));
             border: 2px solid rgba(255, 200, 61, 0.55);
@@ -212,7 +212,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
         .char-card {
             background: var(--card-bg);
@@ -297,15 +297,24 @@
             color: #fff;
         }
         .char-rank {
-            font-size: 0.6rem;
+            font-size: 0.58rem;
             font-weight: 800;
             color: var(--gta-gold);
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
-            margin-bottom: 10px;
+            margin-bottom: 9px;
+        }
+        .char-diff-tag {
+            display: inline-block;
+            margin-left: 4px;
+            padding: 1px 5px;
+            border-radius: 5px;
+            font-size: 0.54rem;
+            background: rgba(255, 46, 147, 0.2);
+            color: #ff99cb;
+            border: 1px solid rgba(255, 46, 147, 0.45);
         }
 
-        /* 2 UITDAGINGS-BLOKJES PER KAART (DEZE WEEK + TOTALE TIJD) */
         .char-metrics {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -344,11 +353,7 @@
             margin-top: 2px;
         }
 
-        /* VERGELIJKINGSBALK T.O.V. KOPLOPER */
-        .char-compare-wrap {
-            width: 100%;
-            text-align: left;
-        }
+        .char-compare-wrap { width: 100%; text-align: left; }
         .char-compare-meta {
             display: flex;
             justify-content: space-between;
@@ -372,6 +377,43 @@
             background: var(--char-color, var(--vice-cyan));
             transition: width 0.4s ease;
         }
+
+        /* LIVE CREW FEED OP INLOGSCHERM */
+        .crew-feed-card {
+            background: var(--card-bg);
+            border: 2px solid rgba(0, 240, 255, 0.35);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+        }
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .feed-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            letter-spacing: 1.4px;
+            color: var(--vice-cyan);
+        }
+        .feed-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+        .feed-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .feed-text { color: var(--text-soft); min-width: 0; }
+        .feed-time { font-size: 0.64rem; color: var(--text-mute); white-space: nowrap; text-transform: uppercase; }
 
         .refresh-btn {
             align-self: center;
@@ -469,7 +511,7 @@
             box-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
         }
 
-        /* ================= GTA KAARTEN ================= */
+        /* ================= GTA KAARTEN & MOEILIJKHEIDSGRAAD ================= */
         .gta-panel {
             background: var(--card-bg);
             border: 2px solid rgba(255, 46, 147, 0.45);
@@ -520,6 +562,49 @@
             box-shadow: 0 0 18px rgba(56, 229, 77, 0.55);
         }
         .tracker-caption { text-align: center; margin-top: 9px; color: var(--text-mute); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* MOEILIJKHEIDSGRAAD SELECTOR */
+        .diff-wrap {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .diff-label {
+            text-align: center;
+            font-size: 0.64rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            color: var(--text-mute);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .diff-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .diff-btn {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            border-radius: 11px;
+            padding: 8px 4px;
+            color: var(--text-soft);
+            font-family: var(--font-ui);
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .diff-btn span { display: block; font-size: 0.58rem; color: var(--text-mute); margin-top: 2px; }
+        .diff-btn.active {
+            background: rgba(255, 46, 147, 0.22);
+            border-color: var(--vice-pink);
+            color: #fff;
+            box-shadow: 0 0 14px rgba(255, 46, 147, 0.35);
+        }
+        .diff-btn.active span { color: var(--gta-gold); }
+        .diff-btn:active { transform: scale(0.96); }
 
         /* ================= CIRCUIT LIJST ================= */
         .panel-header-row {
@@ -628,7 +713,7 @@
             text-shadow: none;
         }
 
-        /* ================= PLAYER SCREEN (4:3 JPG FOCUS) ================= */
+        /* ================= PLAYER SCREEN (PORTRAIT + LANDSCAPE SPLIT) ================= */
         #playerScreen {
             padding: 10px 12px 14px 12px;
             justify-content: space-between;
@@ -640,6 +725,7 @@
             border-radius: var(--radius);
             padding: 10px 12px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            flex-shrink: 0;
         }
         .player-hud-row {
             display: flex;
@@ -671,6 +757,16 @@
         .dual-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .mini-bar-label { font-size: 0.62rem; font-weight: 800; text-transform: uppercase; color: var(--text-soft); margin-bottom: 3px; display: flex; justify-content: space-between; }
 
+        /* MAIN BODY WRAPPER (PORTRAIT: STACKED, LANDSCAPE: 2 KOLOMMEN) */
+        .player-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 0;
+            position: relative;
+        }
+
         .player-hero-card {
             flex: 1;
             display: flex;
@@ -685,10 +781,19 @@
             text-align: center;
             position: relative;
             box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+            min-height: 0;
         }
         .state-rest .player-hero-card { border-color: rgba(255, 200, 61, 0.75); box-shadow: 0 0 30px rgba(255, 200, 61, 0.18); }
         .state-work .player-hero-card { border-color: rgba(0, 240, 255, 0.8); box-shadow: 0 0 34px rgba(0, 240, 255, 0.22); }
         .state-manual .player-hero-card { border-color: rgba(56, 229, 77, 0.8); box-shadow: 0 0 34px rgba(56, 229, 77, 0.22); }
+
+        .hero-side-stack {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
 
         .hero-top-meta {
             width: 100%;
@@ -798,7 +903,7 @@
             min-height: 14px;
         }
         .timer-bar-track { width: 100%; height: 10px; background: rgba(255, 255, 255, 0.12); border-radius: 999px; overflow: hidden; margin-top: 8px; }
-        .timer-bar-fill { height: 100%; width: 100%; border-radius: 999px; transition: width 0.35s linear; }
+        .timer-bar-fill { height: 100%; width: 100%; border-radius: 999px; transition: width 0.2s linear; }
 
         .state-rest .timer-hud-box { border-color: var(--gta-gold); color: var(--gta-gold); box-shadow: 0 0 26px rgba(255, 200, 61, 0.3); }
         .state-rest .timer-bar-fill { background: linear-gradient(90deg, var(--vice-sunset), var(--gta-gold)); }
@@ -872,6 +977,61 @@
         .btn-ctrl.danger { background: rgba(255, 71, 87, 0.14); border-color: rgba(255, 71, 87, 0.75); color: #ff7b86; }
         .btn-ctrl.confirm-stop { background: var(--gta-red); color: #fff; border-color: #fff; }
 
+        /* ================= LANDSCAPE SPLIT-SCREEN (TELEFOON DWARS OP MATJE) ================= */
+        @media (orientation: landscape) and (min-width: 580px) {
+            #playerScreen {
+                max-width: 980px;
+                height: 100vh;
+                height: 100dvh;
+                padding: 8px 14px 10px 14px;
+                gap: 8px;
+                overflow: hidden;
+            }
+            .player-top-hud {
+                padding: 7px 12px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 14px;
+            }
+            .player-hud-row { margin-bottom: 0; flex-shrink: 0; }
+            .dual-bars { flex: 1; max-width: 420px; }
+            .player-body {
+                flex: 1;
+                flex-direction: row;
+                align-items: stretch;
+                gap: 12px;
+                min-height: 0;
+            }
+            .player-hero-card {
+                flex-direction: row;
+                align-items: stretch;
+                justify-content: space-between;
+                gap: 14px;
+                padding: 10px 12px;
+                flex: 1;
+            }
+            .photo-frame {
+                width: auto;
+                flex: 1.35;
+                height: 100%;
+                max-height: none;
+                aspect-ratio: auto;
+            }
+            .hero-side-stack {
+                flex: 1;
+                max-width: 340px;
+                justify-content: space-between;
+                height: 100%;
+            }
+            .ex-status-line { font-size: 1.45rem; }
+            .timer-hud-box { max-width: none; padding: 8px 14px 10px 14px; }
+            .timer-number { font-size: 3.4rem; }
+            .big-btn { font-size: 1.5rem; padding: 10px 14px; }
+            .big-btn.btn-skip { font-size: 1.2rem; padding: 9px 12px; }
+            .btn-ctrl { padding: 10px 8px; font-size: 0.78rem; }
+        }
+
         /* ================= MODALS ================= */
         .modal-overlay {
             position: fixed;
@@ -917,7 +1077,7 @@
         .modal-box.failed .modal-btn { background: var(--gta-red); color: #fff; }
         .modal-box.preview-box .modal-btn { background: linear-gradient(90deg, #00b8ff, var(--vice-cyan)); color: #081822; }
 
-        /* ================= STATS & CREW LEADERBOARD ================= */
+        /* ================= STATS, CREW LEADERBOARD & SESSIE-LOG ================= */
         .skill-row { margin-bottom: 14px; }
         .skill-row:last-child { margin-bottom: 0; }
         .skill-header { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
@@ -928,6 +1088,7 @@
         .stats-detail-row:last-child { border-bottom: none; }
         .stats-val-gold { color: var(--gta-gold); font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 1px; }
         .stats-time-big { font-family: var(--font-display); font-size: 2.3rem; color: var(--vice-cyan); letter-spacing: 2px; text-align: center; margin: 6px 0 12px 0; }
+
         .crew-row {
             display: flex;
             justify-content: space-between;
@@ -946,11 +1107,44 @@
         .crew-sub { font-size: 0.65rem; color: var(--text-mute); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
         .crew-right { text-align: right; flex-shrink: 0; }
         .crew-right-sub { font-size: 0.64rem; color: var(--vice-cyan); font-weight: 800; text-transform: uppercase; }
+
+        .log-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            margin-bottom: 6px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .log-row:last-child { margin-bottom: 0; }
+        .log-main { font-size: 0.82rem; font-weight: 800; color: #fff; }
+        .log-sub { font-size: 0.66rem; font-weight: 700; color: var(--text-mute); text-transform: uppercase; margin-top: 2px; }
+        .btn-del-log {
+            background: rgba(255, 71, 87, 0.14);
+            border: 1.5px solid rgba(255, 71, 87, 0.55);
+            color: #ff8b95;
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-family: var(--font-ui);
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+            text-transform: uppercase;
+        }
+        .btn-del-log.confirm {
+            background: var(--gta-red);
+            border-color: #fff;
+            color: #fff;
+        }
     </style>
 </head>
 <body>
 
-    <!-- CHARACTER SELECT (4 PROFIELEN + CHALLENGE) -->
+    <!-- CHARACTER SELECT (4 PROFIELEN + CHALLENGE + LIVE FEED) -->
     <div id="profileScreen" class="screen active">
         <div class="select-hero">
             <h1 class="select-logo">VICE CORE</h1>
@@ -964,6 +1158,14 @@
         </div>
 
         <div class="profile-grid" id="profileGrid"></div>
+
+        <div class="crew-feed-card" id="crewFeedCard" style="display:none;">
+            <div class="feed-header">
+                <span class="feed-title">🔥 LAATSTE CREW ACTIVITEIT</span>
+                <span class="tap-hint">LIVE</span>
+            </div>
+            <div id="crewFeedList"></div>
+        </div>
 
         <button class="refresh-btn" onclick="refreshProfilesFromCloud()">🔄 SYNCHRONISEER CLOUD</button>
     </div>
@@ -1009,6 +1211,15 @@
             </div>
             <div class="tracker-container" id="weekTracker"></div>
             <div class="tracker-caption">WEEKDOEL: 3 MISSIES / WEEK</div>
+
+            <div class="diff-wrap">
+                <div class="diff-label">NIVEAU VOOR JOUW PROFIEL</div>
+                <div class="diff-selector" id="diffSelector">
+                    <button class="diff-btn" data-diff="0.8" onclick="setDifficulty(0.8)">ROOKIE<span>80%</span></button>
+                    <button class="diff-btn" data-diff="1" onclick="setDifficulty(1)">STANDARD<span>100%</span></button>
+                    <button class="diff-btn" data-diff="1.25" onclick="setDifficulty(1.25)">HARD<span>125%</span></button>
+                </div>
+            </div>
         </div>
 
         <div class="gta-panel panel-cyan">
@@ -1024,7 +1235,7 @@
         </div>
     </div>
 
-    <!-- PLAYER -->
+    <!-- PLAYER (PORTRAIT & LANDSCAPE SPLIT-SCREEN) -->
     <div id="playerScreen" class="screen">
         <div class="player-top-hud">
             <div class="player-hud-row">
@@ -1046,44 +1257,48 @@
             </div>
         </div>
 
-        <div class="player-hero-card">
-            <div class="xp-float" id="xpFloat">+RESPECT</div>
-            <div class="switch-alert" id="switchAlert">WISSEL KANT!</div>
+        <div class="player-body">
+            <div class="player-hero-card">
+                <div class="xp-float" id="xpFloat">+RESPECT</div>
+                <div class="switch-alert" id="switchAlert">WISSEL KANT!</div>
 
-            <div class="hero-top-meta">
-                <div class="phase-banner" id="phaseBanner">KLAARMAKEN</div>
-                <div class="round-subtitle" id="roundDisplay">R1/2 • 1/11</div>
-            </div>
-
-            <h2 class="ex-status-line" id="exStatusLine">STRAKS: DE PLANK</h2>
-
-            <div class="photo-frame">
-                <img id="playerImg" alt="Oefening kaart">
-                <div class="photo-fallback" id="playerImgFallback">
-                    <div class="photo-fallback-title">UITVOERINGSTIP</div>
-                    <div class="photo-fallback-tip" id="playerImgTip"></div>
-                    <div class="photo-fallback-path" id="playerImgPath">img/plank.jpg</div>
+                <div class="photo-frame">
+                    <img id="playerImg" alt="Oefening kaart">
+                    <div class="photo-fallback" id="playerImgFallback">
+                        <div class="photo-fallback-title">UITVOERINGSTIP</div>
+                        <div class="photo-fallback-tip" id="playerImgTip"></div>
+                        <div class="photo-fallback-path" id="playerImgPath">img/plank.jpg</div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="timer-hud-box">
-                <div class="timer-row">
-                    <div class="timer-number" id="timerDisplay">15</div>
-                    <div class="timer-unit-label" id="timerUnit">SEC</div>
-                </div>
-                <div class="split-note" id="splitNote"></div>
-                <div class="timer-bar-track">
-                    <div class="timer-bar-fill" id="timerBarFill"></div>
-                </div>
-            </div>
-        </div>
+                <div class="hero-side-stack">
+                    <div class="hero-top-meta">
+                        <div class="phase-banner" id="phaseBanner">KLAARMAKEN</div>
+                        <div class="round-subtitle" id="roundDisplay">R1/2 • 1/11</div>
+                    </div>
 
-        <div class="player-controls">
-            <button id="actionBtn" class="big-btn btn-green" onclick="handleAction()" style="display:none;">KLAAR / VOLGENDE ✓</button>
-            <button id="skipBtn" class="big-btn btn-skip" onclick="skipRest()" style="display:none;">SKIP RUST ⏭</button>
-            <div class="control-row-secondary">
-                <button id="pauseBtn" class="btn-ctrl" onclick="togglePause()">⏸ PAUZE</button>
-                <button id="stopBtn" class="btn-ctrl danger" onclick="handleStopClick()">✕ AFBREKEN</button>
+                    <h2 class="ex-status-line" id="exStatusLine">STRAKS: DE PLANK</h2>
+
+                    <div class="timer-hud-box">
+                        <div class="timer-row">
+                            <div class="timer-number" id="timerDisplay">15</div>
+                            <div class="timer-unit-label" id="timerUnit">SEC</div>
+                        </div>
+                        <div class="split-note" id="splitNote"></div>
+                        <div class="timer-bar-track">
+                            <div class="timer-bar-fill" id="timerBarFill"></div>
+                        </div>
+                    </div>
+
+                    <div class="player-controls">
+                        <button id="actionBtn" class="big-btn btn-green" onclick="handleAction()" style="display:none;">KLAAR / VOLGENDE ✓</button>
+                        <button id="skipBtn" class="big-btn btn-skip" onclick="skipRest()" style="display:none;">SKIP RUST ⏭</button>
+                        <div class="control-row-secondary">
+                            <button id="pauseBtn" class="btn-ctrl" onclick="togglePause()">⏸ PAUZE</button>
+                            <button id="stopBtn" class="btn-ctrl danger" onclick="handleStopClick()">✕ AFBREKEN</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -1133,7 +1348,7 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_8thYUaWdr70m3IE_b1HYYA_GF8ql-28';
     const TABLE_NAME = 'vice_core_profiles';
 
-    const LOCAL_CACHE_KEY = 'vice_core_profiles_cache_v2';
+    const LOCAL_CACHE_KEY = 'vice_core_profiles_cache_v3';
     const PREP_TIME = 15;
     const ROUND_REST = 90;
 
@@ -1144,6 +1359,12 @@
         { id: 'jorden', name: 'Jorden', letter: 'J', color: '#ffc83d' },
         { id: 'yarni',  name: 'Yarni',  letter: 'Y', color: '#38e54d' }
     ];
+
+    const DIFF_LABELS = {
+        0.8:  'ROOKIE',
+        1:    'STANDARD',
+        1.25: 'HARD'
+    };
 
     const RANKS = [
         { min: 1,  name: 'BEACH TOURIST' },
@@ -1169,13 +1390,13 @@
 
     const exercises = [
         { id: 'plank',       name: 'De Plank',                  cat: 'CORE',  type: 'time', unit: 'sec', tip: 'Ellebogen recht onder schouders, buik en billen aangespannen.' },
-        { id: 'lunges',      name: 'Reverse Lunges',            cat: 'ARMOR', type: 'reps', unit: 'x',   tip: 'Stap rustig achteruit, voorste knie boven enkel.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS (AFWISSELEN)` },
+        { id: 'lunges',      name: 'Reverse Lunges',            cat: 'ARMOR', type: 'reps', unit: 'x',   even: true, tip: 'Stap rustig achteruit, voorste knie boven enkel.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS (AFWISSELEN)` },
         { id: 'legraise',    name: 'Lying Leg Raises',          cat: 'CORE',  type: 'reps', unit: 'x',   tip: 'Onderrug plat in de mat duwen, gecontroleerd laten zakken.' },
-        { id: 'glutebridge', name: 'Single-Leg Glute Bridges',  cat: 'ARMOR', type: 'reps', unit: 'x',   tip: 'Duw op vanuit de hiel, bekken horizontaal houden.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS` },
-        { id: 'sideplank',   name: 'Side Plank',                cat: 'CORE',  type: 'time', unit: 'sec', tip: 'Heupen hoog duwen, halverwege wisselen van zijde.', halfwayAlert: true, split: (v) => `${v/2}s LINKS + ${v/2}s RECHTS (PIEP HALVERWEGE)` },
+        { id: 'glutebridge', name: 'Single-Leg Glute Bridges',  cat: 'ARMOR', type: 'reps', unit: 'x',   even: true, tip: 'Duw op vanuit de hiel, bekken horizontaal houden.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS` },
+        { id: 'sideplank',   name: 'Side Plank',                cat: 'CORE',  type: 'time', unit: 'sec', even: true, halfwayAlert: true, tip: 'Heupen hoog duwen, halverwege wisselen van zijde.', split: (v) => `${v/2}s LINKS + ${v/2}s RECHTS (PIEP HALVERWEGE)` },
         { id: 'tibialis',    name: 'Tibialis Raises (muur)',    cat: 'ARMOR', type: 'reps', unit: 'x',   tip: 'Rug tegen de muur, benen recht, trek tenen hoog op richting schenen.' },
-        { id: 'bicycle',     name: 'Bicycle Crunches',          cat: 'CORE',  type: 'reps', unit: 'x',   tip: 'Schouderblad draait naar knie, onderrug blijft op de mat.' },
-        { id: 'calfraises',  name: 'Calf Raises',               cat: 'ARMOR', type: 'reps', unit: 'x',   tip: 'Hielen zo hoog mogelijk liften, 1-2 sec pauze bovenaan.', split: (v, w) => w >= 5 ? `${v/2} LINKS + ${v/2} RECHTS (PER BEEN)` : 'OP 2 BENEN (TRAAG & GECONTROLEERD)' },
+        { id: 'bicycle',     name: 'Bicycle Crunches',          cat: 'CORE',  type: 'reps', unit: 'x',   even: true, tip: 'Schouderblad draait naar knie, onderrug blijft op de mat.' },
+        { id: 'calfraises',  name: 'Calf Raises',               cat: 'ARMOR', type: 'reps', unit: 'x',   evenFromWeek: 5, tip: 'Hielen zo hoog mogelijk liften, 1-2 sec pauze bovenaan.', split: (v, w) => w >= 5 ? `${v/2} LINKS + ${v/2} RECHTS (PER BEEN)` : 'OP 2 BENEN (TRAAG & GECONTROLEERD)' },
         { id: 'pushup',      name: 'Push-ups',                  cat: 'UPPER', type: 'reps', unit: 'x',   tip: 'Romp in één rechte lijn, ellebogen ~45° naar achteren.' },
         { id: 'superman',    name: 'Superman Pulls',            cat: 'UPPER', type: 'reps', unit: 'x',   tip: 'Borst en benen licht van de mat, trek ellebogen naar ribben.' },
         { id: 'leghold',     name: 'Leg Hold',                  cat: 'CORE',  type: 'time', unit: 'sec', tip: 'Onderrug plat in de mat, benen gestrekt net boven de grond.' }
@@ -1196,10 +1417,14 @@
 
     let profilesMap = {};
     let cloudStatus = 'local';
+    let supabaseHasDifficultyCol = false;
+    const preloadedSrcCache = {};
+    let pendingDeleteTimers = {};
 
     let state = {
         activeProfileId: null,
         currentWeek: 1,
+        difficulty: 1,
         history: [],
         totalExercisesDone: 0,
         muted: false,
@@ -1211,15 +1436,36 @@
         sessionStepsDone: 0,
         phase: 'idle',
         phaseTotalTime: 1,
-        timeLeft: 0,
+        phaseEndTime: 0,
+        remainingMsOnPause: 0,
+        lastAnnouncedSec: -1,
         timerInterval: null,
-        sessionInterval: null,
+        sessionElapsedBeforeResumeMs: 0,
+        sessionResumedAtMs: 0,
         sessionDuration: 0,
         stopConfirmTimeout: null,
         halfwayTriggered: false
     };
 
-    /* ================= SUPABASE CLOUD SYNC ================= */
+    /* ================= SCHALING OP MOEILIJKHEIDSGRAAD ================= */
+    function normalizeDifficulty(val) {
+        const num = Number(val);
+        if (num === 0.8 || num === 1 || num === 1.25) return num;
+        return 1;
+    }
+
+    function getTargetValue(week, ex, difficulty = state.difficulty) {
+        const base = weeklyProgression[week][ex.id];
+        const raw = base * normalizeDifficulty(difficulty);
+        const mustBeEven = ex.even || (ex.evenFromWeek && week >= ex.evenFromWeek);
+        const minVal = ex.type === 'time' ? 10 : 4;
+        if (mustBeEven) {
+            return Math.max(minVal, Math.round(raw / 2) * 2);
+        }
+        return Math.max(minVal, Math.round(raw));
+    }
+
+    /* ================= SUPABASE CLOUD SYNC + OFFLINE BESCHERMING ================= */
     function getBaseSupabaseUrl() {
         return SUPABASE_URL.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
     }
@@ -1241,21 +1487,30 @@
             id: meta.id,
             name: meta.name,
             current_week: 1,
+            difficulty: 1,
             total_exercises_done: 0,
             history: [],
             muted: false,
-            updated_at: null
+            updated_at: null,
+            pendingSync: false
         };
     }
 
     function loadLocalCache() {
         PROFILE_META.forEach(m => { profilesMap[m.id] = createDefaultProfile(m); });
         try {
-            const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+            const raw = localStorage.getItem(LOCAL_CACHE_KEY) || localStorage.getItem('vice_core_profiles_cache_v2');
             if (raw) {
                 const parsed = JSON.parse(raw);
                 PROFILE_META.forEach(m => {
-                    if (parsed[m.id]) profilesMap[m.id] = { ...createDefaultProfile(m), ...parsed[m.id], name: m.name };
+                    if (parsed[m.id]) {
+                        profilesMap[m.id] = {
+                            ...createDefaultProfile(m),
+                            ...parsed[m.id],
+                            name: m.name,
+                            difficulty: normalizeDifficulty(parsed[m.id].difficulty)
+                        };
+                    }
                 });
             }
         } catch (e) {}
@@ -1277,7 +1532,7 @@
             dashStatus.innerText = '☁️ CLOUD SYNC ACTIEF';
         } else if (status === 'local') {
             badge.className = 'sync-badge local';
-            badge.innerText = customText || '💾 LOKAAL (VUL SUPABASE IN)';
+            badge.innerText = customText || '💾 LOKALE MODUS';
             dashStatus.style.color = 'var(--gta-gold)';
             dashStatus.innerText = '💾 LOKALE MODUS';
         } else {
@@ -1285,6 +1540,44 @@
             badge.innerText = customText || '⚠️ OFFLINE — LOKALE CACHE';
             dashStatus.style.color = '#ff8b95';
             dashStatus.innerText = '⚠️ OFFLINE CACHE';
+        }
+    }
+
+    function buildCloudPayload(profile) {
+        const payload = {
+            id: profile.id,
+            name: profile.name,
+            current_week: profile.current_week,
+            total_exercises_done: profile.total_exercises_done,
+            history: profile.history,
+            muted: profile.muted,
+            updated_at: profile.updated_at || new Date().toISOString()
+        };
+        if (supabaseHasDifficultyCol) {
+            payload.difficulty = normalizeDifficulty(profile.difficulty);
+        }
+        return payload;
+    }
+
+    async function pushProfileRecordToCloud(profile) {
+        if (!isSupabaseConfigured()) return false;
+        try {
+            const res = await fetch(`${getBaseSupabaseUrl()}/rest/v1/${TABLE_NAME}`, {
+                method: 'POST',
+                headers: getSupabaseHeaders({
+                    'Content-Type': 'application/json',
+                    'Prefer': 'resolution=merge-duplicates'
+                }),
+                body: JSON.stringify(buildCloudPayload(profile))
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            profile.pendingSync = false;
+            writeLocalCache();
+            return true;
+        } catch (err) {
+            profile.pendingSync = true;
+            writeLocalCache();
+            return false;
         }
     }
 
@@ -1301,26 +1594,49 @@
             });
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const rows = await res.json();
+
+            if (rows.length > 0 && Object.prototype.hasOwnProperty.call(rows[0], 'difficulty')) {
+                supabaseHasDifficultyCol = true;
+            }
+
+            const toPushUp = [];
             rows.forEach(row => {
-                if (profilesMap[row.id]) {
+                if (!profilesMap[row.id]) return;
+                const local = profilesMap[row.id];
+                const localTs = local.updated_at ? new Date(local.updated_at).getTime() : 0;
+                const cloudTs = row.updated_at ? new Date(row.updated_at).getTime() : 0;
+
+                // Offline-bescherming: nieuwere lokale data met pendingSync wint van oudere clouddata
+                if (local.pendingSync && localTs > cloudTs) {
+                    toPushUp.push(local);
+                } else {
                     profilesMap[row.id] = {
                         id: row.id,
-                        name: profilesMap[row.id].name,
+                        name: local.name,
                         current_week: row.current_week || 1,
+                        difficulty: supabaseHasDifficultyCol
+                            ? normalizeDifficulty(row.difficulty)
+                            : normalizeDifficulty(local.difficulty),
                         total_exercises_done: row.total_exercises_done || 0,
                         history: Array.isArray(row.history) ? row.history : [],
                         muted: !!row.muted,
-                        updated_at: row.updated_at || null
+                        updated_at: row.updated_at || null,
+                        pendingSync: false
                     };
                 }
             });
+
+            for (const pendingProfile of toPushUp) {
+                await pushProfileRecordToCloud(pendingProfile);
+            }
+
             writeLocalCache();
             updateSyncIndicators('synced');
         } catch (err) {
             updateSyncIndicators('error');
         }
         renderProfileGrid();
-        if (state.activeProfileId) syncActiveStateFromMap();
+        if (state.activeProfileId && !state.isActive) syncActiveStateFromMap();
     }
 
     async function saveActiveProfile() {
@@ -1330,35 +1646,26 @@
             id: state.activeProfileId,
             name: meta ? meta.name : state.activeProfileId,
             current_week: state.currentWeek,
+            difficulty: normalizeDifficulty(state.difficulty),
             total_exercises_done: state.totalExercisesDone,
             history: state.history,
             muted: state.muted,
-            updated_at: new Date().toISOString()
+            updated_at: new Date().toISOString(),
+            pendingSync: true
         };
         profilesMap[state.activeProfileId] = record;
         writeLocalCache();
 
         if (!isSupabaseConfigured()) return;
-        try {
-            const res = await fetch(`${getBaseSupabaseUrl()}/rest/v1/${TABLE_NAME}`, {
-                method: 'POST',
-                headers: getSupabaseHeaders({
-                    'Content-Type': 'application/json',
-                    'Prefer': 'resolution=merge-duplicates'
-                }),
-                body: JSON.stringify(record)
-            });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            updateSyncIndicators('synced');
-        } catch (err) {
-            updateSyncIndicators('error');
-        }
+        const ok = await pushProfileRecordToCloud(record);
+        updateSyncIndicators(ok ? 'synced' : 'error');
     }
 
     function syncActiveStateFromMap() {
         const p = profilesMap[state.activeProfileId];
         if (!p) return;
         state.currentWeek = p.current_week || 1;
+        state.difficulty = normalizeDifficulty(p.difficulty);
         state.history = Array.isArray(p.history) ? p.history : [];
         state.totalExercisesDone = p.total_exercises_done || 0;
         state.muted = !!p.muted;
@@ -1367,10 +1674,10 @@
         renderDashboard();
     }
 
-    /* ================= PROFIEL METRICS (DEZE WEEK + UUR/MIN) ================= */
+    /* ================= PROFIEL METRICS & TIJDFORMATTERING ================= */
     function getStartOfCurrentWeekMs() {
         const now = new Date();
-        const day = now.getDay(); // 0 = zondag, 1 = maandag
+        const day = now.getDay();
         const diffToMonday = day === 0 ? -6 : 1 - day;
         return new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday, 0, 0, 0, 0).getTime();
     }
@@ -1381,6 +1688,27 @@
         const hrs = Math.floor(totalSeconds / 3600);
         const mins = Math.floor((totalSeconds % 3600) / 60);
         return hrs > 0 ? `${hrs}u ${mins}m` : `${mins}m`;
+    }
+
+    function formatRelativeTime(isoDate) {
+        if (!isoDate) return '';
+        const diffSec = Math.max(0, Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000));
+        if (diffSec < 60) return 'zojuist';
+        const mins = Math.floor(diffSec / 60);
+        if (mins < 60) return `${mins}m geleden`;
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 24) return `${hrs}u geleden`;
+        const days = Math.floor(hrs / 24);
+        if (days === 1) return 'gisteren';
+        return `${days}d geleden`;
+    }
+
+    function formatDateShort(isoDate) {
+        if (!isoDate) return 'Onbekend';
+        const d = new Date(isoDate);
+        if (isNaN(d.getTime())) return 'Onbekend';
+        return d.toLocaleDateString('nl-BE', { day: '2-digit', month: '2-digit' }) + ' ' +
+               d.toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' });
     }
 
     function getProfileMetrics(p) {
@@ -1421,7 +1749,7 @@
         return { level, progress, overallPct, rankName };
     }
 
-    /* ================= PROFIEL SELECTIE & CHALLENGE ================= */
+    /* ================= PROFIEL SELECTIE, CHALLENGE & LIVE CREW FEED ================= */
     function getRankedProfiles() {
         return PROFILE_META.map((meta, origIndex) => {
             const p = profilesMap[meta.id] || createDefaultProfile(meta);
@@ -1436,12 +1764,53 @@
         });
     }
 
+    function renderCrewFeed() {
+        const events = [];
+        PROFILE_META.forEach(meta => {
+            const p = profilesMap[meta.id];
+            if (!p || !Array.isArray(p.history)) return;
+            p.history.forEach(h => {
+                if (!h.date) return;
+                events.push({
+                    name: meta.name,
+                    color: meta.color,
+                    week: h.week || 1,
+                    duration: Number(h.duration) || 0,
+                    difficulty: normalizeDifficulty(h.difficulty),
+                    ts: new Date(h.date).getTime(),
+                    date: h.date
+                });
+            });
+        });
+
+        const card = document.getElementById('crewFeedCard');
+        const list = document.getElementById('crewFeedList');
+        if (events.length === 0) {
+            card.style.display = 'none';
+            return;
+        }
+
+        events.sort((a, b) => b.ts - a.ts);
+        const latest = events.slice(0, 3);
+        list.innerHTML = latest.map(ev => {
+            const diffBadge = ev.difficulty !== 1 ? ` • ${DIFF_LABELS[ev.difficulty]}` : '';
+            return `
+                <div class="feed-item">
+                    <div class="feed-text">
+                        <span style="color:${ev.color}; font-weight:900;">${ev.name}</span>
+                        voltooide Week ${ev.week} (${formatDurationShort(ev.duration)})${diffBadge}
+                    </div>
+                    <div class="feed-time">${formatRelativeTime(ev.date)}</div>
+                </div>`;
+        }).join('');
+        card.style.display = 'block';
+    }
+
     function renderProfileGrid() {
         const ranked = getRankedProfiles();
         const maxScore = Math.max(1, ...ranked.map(r => r.metrics.exercisesDone));
         const hasAnyActivity = ranked.some(r => r.metrics.exercisesDone > 0 || r.metrics.totalSessions > 0);
 
-        // Crew challenge banner bovenaan
         const crewWeekSessions = ranked.reduce((s, r) => s + r.metrics.thisWeekCount, 0);
         const crewTotalSeconds = ranked.reduce((s, r) => s + r.metrics.totalSeconds, 0);
         const weekSorted = [...ranked].sort((a, b) =>
@@ -1479,6 +1848,8 @@
             const { meta, p, metrics, info } = item;
             const isLeader = hasAnyActivity && idx === 0;
             const barPct = hasAnyActivity ? Math.max(metrics.exercisesDone > 0 ? 8 : 0, Math.round((metrics.exercisesDone / maxScore) * 100)) : 0;
+            const diff = normalizeDifficulty(p.difficulty);
+            const diffTag = diff !== 1 ? `<span class="char-diff-tag">${DIFF_LABELS[diff]}</span>` : '';
 
             let weekBoxClass = 'metric-box';
             if (metrics.thisWeekCount >= 3) weekBoxClass += ' week-hot';
@@ -1496,7 +1867,7 @@
                     </div>
                     <div class="char-avatar">${meta.letter}</div>
                     <div class="char-name">${meta.name}</div>
-                    <div class="char-rank">${info.rankName}</div>
+                    <div class="char-rank">${info.rankName}${diffTag}</div>
                 </div>
                 <div>
                     <div class="char-metrics">
@@ -1522,6 +1893,8 @@
             `;
             grid.appendChild(card);
         });
+
+        renderCrewFeed();
     }
 
     async function selectProfile(profileId) {
@@ -1548,22 +1921,45 @@
         if (isSupabaseConfigured()) refreshProfilesFromCloud();
     }
 
-    /* ================= SLIMME JPG-LADER ================= */
-    function loadExerciseJpg(imgEl, fallbackEl, pathEl, tipEl, ex) {
-        const candidates = [
-            `img/${ex.id}.jpg`,
-            `img/${ex.id}.jpeg`,
-            `img/${ex.id}.JPG`,
-            `${ex.id}.jpg`,
-            `${ex.id}.jpeg`,
-            `${ex.id}.JPG`
+    /* ================= SLIMME JPG-LADER + PRELOADING ================= */
+    function getJpgCandidates(exId) {
+        if (preloadedSrcCache[exId]) return [preloadedSrcCache[exId]];
+        return [
+            `img/${exId}.jpg`,
+            `img/${exId}.jpeg`,
+            `img/${exId}.JPG`,
+            `${exId}.jpg`,
+            `${exId}.jpeg`,
+            `${exId}.JPG`
         ];
+    }
+
+    function preloadExerciseJpg(exId) {
+        if (preloadedSrcCache[exId]) return;
+        const candidates = getJpgCandidates(exId);
+        let idx = 0;
+        const probe = new Image();
+        function tryNext() {
+            if (idx >= candidates.length) return;
+            const src = candidates[idx++];
+            probe.onload = () => { preloadedSrcCache[exId] = src; };
+            probe.onerror = tryNext;
+            probe.src = src;
+        }
+        tryNext();
+    }
+
+    function loadExerciseJpg(imgEl, fallbackEl, pathEl, tipEl, ex) {
+        const candidates = getJpgCandidates(ex.id);
         let idx = 0;
 
         imgEl.onload = null;
         imgEl.onerror = null;
-        imgEl.style.display = 'none';
-        if (fallbackEl) fallbackEl.style.display = 'flex';
+
+        if (!preloadedSrcCache[ex.id]) {
+            imgEl.style.display = 'none';
+            if (fallbackEl) fallbackEl.style.display = 'flex';
+        }
         if (pathEl) pathEl.innerText = `img/${ex.id}.jpg`;
         if (tipEl) tipEl.innerText = ex.tip;
 
@@ -1575,6 +1971,7 @@
             }
             const src = candidates[idx++];
             imgEl.onload = function() {
+                preloadedSrcCache[ex.id] = src;
                 imgEl.style.display = 'block';
                 if (fallbackEl) fallbackEl.style.display = 'none';
             };
@@ -1646,6 +2043,14 @@
         try { if (wakeLock !== null) { await wakeLock.release(); wakeLock = null; } } catch (e) { wakeLock = null; }
     }
 
+    // WakeLock & klokvaste timer direct herstellen bij terugkeer naar tab/app
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && state.isActive) {
+            requestWakeLock();
+            tickWorkout();
+        }
+    });
+
     /* ================= DASHBOARD UI ================= */
     function updateLevelUI() {
         const info = getLevelInfoFor(state.totalExercisesDone);
@@ -1657,6 +2062,19 @@
         document.getElementById('gameLevel').innerText = `LVL ${info.level}`;
         document.getElementById('gameRankShort').innerText = info.rankName;
         document.getElementById('gameXpBar').style.width = `${info.progress}%`;
+    }
+
+    function updateDifficultyUI() {
+        const btns = document.querySelectorAll('#diffSelector .diff-btn');
+        btns.forEach(btn => {
+            btn.classList.toggle('active', Number(btn.dataset.diff) === state.difficulty);
+        });
+    }
+
+    function setDifficulty(val) {
+        state.difficulty = normalizeDifficulty(val);
+        saveActiveProfile();
+        renderDashboard();
     }
 
     function renderWantedStars(workoutsThisWeek) {
@@ -1676,9 +2094,12 @@
         document.getElementById('roundsBadge').innerText =
             weekData.rounds === 2 ? '2 RONDES • BEGINNER OPBOUW' : '3 RONDES • VOLLEDIG CIRCUIT';
 
+        updateDifficultyUI();
+
         const list = document.getElementById('previewList');
         list.innerHTML = '';
         exercises.forEach((ex, idx) => {
+            const val = getTargetValue(state.currentWeek, ex, state.difficulty);
             const row = document.createElement('div');
             row.className = 'preview-item';
             row.onclick = () => openPreviewModal(idx);
@@ -1691,7 +2112,7 @@
                     <div class="preview-name">${ex.name}</div>
                     <span class="cat-pill cat-${ex.cat}">${ex.cat}</span>
                 </div>
-                <span class="preview-val">${weekData[ex.id]} ${ex.unit}</span>
+                <span class="preview-val">${val} ${ex.unit}</span>
             `;
             list.appendChild(row);
             loadExerciseJpg(
@@ -1739,7 +2160,7 @@
         document.getElementById('previewModal').classList.remove('show');
     }
 
-    /* ================= WORKOUT ENGINE ================= */
+    /* ================= WORKOUT ENGINE (KLOKVASTE DATE.NOW() TIMER) ================= */
     function startWorkout() {
         getAudioCtx();
         requestWakeLock();
@@ -1751,6 +2172,8 @@
         state.totalRounds = weeklyProgression[state.currentWeek].rounds;
         state.exIndex = 0;
         state.sessionStepsDone = 0;
+        state.sessionElapsedBeforeResumeMs = 0;
+        state.sessionResumedAtMs = Date.now();
         state.sessionDuration = 0;
 
         resetStopButton();
@@ -1759,25 +2182,30 @@
         updateArmorBar();
         updateSessionClockUI();
 
-        state.sessionInterval = setInterval(() => {
-            if (!state.isPaused && state.isActive) {
-                state.sessionDuration++;
-                updateSessionClockUI();
-            }
-        }, 1000);
+        // Preload eerste 2 oefeningen direct
+        preloadExerciseJpg(exercises[0].id);
+        if (exercises[1]) preloadExerciseJpg(exercises[1].id);
 
         document.getElementById('dashboardScreen').classList.remove('active');
         document.getElementById('playerScreen').classList.add('active');
+
+        state.timerInterval = setInterval(tickWorkout, 200);
         startPrep();
     }
 
     function clearAllTimers() {
         if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
-        if (state.sessionInterval) { clearInterval(state.sessionInterval); state.sessionInterval = null; }
         if (state.stopConfirmTimeout) { clearTimeout(state.stopConfirmTimeout); state.stopConfirmTimeout = null; }
     }
 
+    function getCurrentSessionDurationSec() {
+        if (!state.isActive) return state.sessionDuration;
+        const activeMs = state.isPaused ? 0 : Math.max(0, Date.now() - state.sessionResumedAtMs);
+        return Math.floor((state.sessionElapsedBeforeResumeMs + activeMs) / 1000);
+    }
+
     function updateSessionClockUI() {
+        state.sessionDuration = getCurrentSessionDurationSec();
         const m = Math.floor(state.sessionDuration / 60).toString().padStart(2, '0');
         const s = (state.sessionDuration % 60).toString().padStart(2, '0');
         document.getElementById('sessionTimerDisplay').innerText = `${m}:${s}`;
@@ -1790,13 +2218,76 @@
         document.getElementById('gameArmorText').innerText = `${state.sessionStepsDone}/${totalSteps}`;
     }
 
+    function preloadUpcomingExercise() {
+        const nextIdx = state.exIndex < exercises.length - 1 ? state.exIndex + 1 : 0;
+        preloadExerciseJpg(exercises[nextIdx].id);
+    }
+
+    function startTimedPhase(phaseName, durationSec) {
+        state.phase = phaseName;
+        state.phaseTotalTime = durationSec;
+        state.phaseEndTime = Date.now() + durationSec * 1000;
+        state.remainingMsOnPause = durationSec * 1000;
+        state.lastAnnouncedSec = durationSec;
+        renderTimerProgress(durationSec * 1000);
+    }
+
+    function renderTimerProgress(msLeft) {
+        const secLeft = Math.max(0, Math.ceil(msLeft / 1000));
+        document.getElementById('timerDisplay').innerText = secLeft;
+        const totalMs = state.phaseTotalTime * 1000;
+        const pct = totalMs > 0 ? (msLeft / totalMs) * 100 : 0;
+        document.getElementById('timerBarFill').style.width = `${Math.max(0, Math.min(100, pct))}%`;
+    }
+
+    function tickWorkout() {
+        if (!state.isActive || state.isPaused) return;
+        updateSessionClockUI();
+
+        if (state.phase !== 'prep' && state.phase !== 'work' && state.phase !== 'round_rest') return;
+
+        const msLeft = Math.max(0, state.phaseEndTime - Date.now());
+        const secLeft = Math.ceil(msLeft / 1000);
+        renderTimerProgress(msLeft);
+
+        if (secLeft !== state.lastAnnouncedSec) {
+            state.lastAnnouncedSec = secLeft;
+
+            if (state.phase === 'prep') {
+                if (secLeft > 0 && secLeft <= 3) playTone(600, 0.08);
+            } else if (state.phase === 'round_rest') {
+                if (secLeft > 0 && secLeft <= 5) playTone(600, 0.08);
+            } else if (state.phase === 'work') {
+                const ex = exercises[state.exIndex];
+                const halfwayPoint = Math.floor(state.phaseTotalTime / 2);
+                if (ex.halfwayAlert && !state.halfwayTriggered && secLeft <= halfwayPoint && halfwayPoint > 0 && secLeft > 0) {
+                    state.halfwayTriggered = true;
+                    playTone(1046, 0.15, 'triangle', 0);
+                    playTone(1318, 0.20, 'triangle', 0.14);
+                    triggerSwitchAlert();
+                } else if (secLeft > 0 && secLeft <= 3) {
+                    playTone(880, 0.09);
+                }
+            }
+        }
+
+        if (msLeft <= 0) {
+            if (state.phase === 'prep') {
+                playTone(920, 0.18, 'triangle');
+                startExercise();
+            } else if (state.phase === 'round_rest') {
+                playTone(950, 0.2, 'triangle');
+                startExercise();
+            } else if (state.phase === 'work') {
+                playTone(1200, 0.25, 'triangle');
+                completeStep();
+            }
+        }
+    }
+
     function startPrep() {
-        if (state.timerInterval) clearInterval(state.timerInterval);
-        state.phase = 'prep';
-        state.phaseTotalTime = PREP_TIME;
-        state.timeLeft = PREP_TIME;
         const ex = exercises[state.exIndex];
-        const target = weeklyProgression[state.currentWeek][ex.id];
+        const target = getTargetValue(state.currentWeek, ex, state.difficulty);
 
         document.getElementById('playerScreen').className = 'screen active state-rest';
         document.getElementById('phaseBanner').innerText = 'KLAARMAKEN';
@@ -1814,24 +2305,13 @@
             document.getElementById('playerImgTip'),
             ex
         );
-
-        updateTimerDisplay();
-        state.timerInterval = setInterval(() => {
-            if (state.isPaused) return;
-            state.timeLeft--;
-            updateTimerDisplay();
-            if (state.timeLeft > 0 && state.timeLeft <= 3) playTone(600, 0.08);
-            if (state.timeLeft <= 0) {
-                playTone(920, 0.18, 'triangle');
-                startExercise();
-            }
-        }, 1000);
+        preloadUpcomingExercise();
+        startTimedPhase('prep', PREP_TIME);
     }
 
     function startExercise() {
-        if (state.timerInterval) clearInterval(state.timerInterval);
         const ex = exercises[state.exIndex];
-        const targetVal = weeklyProgression[state.currentWeek][ex.id];
+        const targetVal = getTargetValue(state.currentWeek, ex, state.difficulty);
         state.halfwayTriggered = false;
 
         document.getElementById('roundDisplay').innerText = `R${state.round}/${state.totalRounds} • ${state.exIndex + 1}/${exercises.length}`;
@@ -1846,38 +2326,14 @@
             document.getElementById('playerImgTip'),
             ex
         );
+        preloadUpcomingExercise();
 
         if (ex.type === 'time') {
-            state.phase = 'work';
-            state.phaseTotalTime = targetVal;
-            state.timeLeft = targetVal;
-            const halfwayPoint = Math.floor(targetVal / 2);
-
             document.getElementById('playerScreen').className = 'screen active state-work';
             document.getElementById('phaseBanner').innerText = 'HOU VOL!';
             document.getElementById('timerUnit').innerText = 'SEC';
             document.getElementById('actionBtn').style.display = 'none';
-            updateTimerDisplay();
-
-            state.timerInterval = setInterval(() => {
-                if (state.isPaused) return;
-                state.timeLeft--;
-                updateTimerDisplay();
-
-                if (ex.halfwayAlert && !state.halfwayTriggered && state.timeLeft === halfwayPoint && halfwayPoint > 0) {
-                    state.halfwayTriggered = true;
-                    playTone(1046, 0.15, 'triangle', 0);
-                    playTone(1318, 0.20, 'triangle', 0.14);
-                    triggerSwitchAlert();
-                } else if (state.timeLeft > 0 && state.timeLeft <= 3) {
-                    playTone(880, 0.09);
-                }
-
-                if (state.timeLeft <= 0) {
-                    playTone(1200, 0.25, 'triangle');
-                    completeStep();
-                }
-            }, 1000);
+            startTimedPhase('work', targetVal);
         } else {
             state.phase = 'manual';
             document.getElementById('playerScreen').className = 'screen active state-manual';
@@ -1906,13 +2362,13 @@
     function skipRest() {
         if (state.isPaused) return;
         if (state.phase === 'prep' || state.phase === 'round_rest') {
-            if (state.timerInterval) clearInterval(state.timerInterval);
             playTone(750, 0.1);
             startExercise();
         }
     }
 
     function completeStep() {
+        state.phase = 'transition';
         state.totalExercisesDone++;
         state.sessionStepsDone++;
         saveActiveProfile();
@@ -1928,7 +2384,6 @@
     }
 
     function nextStep() {
-        if (state.timerInterval) clearInterval(state.timerInterval);
         if (state.exIndex < exercises.length - 1) {
             state.exIndex++;
             startPrep();
@@ -1942,9 +2397,6 @@
     }
 
     function startRoundRest() {
-        state.phase = 'round_rest';
-        state.phaseTotalTime = ROUND_REST;
-        state.timeLeft = ROUND_REST;
         const firstEx = exercises[0];
 
         document.getElementById('playerScreen').className = 'screen active state-rest';
@@ -1964,29 +2416,25 @@
             firstEx
         );
 
-        updateTimerDisplay();
-        state.timerInterval = setInterval(() => {
-            if (state.isPaused) return;
-            state.timeLeft--;
-            updateTimerDisplay();
-            if (state.timeLeft > 0 && state.timeLeft <= 5) playTone(600, 0.08);
-            if (state.timeLeft <= 0) {
-                playTone(950, 0.2, 'triangle');
-                startExercise();
-            }
-        }, 1000);
-    }
-
-    function updateTimerDisplay() {
-        const val = Math.max(0, state.timeLeft);
-        document.getElementById('timerDisplay').innerText = val;
-        const pct = state.phaseTotalTime > 0 ? (val / state.phaseTotalTime) * 100 : 0;
-        document.getElementById('timerBarFill').style.width = `${Math.max(0, Math.min(100, pct))}%`;
+        startTimedPhase('round_rest', ROUND_REST);
     }
 
     /* ================= PAUZE & AFBREKEN ================= */
     function togglePause() {
-        state.isPaused = !state.isPaused;
+        if (!state.isActive) return;
+        if (!state.isPaused) {
+            state.isPaused = true;
+            state.sessionElapsedBeforeResumeMs += Math.max(0, Date.now() - state.sessionResumedAtMs);
+            if (state.phase === 'prep' || state.phase === 'work' || state.phase === 'round_rest') {
+                state.remainingMsOnPause = Math.max(0, state.phaseEndTime - Date.now());
+            }
+        } else {
+            state.isPaused = false;
+            state.sessionResumedAtMs = Date.now();
+            if (state.phase === 'prep' || state.phase === 'work' || state.phase === 'round_rest') {
+                state.phaseEndTime = Date.now() + state.remainingMsOnPause;
+            }
+        }
         updatePauseButton();
     }
 
@@ -2020,6 +2468,7 @@
     }
 
     function quitWorkout() {
+        state.sessionDuration = getCurrentSessionDurationSec();
         state.isActive = false;
         clearAllTimers();
         releaseWakeLock();
@@ -2029,6 +2478,7 @@
     }
 
     function finishWorkout(success) {
+        state.sessionDuration = getCurrentSessionDurationSec();
         state.isActive = false;
         clearAllTimers();
         releaseWakeLock();
@@ -2038,6 +2488,7 @@
                 date: new Date().toISOString(),
                 week: state.currentWeek,
                 rounds: state.totalRounds,
+                difficulty: state.difficulty,
                 duration: state.sessionDuration
             });
             saveActiveProfile();
@@ -2065,7 +2516,7 @@
         renderDashboard();
     }
 
-    /* ================= STATISTIEKEN & CREW RANKING ================= */
+    /* ================= STATISTIEKEN, CREW RANKING & SESSIES WISSEN ================= */
     async function showStats() {
         document.getElementById('dashboardScreen').classList.remove('active');
         document.getElementById('statsScreen').classList.add('active');
@@ -2079,6 +2530,32 @@
     function closeStats() {
         document.getElementById('statsScreen').classList.remove('active');
         document.getElementById('dashboardScreen').classList.add('active');
+        updateLevelUI();
+        renderDashboard();
+    }
+
+    function handleDeleteSession(historyIdx, btnEl) {
+        if (!btnEl.classList.contains('confirm')) {
+            btnEl.classList.add('confirm');
+            btnEl.innerText = 'ZEKER?';
+            if (pendingDeleteTimers[historyIdx]) clearTimeout(pendingDeleteTimers[historyIdx]);
+            pendingDeleteTimers[historyIdx] = setTimeout(() => {
+                btnEl.classList.remove('confirm');
+                btnEl.innerText = '🗑️';
+            }, 4000);
+            return;
+        }
+
+        const removed = state.history.splice(historyIdx, 1)[0];
+        if (removed) {
+            const rounds = removed.rounds || (weeklyProgression[removed.week] ? weeklyProgression[removed.week].rounds : 2);
+            const stepsToRemove = rounds * exercises.length;
+            state.totalExercisesDone = Math.max(0, state.totalExercisesDone - stepsToRemove);
+        }
+        saveActiveProfile();
+        updateLevelUI();
+        renderDashboard();
+        calculateStats();
     }
 
     function buildSkillBar(label, pct, color) {
@@ -2134,18 +2611,23 @@
             const workouts = state.history.filter(h => h.week === w);
             if (workouts.length === 0) continue;
 
-            const targets = weeklyProgression[w];
-            let totalRoundsInWeek = 0;
+            const weekExTotals = {};
+            exercises.forEach(ex => weekExTotals[ex.id] = 0);
+
             workouts.forEach(h => {
-                if (h.duration) totalSecondsTrained += h.duration;
-                totalRoundsInWeek += (h.rounds || targets.rounds);
+                if (h.duration) totalSecondsTrained += Number(h.duration) || 0;
+                const rCount = h.rounds || weeklyProgression[w].rounds;
+                const hDiff = normalizeDifficulty(h.difficulty);
+                exercises.forEach(ex => {
+                    const val = getTargetValue(w, ex, hDiff) * rCount;
+                    weekExTotals[ex.id] += val;
+                    grandTotal[ex.id] += val;
+                });
             });
 
             let rows = '';
             exercises.forEach(ex => {
-                const sumEx = targets[ex.id] * totalRoundsInWeek;
-                grandTotal[ex.id] += sumEx;
-                rows += `<div class="stats-detail-row"><span>${ex.name}</span><span>${sumEx} ${ex.unit}</span></div>`;
+                rows += `<div class="stats-detail-row"><span>${ex.name}</span><span>${weekExTotals[ex.id]} ${ex.unit}</span></div>`;
             });
 
             weeksHtml += `
@@ -2175,6 +2657,31 @@
             return;
         }
 
+        // Sessie-log met verwijderknop voor testsessies (nieuwste bovenaan)
+        const indexedLogs = state.history
+            .map((h, idx) => ({ h, idx }))
+            .sort((a, b) => new Date(b.h.date || 0) - new Date(a.h.date || 0));
+
+        let logRows = '';
+        indexedLogs.forEach(({ h, idx }) => {
+            const hDiff = normalizeDifficulty(h.difficulty);
+            const diffTxt = hDiff !== 1 ? ` • ${DIFF_LABELS[hDiff]}` : '';
+            logRows += `
+                <div class="log-row">
+                    <div>
+                        <div class="log-main">Week ${h.week} • ${formatDurationShort(h.duration)}${diffTxt}</div>
+                        <div class="log-sub">${formatDateShort(h.date)} • ${h.rounds || weeklyProgression[h.week].rounds} rondes</div>
+                    </div>
+                    <button class="btn-del-log" onclick="handleDeleteSession(${idx}, this)" title="Verwijder sessie">🗑️</button>
+                </div>`;
+        });
+
+        const logsHtml = `
+            <div class="gta-panel">
+                <div class="panel-header-row"><h3 style="color:var(--vice-pink);">JOUW SESSIE-LOG</h3><span class="tap-hint">WIS TESTSESSIES</span></div>
+                ${logRows}
+            </div>`;
+
         let grandRows = '';
         exercises.forEach(ex => {
             grandRows += `<div class="stats-detail-row"><span>${ex.name}</span><span class="stats-val-gold">${grandTotal[ex.id]} ${ex.unit}</span></div>`;
@@ -2187,7 +2694,7 @@
                 ${grandRows}
             </div>`;
 
-        container.innerHTML = crewHtml + skillsHtml + grandHtml + weeksHtml;
+        container.innerHTML = crewHtml + skillsHtml + logsHtml + grandHtml + weeksHtml;
     }
 
     /* ================= INIT ================= */
