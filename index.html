@@ -20,12 +20,12 @@
                 linear-gradient(170deg, #1b0a33 0%, #0f071f 52%, #090614 100%);
             --card-bg: rgba(25, 15, 46, 0.88);
             --card-bg-strong: rgba(18, 10, 35, 0.95);
-            --vice-pink: #ff2e93;
-            --vice-sunset: #ff7b54;
-            --vice-cyan: #00f0ff;
-            --gta-green: #38e54d;
-            --gta-gold: #ffc83d;
-            --gta-red: #ff4757;
+            --accent-pink: #ff2e93;
+            --accent-sunset: #ff7b54;
+            --accent-cyan: #00f0ff;
+            --accent-green: #38e54d;
+            --accent-gold: #ffc83d;
+            --accent-red: #ff4757;
             --text: #ffffff;
             --text-soft: #d2cbe6;
             --text-mute: #9e93bd;
@@ -90,7 +90,7 @@
             font-size: 0.66rem;
             font-weight: 800;
             letter-spacing: 1.6px;
-            color: var(--vice-cyan);
+            color: var(--accent-cyan);
             text-transform: uppercase;
             margin-top: 3px;
             display: flex;
@@ -119,9 +119,9 @@
             transition: transform 0.12s, border-color 0.2s;
         }
         .btn-hud:active { transform: scale(0.94); }
-        .btn-hud:hover { border-color: var(--vice-cyan); }
+        .btn-hud:hover { border-color: var(--accent-cyan); }
 
-        /* ================= ACTIEF PROFIEL BALK (NA INLOGGEN) ================= */
+        /* ================= ACTIEF PROFIEL BALK ================= */
         .active-user-banner {
             display: flex;
             justify-content: space-between;
@@ -130,16 +130,11 @@
             padding: 11px 14px;
             margin-bottom: 14px;
             background: var(--card-bg-strong);
-            border: 2.5px solid var(--active-color, var(--gta-gold));
+            border: 2.5px solid var(--active-color, var(--accent-gold));
             border-radius: var(--radius);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
-        .active-user-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
-        }
+        .active-user-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
         .active-user-avatar {
             width: 44px;
             height: 44px;
@@ -150,25 +145,12 @@
             font-family: var(--font-display);
             font-size: 1.75rem;
             color: #0b0618;
-            background: var(--active-color, var(--gta-gold));
+            background: var(--active-color, var(--accent-gold));
             flex-shrink: 0;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
         }
-        .active-user-label {
-            font-size: 0.62rem;
-            font-weight: 800;
-            letter-spacing: 1.4px;
-            color: var(--text-mute);
-            text-transform: uppercase;
-        }
-        .active-user-name {
-            font-family: var(--font-display);
-            font-size: 1.85rem;
-            line-height: 0.95;
-            letter-spacing: 1.5px;
-            color: var(--active-color, var(--gta-gold));
-            margin-top: 2px;
-        }
+        .active-user-label { font-size: 0.62rem; font-weight: 800; letter-spacing: 1.4px; color: var(--text-mute); text-transform: uppercase; }
+        .active-user-name { font-family: var(--font-display); font-size: 1.85rem; line-height: 0.95; letter-spacing: 1.5px; color: var(--active-color, var(--accent-gold)); margin-top: 2px; }
         .btn-switch-user {
             background: rgba(255, 255, 255, 0.08);
             border: 2px solid rgba(255, 255, 255, 0.25);
@@ -182,39 +164,24 @@
             text-transform: uppercase;
             cursor: pointer;
             flex-shrink: 0;
-            transition: transform 0.12s, border-color 0.2s;
         }
         .btn-switch-user:active { transform: scale(0.95); }
-        .btn-switch-user:hover { border-color: var(--active-color, var(--gta-gold)); }
 
-        /* ================= CHARACTER SELECT SCREEN ================= */
-        #profileScreen {
-            justify-content: center;
-            padding-bottom: 28px;
-        }
-        .select-hero {
-            text-align: center;
-            margin-bottom: 14px;
-        }
+        /* ================= PROFIEL SELECTIE ================= */
+        #profileScreen { justify-content: center; padding-bottom: 28px; }
+        .select-hero { text-align: center; margin-bottom: 14px; }
         .select-logo {
             font-family: var(--font-display);
             font-size: 3.5rem;
             line-height: 0.9;
             letter-spacing: 4px;
             margin: 0;
-            background: linear-gradient(90deg, #fff 5%, var(--vice-pink) 48%, var(--vice-cyan) 95%);
+            background: linear-gradient(90deg, #fff 5%, var(--accent-pink) 48%, var(--accent-cyan) 95%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 4px 16px rgba(255, 46, 147, 0.45));
         }
-        .select-sub {
-            font-size: 0.74rem;
-            font-weight: 800;
-            letter-spacing: 2.4px;
-            color: var(--gta-gold);
-            text-transform: uppercase;
-            margin-top: 5px;
-        }
+        .select-sub { font-size: 0.74rem; font-weight: 800; letter-spacing: 2.2px; color: var(--accent-gold); text-transform: uppercase; margin-top: 5px; }
         .sync-badge {
             display: inline-flex;
             align-items: center;
@@ -228,20 +195,11 @@
             text-transform: uppercase;
             background: rgba(0, 240, 255, 0.12);
             border: 1.5px solid rgba(0, 240, 255, 0.45);
-            color: var(--vice-cyan);
+            color: var(--accent-cyan);
         }
-        .sync-badge.local {
-            background: rgba(255, 200, 61, 0.14);
-            border-color: rgba(255, 200, 61, 0.55);
-            color: var(--gta-gold);
-        }
-        .sync-badge.error {
-            background: rgba(255, 71, 87, 0.16);
-            border-color: rgba(255, 71, 87, 0.6);
-            color: #ff8b95;
-        }
+        .sync-badge.local { background: rgba(255, 200, 61, 0.14); border-color: rgba(255, 200, 61, 0.55); color: var(--accent-gold); }
+        .sync-badge.error { background: rgba(255, 71, 87, 0.16); border-color: rgba(255, 71, 87, 0.6); color: #ff8b95; }
 
-        /* CREW CHALLENGE BANNER */
         .challenge-banner {
             background: linear-gradient(135deg, rgba(255, 200, 61, 0.16), rgba(255, 46, 147, 0.16));
             border: 2px solid rgba(255, 200, 61, 0.55);
@@ -251,28 +209,10 @@
             text-align: center;
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
         }
-        .challenge-title {
-            font-family: var(--font-display);
-            font-size: 1.35rem;
-            letter-spacing: 1.4px;
-            color: var(--gta-gold);
-            line-height: 1.05;
-        }
-        .challenge-sub {
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--text-soft);
-            margin-top: 4px;
-            letter-spacing: 0.4px;
-            text-transform: uppercase;
-        }
+        .challenge-title { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: 1.4px; color: var(--accent-gold); line-height: 1.05; }
+        .challenge-sub { font-size: 0.7rem; font-weight: 700; color: var(--text-soft); margin-top: 4px; letter-spacing: 0.4px; text-transform: uppercase; }
 
-        .profile-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
+        .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
         .char-card {
             background: var(--card-bg);
             border: 2.5px solid rgba(255, 255, 255, 0.18);
@@ -283,162 +223,40 @@
             position: relative;
             overflow: hidden;
             box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
-            transition: transform 0.14s, border-color 0.2s, box-shadow 0.2s;
+            transition: transform 0.14s, border-color 0.2s;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
-        .char-card.is-leader {
-            border-color: var(--gta-gold);
-            box-shadow: 0 0 26px rgba(255, 200, 61, 0.24), 0 10px 26px rgba(0, 0, 0, 0.5);
-        }
+        .char-card.is-leader { border-color: var(--accent-gold); box-shadow: 0 0 26px rgba(255, 200, 61, 0.24), 0 10px 26px rgba(0, 0, 0, 0.5); }
         .char-card:active { transform: scale(0.96); }
-        .char-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 5px;
-            background: var(--char-color, var(--vice-cyan));
-        }
+        .char-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--char-color, var(--accent-cyan)); }
 
-        .char-top-badges {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 6px;
-        }
-        .char-pos-badge {
-            font-family: var(--font-display);
-            font-size: 1rem;
-            letter-spacing: 0.8px;
-            padding: 2px 8px;
-            border-radius: 8px;
-            background: rgba(0, 0, 0, 0.5);
-            color: var(--text-soft);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-        }
-        .char-card.is-leader .char-pos-badge {
-            background: linear-gradient(90deg, var(--gta-gold), var(--vice-sunset));
-            color: #14081c;
-            border-color: #fff;
-        }
-        .char-lvl-badge {
-            font-size: 0.64rem;
-            font-weight: 800;
-            color: var(--vice-cyan);
-            background: rgba(0, 240, 255, 0.12);
-            border: 1px solid rgba(0, 240, 255, 0.35);
-            padding: 2px 7px;
-            border-radius: 8px;
-            text-transform: uppercase;
-        }
+        .char-top-badges { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .char-pos-badge { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.8px; padding: 2px 8px; border-radius: 8px; background: rgba(0, 0, 0, 0.5); color: var(--text-soft); border: 1px solid rgba(255, 255, 255, 0.14); }
+        .char-card.is-leader .char-pos-badge { background: linear-gradient(90deg, var(--accent-gold), var(--accent-sunset)); color: #14081c; border-color: #fff; }
+        .char-lvl-badge { font-size: 0.64rem; font-weight: 800; color: var(--accent-cyan); background: rgba(0, 240, 255, 0.12); border: 1px solid rgba(0, 240, 255, 0.35); padding: 2px 7px; border-radius: 8px; text-transform: uppercase; }
 
-        .char-avatar {
-            width: 50px;
-            height: 50px;
-            margin: 2px auto 7px auto;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-display);
-            font-size: 1.9rem;
-            color: #0b0618;
-            background: var(--char-color, var(--vice-cyan));
-            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.45);
-        }
-        .char-name {
-            font-family: var(--font-display);
-            font-size: 1.85rem;
-            letter-spacing: 1.5px;
-            line-height: 0.95;
-            margin-bottom: 3px;
-            color: #fff;
-        }
-        .char-rank {
-            font-size: 0.58rem;
-            font-weight: 800;
-            color: var(--gta-gold);
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            margin-bottom: 9px;
-        }
-        .char-diff-tag {
-            display: inline-block;
-            margin-left: 4px;
-            padding: 1px 5px;
-            border-radius: 5px;
-            font-size: 0.54rem;
-            background: rgba(255, 46, 147, 0.2);
-            color: #ff99cb;
-            border: 1px solid rgba(255, 46, 147, 0.45);
-        }
+        .char-avatar { width: 50px; height: 50px; margin: 2px auto 7px auto; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.9rem; color: #0b0618; background: var(--char-color, var(--accent-cyan)); box-shadow: 0 5px 16px rgba(0, 0, 0, 0.45); }
+        .char-name { font-family: var(--font-display); font-size: 1.85rem; letter-spacing: 1.5px; line-height: 0.95; margin-bottom: 3px; color: #fff; }
+        .char-rank { font-size: 0.58rem; font-weight: 800; color: var(--accent-gold); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 9px; }
+        .char-diff-tag { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 5px; font-size: 0.54rem; background: rgba(255, 46, 147, 0.2); color: #ff99cb; border: 1px solid rgba(255, 46, 147, 0.45); }
 
-        .char-metrics {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            margin-bottom: 9px;
-        }
-        .metric-box {
-            background: rgba(0, 0, 0, 0.48);
-            border: 1.5px solid rgba(255, 255, 255, 0.1);
-            border-radius: 11px;
-            padding: 6px 4px;
-        }
-        .metric-box.week-hot {
-            border-color: rgba(56, 229, 77, 0.6);
-            background: rgba(56, 229, 77, 0.12);
-        }
-        .metric-box.week-active {
-            border-color: rgba(0, 240, 255, 0.5);
-            background: rgba(0, 240, 255, 0.1);
-        }
-        .metric-val {
-            font-family: var(--font-display);
-            font-size: 1.35rem;
-            line-height: 1;
-            letter-spacing: 0.8px;
-            color: #fff;
-        }
+        .char-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 9px; }
+        .metric-box { background: rgba(0, 0, 0, 0.48); border: 1.5px solid rgba(255, 255, 255, 0.1); border-radius: 11px; padding: 6px 4px; }
+        .metric-box.week-hot { border-color: rgba(56, 229, 77, 0.6); background: rgba(56, 229, 77, 0.12); }
+        .metric-box.week-active { border-color: rgba(0, 240, 255, 0.5); background: rgba(0, 240, 255, 0.1); }
+        .metric-val { font-family: var(--font-display); font-size: 1.35rem; line-height: 1; letter-spacing: 0.8px; color: #fff; }
         .metric-box.week-hot .metric-val { color: #7cff8d; }
-        .metric-box.week-active .metric-val { color: var(--vice-cyan); }
-        .metric-lbl {
-            font-size: 0.54rem;
-            font-weight: 800;
-            color: var(--text-mute);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-top: 2px;
-        }
+        .metric-box.week-active .metric-val { color: var(--accent-cyan); }
+        .metric-lbl { font-size: 0.54rem; font-weight: 800; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
 
         .char-compare-wrap { width: 100%; text-align: left; }
-        .char-compare-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.58rem;
-            font-weight: 800;
-            color: var(--text-mute);
-            text-transform: uppercase;
-            margin-bottom: 4px;
-        }
-        .char-compare-track {
-            width: 100%;
-            height: 7px;
-            background: rgba(0, 0, 0, 0.65);
-            border-radius: 999px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-        .char-compare-fill {
-            height: 100%;
-            border-radius: 999px;
-            background: var(--char-color, var(--vice-cyan));
-            transition: width 0.4s ease;
-        }
+        .char-compare-meta { display: flex; justify-content: space-between; font-size: 0.58rem; font-weight: 800; color: var(--text-mute); text-transform: uppercase; margin-bottom: 4px; }
+        .char-compare-track { width: 100%; height: 7px; background: rgba(0, 0, 0, 0.65); border-radius: 999px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); }
+        .char-compare-fill { height: 100%; border-radius: 999px; background: var(--char-color, var(--accent-cyan)); transition: width 0.4s ease; }
 
-        /* LIVE CREW FEED OP INLOGSCHERM */
-        .crew-feed-card {
+        .feed-card {
             background: var(--card-bg);
             border: 2px solid rgba(0, 240, 255, 0.35);
             border-radius: 16px;
@@ -446,32 +264,12 @@
             margin-bottom: 14px;
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
         }
-        .feed-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .feed-title {
-            font-family: var(--font-display);
-            font-size: 1.2rem;
-            letter-spacing: 1.4px;
-            color: var(--vice-cyan);
-        }
-        .feed-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            font-size: 0.74rem;
-            font-weight: 700;
-        }
+        .feed-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        .feed-title { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 1.4px; color: var(--accent-cyan); }
+        .feed-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.74rem; font-weight: 700; }
         .feed-item:last-child { border-bottom: none; padding-bottom: 0; }
         .feed-text { color: var(--text-soft); min-width: 0; }
+        .feed-stars { color: var(--accent-gold); font-size: 0.7rem; margin-left: 4px; }
         .feed-time { font-size: 0.64rem; color: var(--text-mute); white-space: nowrap; text-transform: uppercase; }
 
         .refresh-btn {
@@ -490,7 +288,7 @@
         }
         .refresh-btn:active { transform: scale(0.96); }
 
-        /* ================= RANK & WANTED CARD ================= */
+        /* ================= NIVEAU & VOORTGANG KAART ================= */
         .profile-card {
             background: var(--card-bg);
             border: 2px solid rgba(255, 200, 61, 0.55);
@@ -499,79 +297,20 @@
             margin-bottom: 14px;
             box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
         }
-        .wanted-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-        .rank-title {
-            font-family: var(--font-display);
-            font-size: 1.85rem;
-            letter-spacing: 1.5px;
-            color: var(--gta-gold);
-            line-height: 0.95;
-            text-shadow: 0 2px 10px rgba(255, 200, 61, 0.35);
-        }
-        .rank-sub {
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--text-soft);
-            text-transform: uppercase;
-            margin-top: 4px;
-            letter-spacing: 0.5px;
-        }
-        .wanted-stars {
-            font-size: 1.3rem;
-            letter-spacing: 2px;
-            white-space: nowrap;
-            background: rgba(0, 0, 0, 0.45);
-            padding: 6px 10px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
+        .status-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .rank-title { font-family: var(--font-display); font-size: 1.85rem; letter-spacing: 1.5px; color: var(--accent-gold); line-height: 0.95; text-shadow: 0 2px 10px rgba(255, 200, 61, 0.35); }
+        .rank-sub { font-size: 0.72rem; font-weight: 700; color: var(--text-soft); text-transform: uppercase; margin-top: 4px; letter-spacing: 0.5px; }
+        .progress-stars { font-size: 1.3rem; letter-spacing: 2px; white-space: nowrap; background: rgba(0, 0, 0, 0.45); padding: 6px 10px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.12); }
         .star { color: rgba(255, 255, 255, 0.16); }
-        .star.lit { color: #fff; text-shadow: 0 0 10px var(--vice-cyan), 0 0 4px #fff; }
+        .star.lit { color: #fff; text-shadow: 0 0 10px var(--accent-cyan), 0 0 4px #fff; }
 
-        .hud-bar-label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.7rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-soft);
-            margin-bottom: 6px;
-        }
-        .hud-track {
-            width: 100%;
-            height: 14px;
-            background: rgba(0, 0, 0, 0.65);
-            border: 2px solid rgba(255, 255, 255, 0.16);
-            border-radius: 999px;
-            overflow: hidden;
-            padding: 2px;
-        }
-        .hud-fill-health {
-            height: 100%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #1fd647, #7cff6b);
-            width: 0%;
-            transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 0 12px rgba(56, 229, 77, 0.7);
-        }
-        .hud-fill-armor {
-            height: 100%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #00a8ff, #00f0ff);
-            width: 0%;
-            transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
-        }
+        .hud-bar-label { display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--text-soft); margin-bottom: 6px; }
+        .hud-track { width: 100%; height: 14px; background: rgba(0, 0, 0, 0.65); border: 2px solid rgba(255, 255, 255, 0.16); border-radius: 999px; overflow: hidden; padding: 2px; }
+        .hud-fill-green { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #1fd647, #7cff6b); width: 0%; transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 12px rgba(56, 229, 77, 0.7); }
+        .hud-fill-cyan { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #00a8ff, #00f0ff); width: 0%; transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 12px rgba(0, 240, 255, 0.7); }
 
-        /* ================= GTA KAARTEN & MOEILIJKHEIDSGRAAD ================= */
-        .gta-panel {
+        /* ================= KAARTEN, NIVEAU & TRAINING-OPTIES ================= */
+        .panel-card {
             background: var(--card-bg);
             border: 2px solid rgba(255, 46, 147, 0.45);
             border-radius: var(--radius);
@@ -579,68 +318,23 @@
             margin-bottom: 14px;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
         }
-        .gta-panel.panel-cyan { border-color: rgba(0, 240, 255, 0.45); }
-        .gta-panel.panel-gold { border-color: rgba(255, 200, 61, 0.5); }
+        .panel-card.panel-cyan { border-color: rgba(0, 240, 255, 0.45); }
+        .panel-card.panel-gold { border-color: rgba(255, 200, 61, 0.5); }
 
         .week-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
         .week-meta { text-align: center; flex: 1; }
         .week-title { font-family: var(--font-display); font-size: 2.1rem; letter-spacing: 2px; line-height: 0.95; }
-        .mission-name { font-size: 0.76rem; font-weight: 800; color: var(--gta-gold); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
-        .rounds-badge {
-            display: inline-block;
-            margin-top: 8px;
-            padding: 5px 12px;
-            background: rgba(0, 240, 255, 0.14);
-            border: 2px solid var(--vice-cyan);
-            border-radius: 999px;
-            color: var(--vice-cyan);
-            font-size: 0.68rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-        }
+        .week-subtitle { font-size: 0.76rem; font-weight: 800; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+        .rounds-badge { display: inline-block; margin-top: 8px; padding: 5px 12px; background: rgba(0, 240, 255, 0.14); border: 2px solid var(--accent-cyan); border-radius: 999px; color: var(--accent-cyan); font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; }
 
         .tracker-container { display: flex; justify-content: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
-        .mission-slot {
-            width: 54px;
-            height: 44px;
-            border-radius: 12px;
-            background: rgba(0, 0, 0, 0.55);
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            color: var(--text-mute);
-        }
-        .mission-slot.completed {
-            background: linear-gradient(135deg, #27d64c, #68ff7b);
-            border-color: #b7ffbf;
-            color: #07220d;
-            box-shadow: 0 0 18px rgba(56, 229, 77, 0.55);
-        }
+        .session-slot { width: 54px; height: 44px; border-radius: 12px; background: rgba(0, 0, 0, 0.55); border: 2px solid rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.4rem; color: var(--text-mute); }
+        .session-slot.completed { background: linear-gradient(135deg, #27d64c, #68ff7b); border-color: #b7ffbf; color: #07220d; box-shadow: 0 0 18px rgba(56, 229, 77, 0.55); }
         .tracker-caption { text-align: center; margin-top: 9px; color: var(--text-mute); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
 
-        .diff-wrap {
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .diff-label {
-            text-align: center;
-            font-size: 0.64rem;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            color: var(--text-mute);
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-        .diff-selector {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
+        .diff-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        .diff-label { text-align: center; font-size: 0.64rem; font-weight: 800; letter-spacing: 1.2px; color: var(--text-mute); text-transform: uppercase; margin-bottom: 8px; }
+        .diff-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
         .diff-btn {
             background: rgba(0, 0, 0, 0.45);
             border: 1.5px solid rgba(255, 255, 255, 0.16);
@@ -655,26 +349,45 @@
             transition: all 0.15s;
         }
         .diff-btn span { display: block; font-size: 0.58rem; color: var(--text-mute); margin-top: 2px; }
-        .diff-btn.active {
-            background: rgba(255, 46, 147, 0.22);
-            border-color: var(--vice-pink);
-            color: #fff;
-            box-shadow: 0 0 14px rgba(255, 46, 147, 0.35);
-        }
-        .diff-btn.active span { color: var(--gta-gold); }
+        .diff-btn.active { background: rgba(255, 46, 147, 0.22); border-color: var(--accent-pink); color: #fff; box-shadow: 0 0 14px rgba(255, 46, 147, 0.35); }
+        .diff-btn.active span { color: var(--accent-gold); }
         .diff-btn:active { transform: scale(0.96); }
 
-        /* ================= CIRCUIT LIJST ================= */
-        .panel-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 10px;
-            margin-bottom: 10px;
+        /* WARM-UP & ALLEEN CORE SCHAKELAARS */
+        .options-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
         }
-        .panel-header-row h3 { margin: 0; font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 1.5px; color: var(--vice-cyan); }
-        .tap-hint { font-size: 0.64rem; font-weight: 800; color: var(--vice-pink); background: rgba(255, 46, 147, 0.14); padding: 4px 8px; border-radius: 8px; text-transform: uppercase; }
+        .toggle-pill {
+            background: rgba(0, 0, 0, 0.42);
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            border-radius: 12px;
+            padding: 9px 8px;
+            color: var(--text-soft);
+            font-family: var(--font-ui);
+            font-size: 0.66rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            transition: all 0.15s;
+        }
+        .toggle-pill span { font-size: 0.56rem; color: var(--text-mute); font-weight: 700; }
+        .toggle-pill.active-cyan { background: rgba(0, 240, 255, 0.16); border-color: var(--accent-cyan); color: #fff; box-shadow: 0 0 14px rgba(0, 240, 255, 0.24); }
+        .toggle-pill.active-cyan span { color: var(--accent-cyan); }
+        .toggle-pill.active-green { background: rgba(56, 229, 77, 0.16); border-color: var(--accent-green); color: #fff; box-shadow: 0 0 14px rgba(56, 229, 77, 0.24); }
+        .toggle-pill.active-green span { color: #7cff8d; }
+        .toggle-pill:active { transform: scale(0.96); }
+
+        /* ================= CIRCUIT LIJST ================= */
+        .panel-header-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; margin-bottom: 10px; gap: 8px; }
+        .panel-header-row h3 { margin: 0; font-family: var(--font-display); font-size: 1.45rem; letter-spacing: 1.5px; color: var(--accent-cyan); }
+        .tap-hint { font-size: 0.62rem; font-weight: 800; color: var(--accent-pink); background: rgba(255, 46, 147, 0.14); padding: 4px 8px; border-radius: 8px; text-transform: uppercase; white-space: nowrap; }
 
         .preview-item {
             display: flex;
@@ -687,23 +400,11 @@
             background: rgba(255, 255, 255, 0.04);
             border: 1.5px solid rgba(255, 255, 255, 0.09);
             cursor: pointer;
-            transition: transform 0.12s, border-color 0.2s;
         }
         .preview-item:last-child { margin-bottom: 0; }
-        .preview-item:active { transform: scale(0.98); background: rgba(255, 46, 147, 0.15); border-color: var(--vice-pink); }
+        .preview-item:active { transform: scale(0.98); background: rgba(255, 46, 147, 0.15); border-color: var(--accent-pink); }
 
-        .preview-thumb-wrap {
-            width: 64px;
-            height: 48px;
-            border-radius: 10px;
-            background: rgba(0, 0, 0, 0.55);
-            border: 2px solid rgba(255, 255, 255, 0.16);
-            overflow: hidden;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+        .preview-thumb-wrap { width: 64px; height: 48px; border-radius: 10px; background: rgba(0, 0, 0, 0.55); border: 2px solid rgba(255, 255, 255, 0.16); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
         .preview-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: none; }
         .thumb-badge { font-size: 0.72rem; font-weight: 900; }
 
@@ -711,33 +412,16 @@
         .preview-name { font-size: 0.9rem; font-weight: 800; color: #fff; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .cat-pill { display: inline-block; font-size: 0.6rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.8px; text-transform: uppercase; }
         .cat-CORE { background: rgba(56, 229, 77, 0.18); color: #7cff8d; border: 1px solid rgba(56, 229, 77, 0.5); }
-        .cat-ARMOR { background: rgba(0, 240, 255, 0.18); color: #7ff7ff; border: 1px solid rgba(0, 240, 255, 0.5); }
-        .cat-UPPER { background: rgba(255, 200, 61, 0.18); color: #ffe085; border: 1px solid rgba(255, 200, 61, 0.5); }
+        .cat-BENEN { background: rgba(0, 240, 255, 0.18); color: #7ff7ff; border: 1px solid rgba(0, 240, 255, 0.5); }
+        .cat-BOVEN { background: rgba(255, 200, 61, 0.18); color: #ffe085; border: 1px solid rgba(255, 200, 61, 0.5); }
+        .preview-sub-tag { font-size: 0.6rem; color: var(--accent-gold); font-weight: 700; margin-left: 5px; }
 
-        .preview-val {
-            font-family: var(--font-display);
-            font-size: 1.45rem;
-            letter-spacing: 1px;
-            color: var(--vice-cyan);
-            background: rgba(0, 240, 255, 0.1);
-            border: 1.5px solid rgba(0, 240, 255, 0.35);
-            padding: 4px 10px;
-            border-radius: 10px;
-            white-space: nowrap;
-        }
+        .preview-val { font-family: var(--font-display); font-size: 1.45rem; letter-spacing: 1px; color: var(--accent-cyan); background: rgba(0, 240, 255, 0.1); border: 1.5px solid rgba(0, 240, 255, 0.35); padding: 4px 10px; border-radius: 10px; white-space: nowrap; }
 
         /* ================= ACTIEKNOPPEN ================= */
-        .bottom-action-bar {
-            position: fixed;
-            bottom: 0; left: 0; width: 100%;
-            padding: 14px 16px 18px 16px;
-            background: linear-gradient(to top, rgba(11, 5, 22, 0.98) 72%, transparent);
-            display: flex;
-            justify-content: center;
-            z-index: 50;
-        }
+        .bottom-action-bar { position: fixed; bottom: 0; left: 0; width: 100%; padding: 14px 16px 18px 16px; background: linear-gradient(to top, rgba(11, 5, 22, 0.98) 72%, transparent); display: flex; justify-content: center; z-index: 50; }
         .big-btn {
-            background: linear-gradient(90deg, var(--vice-pink) 0%, var(--vice-sunset) 100%);
+            background: linear-gradient(90deg, var(--accent-pink) 0%, var(--accent-sunset) 100%);
             color: #fff;
             border: 2px solid rgba(255, 255, 255, 0.85);
             border-radius: 16px;
@@ -754,76 +438,19 @@
             transition: transform 0.12s;
         }
         .big-btn:active { transform: scale(0.97); }
-        .big-btn.btn-green {
-            background: linear-gradient(90deg, #22d648, #6dff7c);
-            color: #06210c;
-            border-color: #d7ffdc;
-            text-shadow: none;
-            box-shadow: 0 8px 28px rgba(56, 229, 77, 0.5);
-        }
-        .big-btn.btn-skip {
-            background: linear-gradient(90deg, rgba(255, 200, 61, 0.22), rgba(255, 123, 84, 0.22));
-            color: var(--gta-gold);
-            border: 2px solid var(--gta-gold);
-            font-size: 1.45rem;
-            padding: 12px 18px;
-            box-shadow: 0 6px 20px rgba(255, 200, 61, 0.22);
-            text-shadow: none;
-        }
+        .big-btn.btn-green { background: linear-gradient(90deg, #22d648, #6dff7c); color: #06210c; border-color: #d7ffdc; text-shadow: none; box-shadow: 0 8px 28px rgba(56, 229, 77, 0.5); }
+        .big-btn.btn-skip { background: linear-gradient(90deg, rgba(255, 200, 61, 0.22), rgba(255, 123, 84, 0.22)); color: var(--accent-gold); border: 2px solid var(--accent-gold); font-size: 1.45rem; padding: 12px 18px; box-shadow: 0 6px 20px rgba(255, 200, 61, 0.22); text-shadow: none; }
 
-        /* ================= PLAYER SCREEN (PORTRAIT + LANDSCAPE SPLIT) ================= */
-        #playerScreen {
-            padding: 10px 12px 14px 12px;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .player-top-hud {
-            background: var(--card-bg-strong);
-            border: 2px solid rgba(255, 46, 147, 0.55);
-            border-radius: var(--radius);
-            padding: 10px 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-            flex-shrink: 0;
-        }
-        .player-hud-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-            gap: 8px;
-        }
-        .hud-level-badge {
-            font-family: var(--font-display);
-            font-size: 1.35rem;
-            color: var(--gta-gold);
-            letter-spacing: 1px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .session-clock {
-            font-family: var(--font-ui);
-            font-size: 0.9rem;
-            font-weight: 800;
-            font-variant-numeric: tabular-nums;
-            color: var(--vice-cyan);
-            background: rgba(0, 240, 255, 0.12);
-            padding: 4px 10px;
-            border-radius: 10px;
-            border: 2px solid rgba(0, 240, 255, 0.45);
-        }
+        /* ================= PLAYER SCREEN ================= */
+        #playerScreen { padding: 10px 12px 14px 12px; justify-content: space-between; gap: 10px; }
+        .player-top-hud { background: var(--card-bg-strong); border: 2px solid rgba(255, 46, 147, 0.55); border-radius: var(--radius); padding: 10px 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); flex-shrink: 0; }
+        .player-hud-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+        .hud-level-badge { font-family: var(--font-display); font-size: 1.35rem; color: var(--accent-gold); letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .session-clock { font-family: var(--font-ui); font-size: 0.9rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent-cyan); background: rgba(0, 240, 255, 0.12); padding: 4px 10px; border-radius: 10px; border: 2px solid rgba(0, 240, 255, 0.45); }
         .dual-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .mini-bar-label { font-size: 0.62rem; font-weight: 800; text-transform: uppercase; color: var(--text-soft); margin-bottom: 3px; display: flex; justify-content: space-between; }
 
-        .player-body {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            min-height: 0;
-            position: relative;
-        }
-
+        .player-body { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; position: relative; }
         .player-hero-card {
             flex: 1;
             display: flex;
@@ -843,60 +470,23 @@
         .state-rest .player-hero-card { border-color: rgba(255, 200, 61, 0.75); box-shadow: 0 0 30px rgba(255, 200, 61, 0.18); }
         .state-work .player-hero-card { border-color: rgba(0, 240, 255, 0.8); box-shadow: 0 0 34px rgba(0, 240, 255, 0.22); }
         .state-manual .player-hero-card { border-color: rgba(56, 229, 77, 0.8); box-shadow: 0 0 34px rgba(56, 229, 77, 0.22); }
+        .state-warmup .player-hero-card { border-color: rgba(255, 123, 84, 0.85); box-shadow: 0 0 30px rgba(255, 123, 84, 0.24); }
 
-        .hero-side-stack {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
+        .hero-side-stack { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .hero-top-meta { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .phase-banner { font-size: 0.72rem; font-weight: 900; letter-spacing: 1.2px; padding: 5px 12px; border-radius: 999px; text-transform: uppercase; border: 2px solid; }
+        .state-rest .phase-banner { color: var(--accent-gold); border-color: var(--accent-gold); background: rgba(255, 200, 61, 0.18); }
+        .state-work .phase-banner { color: var(--accent-cyan); border-color: var(--accent-cyan); background: rgba(0, 240, 255, 0.18); }
+        .state-manual .phase-banner { color: #7cff8d; border-color: var(--accent-green); background: rgba(56, 229, 77, 0.18); }
+        .state-warmup .phase-banner { color: #ffb39b; border-color: var(--accent-sunset); background: rgba(255, 123, 84, 0.2); }
 
-        .hero-top-meta {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
-        .phase-banner {
-            font-size: 0.72rem;
-            font-weight: 900;
-            letter-spacing: 1.2px;
-            padding: 5px 12px;
-            border-radius: 999px;
-            text-transform: uppercase;
-            border: 2px solid;
-        }
-        .state-rest .phase-banner { color: var(--gta-gold); border-color: var(--gta-gold); background: rgba(255, 200, 61, 0.18); }
-        .state-work .phase-banner { color: var(--vice-cyan); border-color: var(--vice-cyan); background: rgba(0, 240, 255, 0.18); }
-        .state-manual .phase-banner { color: #7cff8d; border-color: var(--gta-green); background: rgba(56, 229, 77, 0.18); }
-
-        .round-subtitle {
-            font-size: 0.72rem;
-            font-weight: 800;
-            color: var(--text-soft);
-            background: rgba(0, 0, 0, 0.45);
-            padding: 5px 10px;
-            border-radius: 999px;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-        }
-
-        .ex-status-line {
-            font-family: var(--font-display);
-            font-size: 1.7rem;
-            line-height: 1;
-            letter-spacing: 1.4px;
-            margin: 0;
-            color: #fff;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-        }
+        .round-subtitle { font-size: 0.72rem; font-weight: 800; color: var(--text-soft); background: rgba(0, 0, 0, 0.45); padding: 5px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.6px; }
+        .ex-status-line { font-family: var(--font-display); font-size: 1.7rem; line-height: 1; letter-spacing: 1.4px; margin: 0; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
 
         .photo-frame {
             width: 100%;
             aspect-ratio: 4 / 3;
-            max-height: 45vh;
+            max-height: 44vh;
             background: linear-gradient(145deg, #0b0618, #190d30);
             border: 2.5px solid rgba(255, 46, 147, 0.65);
             border-radius: 16px;
@@ -907,83 +497,31 @@
             position: relative;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
         }
-        .photo-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            background: #0b0616;
-            display: none;
-        }
-        .photo-fallback {
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .photo-fallback-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--gta-gold); }
-        .photo-fallback-tip { font-size: 0.86rem; font-weight: 600; color: var(--text-soft); line-height: 1.4; max-width: 300px; }
-        .photo-fallback-path {
-            font-family: monospace;
-            font-size: 0.78rem;
-            color: var(--vice-cyan);
-            background: rgba(0, 240, 255, 0.12);
-            border: 1px solid rgba(0, 240, 255, 0.35);
-            padding: 3px 9px;
-            border-radius: 8px;
-        }
+        .photo-frame img { width: 100%; height: 100%; object-fit: contain; background: #0b0616; display: none; }
+        .photo-fallback { padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+        .photo-fallback-icon { font-size: 3rem; line-height: 1; display: none; }
+        .photo-fallback-title { font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-gold); }
+        .photo-fallback-tip { font-size: 0.88rem; font-weight: 600; color: var(--text-soft); line-height: 1.45; max-width: 320px; }
+        .photo-fallback-path { font-family: monospace; font-size: 0.76rem; color: var(--accent-cyan); background: rgba(0, 240, 255, 0.12); border: 1px solid rgba(0, 240, 255, 0.35); padding: 3px 9px; border-radius: 8px; }
 
-        .timer-hud-box {
-            width: 100%;
-            max-width: 320px;
-            background: rgba(8, 4, 18, 0.92);
-            border: 3px solid rgba(255, 255, 255, 0.25);
-            border-radius: 18px;
-            padding: 10px 18px 12px 18px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+        .timer-hud-box { width: 100%; max-width: 320px; background: rgba(8, 4, 18, 0.92); border: 3px solid rgba(255, 255, 255, 0.25); border-radius: 18px; padding: 10px 18px 12px 18px; display: flex; flex-direction: column; align-items: center; }
         .timer-row { display: flex; align-items: baseline; justify-content: center; gap: 10px; }
         .timer-number { font-family: var(--font-display); font-size: 4.1rem; line-height: 0.88; font-variant-numeric: tabular-nums; }
         .timer-unit-label { font-size: 0.85rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-soft); }
-        .split-note {
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            color: var(--gta-gold);
-            margin-top: 4px;
-            min-height: 14px;
-        }
+        .split-note { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent-gold); margin-top: 4px; min-height: 14px; }
         .timer-bar-track { width: 100%; height: 10px; background: rgba(255, 255, 255, 0.12); border-radius: 999px; overflow: hidden; margin-top: 8px; }
         .timer-bar-fill { height: 100%; width: 100%; border-radius: 999px; transition: width 0.2s linear; }
 
-        .state-rest .timer-hud-box { border-color: var(--gta-gold); color: var(--gta-gold); box-shadow: 0 0 26px rgba(255, 200, 61, 0.3); }
-        .state-rest .timer-bar-fill { background: linear-gradient(90deg, var(--vice-sunset), var(--gta-gold)); }
-        .state-work .timer-hud-box { border-color: var(--vice-cyan); color: var(--vice-cyan); box-shadow: 0 0 30px rgba(0, 240, 255, 0.36); }
-        .state-work .timer-bar-fill { background: linear-gradient(90deg, var(--vice-pink), var(--vice-cyan)); }
-        .state-manual .timer-hud-box { border-color: var(--gta-green); color: var(--gta-green); box-shadow: 0 0 26px rgba(56, 229, 77, 0.34); }
+        .state-rest .timer-hud-box { border-color: var(--accent-gold); color: var(--accent-gold); box-shadow: 0 0 26px rgba(255, 200, 61, 0.3); }
+        .state-rest .timer-bar-fill { background: linear-gradient(90deg, var(--accent-sunset), var(--accent-gold)); }
+        .state-work .timer-hud-box { border-color: var(--accent-cyan); color: var(--accent-cyan); box-shadow: 0 0 30px rgba(0, 240, 255, 0.36); }
+        .state-work .timer-bar-fill { background: linear-gradient(90deg, var(--accent-pink), var(--accent-cyan)); }
+        .state-manual .timer-hud-box { border-color: var(--accent-green); color: var(--accent-green); box-shadow: 0 0 26px rgba(56, 229, 77, 0.34); }
         .state-manual .timer-bar-fill { background: linear-gradient(90deg, #1fd647, #8dff9b); }
+        .state-warmup .timer-hud-box { border-color: var(--accent-sunset); color: #ffb39b; box-shadow: 0 0 26px rgba(255, 123, 84, 0.32); }
+        .state-warmup .timer-bar-fill { background: linear-gradient(90deg, var(--accent-pink), var(--accent-sunset)); }
 
-        .switch-alert {
-            position: absolute;
-            top: 44%; left: 50%;
-            transform: translate(-50%, -50%);
-            background: linear-gradient(90deg, var(--gta-gold), var(--vice-sunset));
-            color: #14081c;
-            font-family: var(--font-display);
-            font-size: 2.2rem;
-            letter-spacing: 2px;
-            padding: 10px 26px;
-            border-radius: 14px;
-            border: 3px solid #fff;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
-            opacity: 0;
-            pointer-events: none;
-            z-index: 30;
-        }
+        .switch-alert { position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%); background: linear-gradient(90deg, var(--accent-gold), var(--accent-sunset)); color: #14081c; font-family: var(--font-display); font-size: 2.2rem; letter-spacing: 2px; padding: 10px 26px; border-radius: 14px; border: 3px solid #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75); opacity: 0; pointer-events: none; z-index: 30; }
         .switch-alert.flash { animation: switchFlash 2s ease forwards; }
         @keyframes switchFlash {
             0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
@@ -992,19 +530,7 @@
             100% { opacity: 0; transform: translate(-50%, -65%) scale(1); }
         }
 
-        .xp-float {
-            position: absolute;
-            top: 24%; left: 50%;
-            transform: translate(-50%, 0);
-            font-family: var(--font-display);
-            font-size: 2.8rem;
-            letter-spacing: 2px;
-            color: var(--gta-gold);
-            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9), 0 0 18px var(--gta-gold);
-            opacity: 0;
-            pointer-events: none;
-            z-index: 40;
-        }
+        .xp-float { position: absolute; top: 24%; left: 50%; transform: translate(-50%, 0); font-family: var(--font-display); font-size: 2.8rem; letter-spacing: 2px; color: var(--accent-gold); text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9), 0 0 18px var(--accent-gold); opacity: 0; pointer-events: none; z-index: 40; }
         .xp-float.animate { animation: xpUp 1s ease-out forwards; }
         @keyframes xpUp {
             0% { opacity: 0; transform: translate(-50%, 10px); }
@@ -1013,126 +539,156 @@
         }
 
         .player-controls { display: flex; flex-direction: column; gap: 9px; width: 100%; }
-        .control-row-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .control-row-secondary { display: grid; grid-template-columns: 0.95fr 1fr 1.15fr; gap: 8px; }
         .btn-ctrl {
             background: rgba(255, 255, 255, 0.09);
             border: 2px solid rgba(255, 255, 255, 0.28);
             border-radius: 14px;
             color: #fff;
-            padding: 13px 10px;
+            padding: 13px 6px;
             font-family: var(--font-ui);
-            font-size: 0.85rem;
+            font-size: 0.76rem;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
             cursor: pointer;
+            white-space: nowrap;
         }
         .btn-ctrl:active { transform: scale(0.96); }
-        .btn-ctrl.paused { background: var(--gta-gold); color: #160a24; border-color: #fff; }
+        .btn-ctrl:disabled { opacity: 0.35; cursor: default; }
+        .btn-ctrl.paused { background: var(--accent-gold); color: #160a24; border-color: #fff; }
         .btn-ctrl.danger { background: rgba(255, 71, 87, 0.14); border-color: rgba(255, 71, 87, 0.75); color: #ff7b86; }
-        .btn-ctrl.confirm-stop { background: var(--gta-red); color: #fff; border-color: #fff; }
+        .btn-ctrl.confirm-stop { background: var(--accent-red); color: #fff; border-color: #fff; }
 
         /* ================= LANDSCAPE SPLIT-SCREEN ================= */
         @media (orientation: landscape) and (min-width: 580px) {
-            #playerScreen {
-                max-width: 980px;
-                height: 100vh;
-                height: 100dvh;
-                padding: 8px 14px 10px 14px;
-                gap: 8px;
-                overflow: hidden;
-            }
-            .player-top-hud {
-                padding: 7px 12px;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 14px;
-            }
+            #playerScreen { max-width: 980px; height: 100vh; height: 100dvh; padding: 8px 14px 10px 14px; gap: 8px; overflow: hidden; }
+            .player-top-hud { padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
             .player-hud-row { margin-bottom: 0; flex-shrink: 0; }
             .dual-bars { flex: 1; max-width: 420px; }
-            .player-body {
-                flex: 1;
-                flex-direction: row;
-                align-items: stretch;
-                gap: 12px;
-                min-height: 0;
-            }
-            .player-hero-card {
-                flex-direction: row;
-                align-items: stretch;
-                justify-content: space-between;
-                gap: 14px;
-                padding: 10px 12px;
-                flex: 1;
-            }
-            .photo-frame {
-                width: auto;
-                flex: 1.35;
-                height: 100%;
-                max-height: none;
-                aspect-ratio: auto;
-            }
-            .hero-side-stack {
-                flex: 1;
-                max-width: 340px;
-                justify-content: space-between;
-                height: 100%;
-            }
+            .player-body { flex: 1; flex-direction: row; align-items: stretch; gap: 12px; min-height: 0; }
+            .player-hero-card { flex-direction: row; align-items: stretch; justify-content: space-between; gap: 14px; padding: 10px 12px; flex: 1; }
+            .photo-frame { width: auto; flex: 1.35; height: 100%; max-height: none; aspect-ratio: auto; }
+            .hero-side-stack { flex: 1; max-width: 350px; justify-content: space-between; height: 100%; }
             .ex-status-line { font-size: 1.45rem; }
             .timer-hud-box { max-width: none; padding: 8px 14px 10px 14px; }
             .timer-number { font-size: 3.4rem; }
             .big-btn { font-size: 1.5rem; padding: 10px 14px; }
             .big-btn.btn-skip { font-size: 1.2rem; padding: 9px 12px; }
-            .btn-ctrl { padding: 10px 8px; font-size: 0.78rem; }
+            .btn-ctrl { padding: 10px 6px; font-size: 0.72rem; }
         }
 
-        /* ================= MODALS ================= */
-        .modal-overlay {
-            position: fixed;
-            top: 0; right: 0; bottom: 0; left: 0;
-            background: rgba(8, 4, 18, 0.9);
-            backdrop-filter: blur(6px);
-            z-index: 200;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
+        /* ================= MODALS (INCL. 5 STERREN & COMMENTAAR) ================= */
+        .modal-overlay { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(8, 4, 18, 0.92); backdrop-filter: blur(6px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 14px; }
         .modal-overlay.show { display: flex; }
         .modal-box {
             background: linear-gradient(165deg, #1e0e38, #110820);
-            border: 3px solid var(--gta-gold);
+            border: 3px solid var(--accent-gold);
             border-radius: 22px;
-            padding: 22px 18px;
+            padding: 20px 18px;
             width: 100%;
-            max-width: 480px;
+            max-width: 460px;
+            max-height: 92dvh;
+            overflow-y: auto;
             text-align: center;
             box-shadow: 0 18px 50px rgba(0, 0, 0, 0.85);
         }
-        .modal-box.failed { border-color: var(--gta-red); }
-        .modal-box.preview-box { border-color: var(--vice-cyan); }
-        .gta-banner-title { font-family: var(--font-display); font-size: 3rem; line-height: 0.95; letter-spacing: 3px; margin: 0; color: var(--gta-gold); text-shadow: 0 3px 12px rgba(0, 0, 0, 0.7); }
-        .modal-box.failed .gta-banner-title { color: var(--gta-red); }
-        .gta-respect { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: 2px; color: #fff; margin: 8px 0 12px 0; }
-        .modal-text { color: var(--text-soft); font-size: 0.9rem; font-weight: 600; line-height: 1.45; margin: 0 0 16px 0; }
+        .modal-box.partial { border-color: var(--accent-cyan); }
+        .modal-box.preview-box { border-color: var(--accent-cyan); }
+        .modal-banner-title { font-family: var(--font-display); font-size: 2.7rem; line-height: 0.95; letter-spacing: 2.5px; margin: 0; color: var(--accent-gold); text-shadow: 0 3px 12px rgba(0, 0, 0, 0.7); }
+        .modal-box.partial .modal-banner-title { color: var(--accent-cyan); }
+        .modal-sub-banner { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 1.8px; color: #fff; margin: 6px 0 8px 0; }
+        .modal-text { color: var(--text-soft); font-size: 0.84rem; font-weight: 600; line-height: 1.45; margin: 0 0 14px 0; }
+
+        .rating-box {
+            background: rgba(0, 0, 0, 0.36);
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .rating-prompt { font-size: 0.72rem; font-weight: 800; letter-spacing: 1px; color: var(--text-soft); text-transform: uppercase; margin-bottom: 6px; }
+        .star-picker { display: flex; justify-content: center; gap: 8px; margin-bottom: 4px; }
+        .star-btn {
+            background: none;
+            border: none;
+            font-size: 2.2rem;
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            padding: 2px 4px;
+            transition: transform 0.12s, color 0.15s;
+        }
+        .star-btn:active { transform: scale(1.2); }
+        .star-btn.selected { color: var(--accent-gold); text-shadow: 0 0 14px rgba(255, 200, 61, 0.65); }
+        .rating-label { font-size: 0.74rem; font-weight: 800; color: var(--accent-gold); min-height: 18px; text-transform: uppercase; letter-spacing: 0.6px; }
+
+        .note-input {
+            width: 100%;
+            min-height: 68px;
+            resize: vertical;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 10px 12px;
+            color: #fff;
+            font-family: var(--font-ui);
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            outline: none;
+            user-select: text;
+        }
+        .note-input:focus { border-color: var(--accent-cyan); }
+        .note-input::placeholder { color: var(--text-mute); }
+
+        .next-week-box {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: rgba(56, 229, 77, 0.14);
+            border: 1.5px solid rgba(56, 229, 77, 0.55);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #9effab;
+            cursor: pointer;
+        }
+        .next-week-box input { width: 18px; height: 18px; accent-color: var(--accent-green); cursor: pointer; }
+
         .modal-btn {
-            background: linear-gradient(90deg, var(--gta-gold), var(--vice-sunset));
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-sunset));
             color: #160a24;
             border: none;
             border-radius: 14px;
             width: 100%;
             padding: 13px;
             font-family: var(--font-display);
-            font-size: 1.65rem;
+            font-size: 1.6rem;
             letter-spacing: 2px;
             cursor: pointer;
             text-transform: uppercase;
         }
-        .modal-box.failed .modal-btn { background: var(--gta-red); color: #fff; }
-        .modal-box.preview-box .modal-btn { background: linear-gradient(90deg, #00b8ff, var(--vice-cyan)); color: #081822; }
+        .modal-box.partial .modal-btn { background: linear-gradient(90deg, #00b8ff, var(--accent-cyan)); color: #081822; }
+        .modal-box.preview-box .modal-btn { background: linear-gradient(90deg, #00b8ff, var(--accent-cyan)); color: #081822; }
+        .discard-link {
+            display: none;
+            background: none;
+            border: none;
+            color: #ff8b95;
+            font-family: var(--font-ui);
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-decoration: underline;
+            margin-top: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
 
-        /* ================= STATS, CREW LEADERBOARD & SESSIE-LOG ================= */
+        /* ================= STATS, KLASSEMENT & GESCHIEDENIS ================= */
         .skill-row { margin-bottom: 14px; }
         .skill-row:last-child { margin-bottom: 0; }
         .skill-header { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
@@ -1141,42 +697,46 @@
         .skill-seg-fill { height: 100%; border-radius: 6px; width: 0%; }
         .stats-detail-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.86rem; font-weight: 600; }
         .stats-detail-row:last-child { border-bottom: none; }
-        .stats-val-gold { color: var(--gta-gold); font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 1px; }
-        .stats-time-big { font-family: var(--font-display); font-size: 2.3rem; color: var(--vice-cyan); letter-spacing: 2px; text-align: center; margin: 6px 0 12px 0; }
+        .stats-val-gold { color: var(--accent-gold); font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 1px; }
+        .stats-time-big { font-family: var(--font-display); font-size: 2.3rem; color: var(--accent-cyan); letter-spacing: 2px; text-align: center; margin: 6px 0 12px 0; }
 
-        .crew-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px;
-            margin-bottom: 7px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1.5px solid rgba(255, 255, 255, 0.08);
-            gap: 8px;
-        }
-        .crew-row.is-me { border-color: var(--gta-gold); background: rgba(255, 200, 61, 0.12); }
-        .crew-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-        .crew-pos { font-family: var(--font-display); font-size: 1.45rem; color: var(--gta-gold); width: 24px; flex-shrink: 0; }
-        .crew-name { font-weight: 800; font-size: 0.92rem; }
-        .crew-sub { font-size: 0.65rem; color: var(--text-mute); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
-        .crew-right { text-align: right; flex-shrink: 0; }
-        .crew-right-sub { font-size: 0.64rem; color: var(--vice-cyan); font-weight: 800; text-transform: uppercase; }
+        .rank-row { display: flex; justify-content: space-between; align-items: center; padding: 10px; margin-bottom: 7px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1.5px solid rgba(255, 255, 255, 0.08); gap: 8px; }
+        .rank-row.is-me { border-color: var(--accent-gold); background: rgba(255, 200, 61, 0.12); }
+        .rank-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .rank-pos { font-family: var(--font-display); font-size: 1.45rem; color: var(--accent-gold); width: 24px; flex-shrink: 0; }
+        .rank-name { font-weight: 800; font-size: 0.92rem; }
+        .rank-sub-row { font-size: 0.65rem; color: var(--text-mute); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
+        .rank-right { text-align: right; flex-shrink: 0; }
+        .rank-right-sub { font-size: 0.64rem; color: var(--accent-cyan); font-weight: 800; text-transform: uppercase; }
 
-        .log-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            padding: 9px 10px;
-            margin-bottom: 6px;
-            border-radius: 12px;
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        .log-card {
+            padding: 11px 12px;
+            margin-bottom: 8px;
+            border-radius: 14px;
+            background: rgba(0, 0, 0, 0.36);
+            border: 1.5px solid rgba(255, 255, 255, 0.09);
         }
-        .log-row:last-child { margin-bottom: 0; }
-        .log-main { font-size: 0.82rem; font-weight: 800; color: #fff; }
-        .log-sub { font-size: 0.66rem; font-weight: 700; color: var(--text-mute); text-transform: uppercase; margin-top: 2px; }
+        .log-card:last-child { margin-bottom: 0; }
+        .log-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .log-main { font-size: 0.84rem; font-weight: 800; color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .log-badge { font-size: 0.58rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .log-badge.done { background: rgba(56, 229, 77, 0.18); color: #7cff8d; border: 1px solid rgba(56, 229, 77, 0.45); }
+        .log-badge.partial { background: rgba(255, 200, 61, 0.18); color: #ffe085; border: 1px solid rgba(255, 200, 61, 0.45); }
+        .log-badge.core { background: rgba(0, 240, 255, 0.16); color: #7ff7ff; border: 1px solid rgba(0, 240, 255, 0.45); }
+        .log-sub { font-size: 0.66rem; font-weight: 700; color: var(--text-mute); text-transform: uppercase; margin-top: 4px; }
+        .log-stars { color: var(--accent-gold); font-size: 0.92rem; letter-spacing: 2px; margin-top: 6px; }
+        .log-note {
+            margin-top: 6px;
+            padding: 7px 10px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid var(--accent-pink);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-soft);
+            line-height: 1.4;
+            word-break: break-word;
+        }
         .btn-del-log {
             background: rgba(255, 71, 87, 0.14);
             border: 1.5px solid rgba(255, 71, 87, 0.55);
@@ -1190,36 +750,32 @@
             flex-shrink: 0;
             text-transform: uppercase;
         }
-        .btn-del-log.confirm {
-            background: var(--gta-red);
-            border-color: #fff;
-            color: #fff;
-        }
+        .btn-del-log.confirm { background: var(--accent-red); border-color: #fff; color: #fff; }
     </style>
 </head>
 <body>
 
-    <!-- CHARACTER SELECT (4 PROFIELEN + CHALLENGE + LIVE FEED) -->
+    <!-- PROFIEL SELECTIE -->
     <div id="profileScreen" class="screen active">
         <div class="select-hero">
             <h1 class="select-logo">VICE CORE</h1>
-            <div class="select-sub">KIES JE PROFIEL &amp; PAK DE KOPPOSITIE</div>
+            <div class="select-sub">KIES JE PROFIEL</div>
             <div id="syncStatusBadge" class="sync-badge">⏳ VERBINDEN...</div>
         </div>
 
         <div class="challenge-banner" id="challengeBanner">
-            <div class="challenge-title" id="challengeTitle">⚡ CREW STAND LADEN...</div>
+            <div class="challenge-title" id="challengeTitle">⚡ WEEKSTAND LADEN...</div>
             <div class="challenge-sub" id="challengeSub">DEZE WEEK • DOEL: 3 TRAININGEN</div>
         </div>
 
         <div class="profile-grid" id="profileGrid"></div>
 
-        <div class="crew-feed-card" id="crewFeedCard" style="display:none;">
+        <div class="feed-card" id="activityFeedCard" style="display:none;">
             <div class="feed-header">
-                <span class="feed-title">🔥 LAATSTE CREW ACTIVITEIT</span>
+                <span class="feed-title">🔥 LAATSTE TRAININGEN</span>
                 <span class="tap-hint">LIVE</span>
             </div>
-            <div id="crewFeedList"></div>
+            <div id="activityFeedList"></div>
         </div>
 
         <button class="refresh-btn" onclick="refreshProfilesFromCloud()">🔄 SYNCHRONISEER CLOUD</button>
@@ -1234,11 +790,11 @@
             </div>
             <div class="header-actions">
                 <button class="btn-hud" id="muteBtn" onclick="toggleMute()" title="Geluid">🔊</button>
-                <button class="btn-hud" onclick="showStats()" title="Statistieken">📊</button>
+                <button class="btn-hud" onclick="showStats()" title="Statistieken & geschiedenis">📊</button>
             </div>
         </header>
 
-        <!-- DUIDELIJKE PROFIELBEVESTIGING NA INLOGGEN -->
+        <!-- PROFIELBEVESTIGING NA INLOGGEN -->
         <div class="active-user-banner" id="activeUserBanner">
             <div class="active-user-left">
                 <div class="active-user-avatar" id="activeUserAvatar">J</div>
@@ -1251,53 +807,64 @@
         </div>
 
         <div class="profile-card">
-            <div class="wanted-row">
+            <div class="status-row">
                 <div>
-                    <div class="rank-title" id="dashRankTitle">BEACH TOURIST</div>
+                    <div class="rank-title" id="dashRankTitle">STARTER</div>
                     <div class="rank-sub" id="dashLevelSub">LEVEL 1 • 0% VOLTOOID</div>
                 </div>
-                <div class="wanted-stars" id="wantedStars">★★★★★</div>
+                <div class="progress-stars" id="progressStars">★★★★★</div>
             </div>
             <div class="hud-bar-label">
-                <span>CORE RESPECT / XP</span>
+                <span>VOORTGANG / XP</span>
                 <span id="dashXpPct">0%</span>
             </div>
-            <div class="hud-track"><div class="hud-fill-health" id="dashXpBar"></div></div>
+            <div class="hud-track"><div class="hud-fill-green" id="dashXpBar"></div></div>
         </div>
 
-        <div class="gta-panel">
+        <div class="panel-card">
             <div class="week-nav">
                 <button class="btn-hud" onclick="changeWeek(-1)">◀</button>
                 <div class="week-meta">
                     <div class="week-title" id="weekDisplay">WEEK 1</div>
-                    <div class="mission-name" id="missionName">MISSION 01: BEACH RECON</div>
-                    <div class="rounds-badge" id="roundsBadge">2 RONDES • BEGINNER OPBOUW</div>
+                    <div class="week-subtitle" id="weekSubtitle">BASIS OPBOUWEN</div>
+                    <div class="rounds-badge" id="roundsBadge">2 RONDES • OPBOUWFASE</div>
                 </div>
                 <button class="btn-hud" onclick="changeWeek(1)">▶</button>
             </div>
             <div class="tracker-container" id="weekTracker"></div>
-            <div class="tracker-caption">WEEKDOEL: 3 MISSIES / WEEK</div>
+            <div class="tracker-caption">WEEKDOEL: 3 VOLLEDIGE TRAININGEN / WEEK</div>
 
             <div class="diff-wrap">
                 <div class="diff-label">NIVEAU VOOR JOUW PROFIEL</div>
                 <div class="diff-selector" id="diffSelector">
-                    <button class="diff-btn" data-diff="0.8" onclick="setDifficulty(0.8)">ROOKIE<span>80%</span></button>
-                    <button class="diff-btn" data-diff="1" onclick="setDifficulty(1)">STANDARD<span>100%</span></button>
-                    <button class="diff-btn" data-diff="1.25" onclick="setDifficulty(1.25)">HARD<span>125%</span></button>
+                    <button class="diff-btn" data-diff="0.8" onclick="setDifficulty(0.8)">LICHT<span>80%</span></button>
+                    <button class="diff-btn" data-diff="1" onclick="setDifficulty(1)">NORMAAL<span>100%</span></button>
+                    <button class="diff-btn" data-diff="1.25" onclick="setDifficulty(1.25)">ZWAAR<span>125%</span></button>
+                </div>
+
+                <div class="options-row">
+                    <button class="toggle-pill" id="warmupToggleBtn" onclick="toggleWarmup()">
+                        🔥 WARM-UP (2 MIN)
+                        <span id="warmupToggleSub">UIT</span>
+                    </button>
+                    <button class="toggle-pill" id="coreOnlyToggleBtn" onclick="toggleCoreOnly()">
+                        🎯 ALLEEN CORE
+                        <span id="coreOnlyToggleSub">VOLLEDIG (11 OEF.)</span>
+                    </button>
                 </div>
             </div>
         </div>
 
-        <div class="gta-panel panel-cyan">
+        <div class="panel-card panel-cyan">
             <div class="panel-header-row">
-                <h3>MISSIE-CIRCUIT (11 OEFENINGEN)</h3>
+                <h3 id="circuitTitle">TRAININGSCIRCUIT (11 OEFENINGEN)</h3>
                 <span class="tap-hint">TIK VOOR KAART</span>
             </div>
             <div id="previewList"></div>
         </div>
 
         <div class="bottom-action-bar">
-            <button class="big-btn" id="startMissionBtn" onclick="startWorkout()">START MISSIE ▶</button>
+            <button class="big-btn" id="startWorkoutBtn" onclick="startWorkout()">START TRAINING ▶</button>
         </div>
     </div>
 
@@ -1305,7 +872,7 @@
     <div id="playerScreen" class="screen">
         <div class="player-top-hud">
             <div class="player-hud-row">
-                <div class="hud-level-badge"><span id="gamePlayerName" style="color:var(--vice-pink);">JORDEN</span> • <span id="gameLevel">LVL 1</span></div>
+                <div class="hud-level-badge"><span id="gamePlayerName" style="color:var(--accent-pink);">JORDEN</span> • <span id="gameLevel">LVL 1</span></div>
                 <div style="display:flex; align-items:center; gap:7px;">
                     <div class="session-clock" id="sessionTimerDisplay">00:00</div>
                     <button class="btn-hud" style="height:34px; min-width:36px; font-size:0.9rem;" id="playerMuteBtn" onclick="toggleMute()">🔊</button>
@@ -1313,25 +880,26 @@
             </div>
             <div class="dual-bars">
                 <div>
-                    <div class="mini-bar-label"><span>CORE XP</span><span id="gameRankShort">ROOKIE</span></div>
-                    <div class="hud-track" style="height:11px;"><div class="hud-fill-health" id="gameXpBar"></div></div>
+                    <div class="mini-bar-label"><span>NIVEAU</span><span id="gameRankShort">STARTER</span></div>
+                    <div class="hud-track" style="height:11px;"><div class="hud-fill-green" id="gameXpBar"></div></div>
                 </div>
                 <div>
-                    <div class="mini-bar-label"><span>COAST ARMOR</span><span id="gameArmorText">0/22</span></div>
-                    <div class="hud-track" style="height:11px;"><div class="hud-fill-armor" id="gameArmorBar"></div></div>
+                    <div class="mini-bar-label"><span>SESSIE</span><span id="gameSessionText">0/22</span></div>
+                    <div class="hud-track" style="height:11px;"><div class="hud-fill-cyan" id="gameSessionBar"></div></div>
                 </div>
             </div>
         </div>
 
         <div class="player-body">
             <div class="player-hero-card">
-                <div class="xp-float" id="xpFloat">+RESPECT</div>
-                <div class="switch-alert" id="switchAlert">WISSEL KANT!</div>
+                <div class="xp-float" id="xpFloat">+XP</div>
+                <div class="switch-alert" id="switchAlert">WISSEL VAN KANT!</div>
 
                 <div class="photo-frame">
                     <img id="playerImg" alt="Oefening kaart">
                     <div class="photo-fallback" id="playerImgFallback">
-                        <div class="photo-fallback-title">UITVOERINGSTIP</div>
+                        <div class="photo-fallback-icon" id="playerImgIcon">🔥</div>
+                        <div class="photo-fallback-title" id="playerImgTitle">UITVOERINGSTIP</div>
                         <div class="photo-fallback-tip" id="playerImgTip"></div>
                         <div class="photo-fallback-path" id="playerImgPath">img/plank.jpg</div>
                     </div>
@@ -1358,10 +926,11 @@
 
                     <div class="player-controls">
                         <button id="actionBtn" class="big-btn btn-green" onclick="handleAction()" style="display:none;">KLAAR / VOLGENDE ✓</button>
-                        <button id="skipBtn" class="big-btn btn-skip" onclick="skipRest()" style="display:none;">SKIP RUST ⏭</button>
+                        <button id="skipBtn" class="big-btn btn-skip" onclick="skipCurrentTimed()" style="display:none;">SLA RUST OVER ⏭</button>
                         <div class="control-row-secondary">
+                            <button id="prevBtn" class="btn-ctrl" onclick="goPrevStep()">◀ VORIGE</button>
                             <button id="pauseBtn" class="btn-ctrl" onclick="togglePause()">⏸ PAUZE</button>
-                            <button id="stopBtn" class="btn-ctrl danger" onclick="handleStopClick()">✕ AFBREKEN</button>
+                            <button id="stopBtn" class="btn-ctrl danger" onclick="handleEndClick()">■ BEËINDIG</button>
                         </div>
                     </div>
                 </div>
@@ -1369,25 +938,46 @@
         </div>
     </div>
 
-    <!-- STATS -->
+    <!-- STATS & GESCHIEDENIS -->
     <div id="statsScreen" class="screen">
         <header>
             <div class="brand-wrap">
                 <h1>STATISTIEKEN</h1>
-                <div class="brand-sub" id="statsSubtitle">PROFIEL &amp; CREW LOGS</div>
+                <div class="brand-sub" id="statsSubtitle">OVERZICHT &amp; GESCHIEDENIS</div>
             </div>
             <button class="btn-hud" onclick="closeStats()">✕</button>
         </header>
         <div id="statsContent"></div>
     </div>
 
-    <!-- RESULT MODAL -->
+    <!-- RESULT / FEEDBACK MODAL (5 STERREN + COMMENTAAR) -->
     <div id="resultModal" class="modal-overlay">
         <div class="modal-box" id="resultModalBox">
-            <h2 class="gta-banner-title" id="modalTitle">MISSION PASSED!</h2>
-            <div class="gta-respect" id="modalRespect">+RESPECT</div>
-            <p class="modal-text" id="modalText">Sessie &amp; XP opgeslagen.</p>
-            <button class="modal-btn" onclick="closeResultModal()">VERDER</button>
+            <h2 class="modal-banner-title" id="modalTitle">TRAINING VOLTOOID!</h2>
+            <div class="modal-sub-banner" id="modalSubBanner">GOED GEDAAN!</div>
+            <p class="modal-text" id="modalText"></p>
+
+            <div class="rating-box">
+                <div class="rating-prompt">HOE VOELDE JE JE NA DEZE TRAINING?</div>
+                <div class="star-picker" id="starPicker">
+                    <button type="button" class="star-btn" data-val="1" onclick="setSessionRating(1)">★</button>
+                    <button type="button" class="star-btn" data-val="2" onclick="setSessionRating(2)">★</button>
+                    <button type="button" class="star-btn" data-val="3" onclick="setSessionRating(3)">★</button>
+                    <button type="button" class="star-btn" data-val="4" onclick="setSessionRating(4)">★</button>
+                    <button type="button" class="star-btn" data-val="5" onclick="setSessionRating(5)">★</button>
+                </div>
+                <div class="rating-label" id="ratingLabel">TIK OP EEN STER (OPTIONEEL)</div>
+            </div>
+
+            <textarea id="sessionNoteInput" class="note-input" maxlength="280" placeholder="Extra opmerking... (bv. ging vlot, kuiten pittig, goede focus)"></textarea>
+
+            <label class="next-week-box" id="nextWeekBox">
+                <input type="checkbox" id="advanceWeekCheckbox" checked>
+                <span id="nextWeekText">Weekdoel (3/3) bereikt! Door naar Week 2</span>
+            </label>
+
+            <button class="modal-btn" id="saveSessionBtn" onclick="savePendingSession()">OPSLAAN IN GESCHIEDENIS</button>
+            <button type="button" class="discard-link" id="discardSessionBtn" onclick="discardPendingSession()">Toch niet opslaan (weggooien)</button>
         </div>
     </div>
 
@@ -1416,9 +1006,10 @@
 
     const LOCAL_CACHE_KEY = 'vice_core_profiles_cache_v3';
     const PREP_TIME = 15;
+    const SIDE_SWITCH_TIME = 5; // 5 sec eerlijke wisselpauze bij Side Plank
     const ROUND_REST = 90;
 
-    // DE 4 VASTE PROFIELEN
+    // DE 4 PROFIELEN
     const PROFILE_META = [
         { id: 'joel',   name: 'Joël',   letter: 'J', color: '#00f0ff' },
         { id: 'lore',   name: 'Lore',   letter: 'L', color: '#ff2e93' },
@@ -1426,57 +1017,71 @@
         { id: 'dana',   name: 'Dana',   letter: 'D', color: '#38e54d' }
     ];
 
-    const DIFF_LABELS = {
-        0.8:  'ROOKIE',
-        1:    'STANDARD',
-        1.25: 'HARD'
+    const DIFF_LABELS = { 0.8: 'LICHT', 1: 'NORMAAL', 1.25: 'ZWAAR' };
+
+    const RATING_LABELS = {
+        0: 'TIK OP EEN STER (OPTIONEEL)',
+        1: '1/5 • HEEL ZWAAR',
+        2: '2/5 • PITTIG',
+        3: '3/5 • GOED GEVOEL',
+        4: '4/5 • STERK GETRAIND',
+        5: '5/5 • TOPVORM!'
     };
 
     const RANKS = [
-        { min: 1,  name: 'BEACH TOURIST' },
-        { min: 10, name: 'BOARDWALK ROOKIE' },
-        { min: 20, name: 'DUNE RUNNER' },
-        { min: 35, name: 'VICE HUSTLER' },
-        { min: 50, name: 'COAST ENFORCER' },
-        { min: 65, name: 'SAND COMMANDER' },
-        { min: 80, name: 'IRON UNDERBOSS' },
-        { min: 95, name: '80KM KINGPIN' }
+        { min: 1,  name: 'STARTER' },
+        { min: 10, name: 'BEGINNER' },
+        { min: 20, name: 'DOORZETTER' },
+        { min: 35, name: 'GEVORDERDE' },
+        { min: 50, name: 'ATLEET' },
+        { min: 65, name: 'KRACHTPATSER' },
+        { min: 80, name: 'EXPERT' },
+        { min: 95, name: 'TOPATLEET' }
     ];
 
-    const MISSION_NAMES = {
-        1: 'MISSION 01: BEACH RECON',
-        2: 'MISSION 02: BOARDWALK PATROL',
-        3: 'MISSION 03: DUNE RUNNER',
-        4: 'MISSION 04: CORE LOCKDOWN',
-        5: 'MISSION 05: VICE ENDURANCE',
-        6: 'MISSION 06: SANDSTORM PREP',
-        7: 'MISSION 07: IRON SHINS',
-        8: 'FINALE: THE 80KM HEIST'
+    const WEEK_TITLES = {
+        1: 'BASIS OPBOUWEN',
+        2: 'RITME VINDEN',
+        3: 'NAAR 3 RONDES',
+        4: 'STERKE CORE',
+        5: 'OVERSTAP 1 BEEN',
+        6: 'KRACHT OPBOUWEN',
+        7: 'LAATSTE LOODJES',
+        8: 'TOPCONDITIE'
     };
+
+    // OPTIONELE 2-MINUTEN WARM-UP (4 x 30 SEC)
+    const WARMUP_STEPS = [
+        { name: 'Marcheren op de plaats', icon: '🚶', duration: 30, tip: 'Hef je knieën rustig op en beweeg je armen actief mee om warm te worden.' },
+        { name: 'Schouders & armen draaien', icon: '🙆', duration: 30, tip: 'Maak grote, rustige cirkels met je schouders en armen — halverwege van richting wisselen.' },
+        { name: 'Heupcirkels & rompdraai', icon: '🔄', duration: 30, tip: 'Draai je heupen rustig rond en draai daarna je bovenlichaam losjes van links naar rechts.' },
+        { name: 'Lichte squats & enkelrollen', icon: '🦵', duration: 30, tip: 'Zak rustig half door je knieën (niet te diep) en draai je enkels even soepel los.' }
+    ];
 
     const exercises = [
         { id: 'plank',       name: 'De Plank',                  cat: 'CORE',  type: 'time', unit: 'sec', tip: 'Ellebogen recht onder schouders, buik en billen aangespannen.' },
-        { id: 'lunges',      name: 'Reverse Lunges',            cat: 'ARMOR', type: 'reps', unit: 'x',   even: true, tip: 'Stap rustig achteruit, voorste knie boven enkel.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS (AFWISSELEN)` },
-        { id: 'legraise',    name: 'Lying Leg Raises',          cat: 'CORE',  type: 'reps', unit: 'x',   tip: 'Onderrug plat in de mat duwen, gecontroleerd laten zakken.' },
-        { id: 'glutebridge', name: 'Single-Leg Glute Bridges',  cat: 'ARMOR', type: 'reps', unit: 'x',   even: true, tip: 'Duw op vanuit de hiel, bekken horizontaal houden.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS` },
-        { id: 'sideplank',   name: 'Side Plank',                cat: 'CORE',  type: 'time', unit: 'sec', even: true, halfwayAlert: true, tip: 'Heupen hoog duwen, halverwege wisselen van zijde.', split: (v) => `${v/2}s LINKS + ${v/2}s RECHTS (PIEP HALVERWEGE)` },
-        { id: 'tibialis',    name: 'Tibialis Raises (muur)',    cat: 'ARMOR', type: 'reps', unit: 'x',   tip: 'Rug tegen de muur, benen recht, trek tenen hoog op richting schenen.' },
-        { id: 'bicycle',     name: 'Bicycle Crunches',          cat: 'CORE',  type: 'reps', unit: 'x',   even: true, tip: 'Schouderblad draait naar knie, onderrug blijft op de mat.' },
-        { id: 'calfraises',  name: 'Calf Raises',               cat: 'ARMOR', type: 'reps', unit: 'x',   evenFromWeek: 5, tip: 'Hielen zo hoog mogelijk liften, 1-2 sec pauze bovenaan.', split: (v, w) => w >= 5 ? `${v/2} LINKS + ${v/2} RECHTS (PER BEEN)` : 'OP 2 BENEN (TRAAG & GECONTROLEERD)' },
-        { id: 'pushup',      name: 'Push-ups',                  cat: 'UPPER', type: 'reps', unit: 'x',   tip: 'Romp in één rechte lijn, ellebogen ~45° naar achteren.' },
-        { id: 'superman',    name: 'Superman Pulls',            cat: 'UPPER', type: 'reps', unit: 'x',   tip: 'Borst en benen licht van de mat, trek ellebogen naar ribben.' },
-        { id: 'leghold',     name: 'Leg Hold',                  cat: 'CORE',  type: 'time', unit: 'sec', tip: 'Onderrug plat in de mat, benen gestrekt net boven de grond.' }
+        { id: 'lunges',      name: 'Reverse Lunges',            cat: 'BENEN', type: 'reps', unit: 'x',   even: true, tip: 'Stap rustig achteruit, voorste knie boven enkel.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS (AFWISSELEN)` },
+        { id: 'legraise',    name: 'Lying Leg Raises',          cat: 'CORE',  type: 'reps', unit: 'x',   tip: 'Onderrug plat in de mat duwen. Knieën licht buigen mag in het begin.' },
+        { id: 'glutebridge', name: 'Single-Leg Glute Bridges',  cat: 'BENEN', type: 'reps', unit: 'x',   even: true, tip: 'Duw op vanuit de hiel, bekken horizontaal houden.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS` },
+        { id: 'sideplank',   name: 'Side Plank',                cat: 'CORE',  type: 'time', unit: 'sec', even: true, splitSwitch: true, tip: 'Heupen hoog duwen. Onderste knie op de mat mag in week 1–2.', split: (v) => `${v/2}s LINKS + 5s WISSEL + ${v/2}s RECHTS` },
+        { id: 'tibialis',    name: 'Tibialis Raises (muur)',    cat: 'BENEN', type: 'reps', unit: 'x',   tip: 'Rug tegen de muur, benen recht, trek tenen hoog op richting schenen.' },
+        { id: 'bicycle',     name: 'Bicycle Crunches',          cat: 'CORE',  type: 'reps', unit: 'x',   even: true, tip: 'Schouderblad draait traag naar knie, onderrug blijft op de mat.' },
+        { id: 'calfraises',  name: 'Calf Raises',               cat: 'BENEN', type: 'reps', unit: 'x',   evenFromWeek: 5, tip: 'Hielen zo hoog mogelijk liften, 1-2 sec pauze bovenaan.', split: (v, w) => w >= 5 ? `${v/2} LINKS + ${v/2} RECHTS (OP 1 BEEN)` : 'OP 2 BENEN (TRAAG & GECONTROLEERD)' },
+        { id: 'pushup',      name: 'Push-ups',                  cat: 'BOVEN', type: 'reps', unit: 'x',   tip: 'Romp in één rechte lijn. Op knieën of handen op een stevige tafel mag altijd.' },
+        { id: 'superman',    name: 'Superman Pulls',            cat: 'BOVEN', type: 'reps', unit: 'x',   tip: 'Borst en benen licht van de mat, trek ellebogen naar ribben.' },
+        { id: 'leghold',     name: 'Leg Hold',                  cat: 'CORE',  type: 'time', unit: 'sec', tip: 'Onderrug plat in de mat. Komt je rug los? Houd je benen wat hoger.' }
     ];
 
+    // GEBALANCEERD BEGINNERSSCHEMA (VLOTTE OVERGANG IN WEEK 3 & WEEK 5)
     const weeklyProgression = {
         1: { rounds: 2, plank: 25, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 20, tibialis: 12, bicycle: 12, calfraises: 12, pushup: 6,  superman: 8,  leghold: 15 },
-        2: { rounds: 2, plank: 30, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 24, tibialis: 14, bicycle: 14, calfraises: 14, pushup: 8,  superman: 10, leghold: 20 },
-        3: { rounds: 3, plank: 35, lunges: 14, legraise: 10, glutebridge: 14, sideplank: 30, tibialis: 16, bicycle: 16, calfraises: 16, pushup: 10, superman: 10, leghold: 25 },
-        4: { rounds: 3, plank: 45, lunges: 16, legraise: 12, glutebridge: 16, sideplank: 36, tibialis: 18, bicycle: 20, calfraises: 18, pushup: 12, superman: 12, leghold: 30 },
-        5: { rounds: 3, plank: 50, lunges: 18, legraise: 14, glutebridge: 18, sideplank: 40, tibialis: 20, bicycle: 22, calfraises: 20, pushup: 14, superman: 14, leghold: 35 },
-        6: { rounds: 3, plank: 60, lunges: 20, legraise: 15, glutebridge: 20, sideplank: 46, tibialis: 22, bicycle: 24, calfraises: 22, pushup: 16, superman: 15, leghold: 40 },
-        7: { rounds: 3, plank: 65, lunges: 22, legraise: 16, glutebridge: 22, sideplank: 50, tibialis: 24, bicycle: 26, calfraises: 24, pushup: 18, superman: 16, leghold: 42 },
-        8: { rounds: 3, plank: 75, lunges: 24, legraise: 18, glutebridge: 24, sideplank: 60, tibialis: 25, bicycle: 30, calfraises: 26, pushup: 20, superman: 18, leghold: 45 }
+        2: { rounds: 2, plank: 30, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 24, tibialis: 14, bicycle: 14, calfraises: 15, pushup: 8,  superman: 10, leghold: 20 },
+        3: { rounds: 3, plank: 30, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 24, tibialis: 12, bicycle: 12, calfraises: 14, pushup: 7,  superman: 9,  leghold: 18 },
+        4: { rounds: 3, plank: 35, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 30, tibialis: 15, bicycle: 16, calfraises: 18, pushup: 9,  superman: 11, leghold: 22 },
+        5: { rounds: 3, plank: 45, lunges: 14, legraise: 12, glutebridge: 14, sideplank: 34, tibialis: 18, bicycle: 18, calfraises: 12, pushup: 11, superman: 12, leghold: 26 },
+        6: { rounds: 3, plank: 50, lunges: 16, legraise: 14, glutebridge: 16, sideplank: 40, tibialis: 20, bicycle: 22, calfraises: 14, pushup: 13, superman: 14, leghold: 30 },
+        7: { rounds: 3, plank: 60, lunges: 20, legraise: 15, glutebridge: 20, sideplank: 44, tibialis: 22, bicycle: 24, calfraises: 16, pushup: 15, superman: 15, leghold: 35 },
+        8: { rounds: 3, plank: 65, lunges: 22, legraise: 16, glutebridge: 22, sideplank: 50, tibialis: 24, bicycle: 26, calfraises: 18, pushup: 16, superman: 16, leghold: 40 }
     };
 
     const TOTAL_EXERCISES_IN_PROGRAM = Object.values(weeklyProgression).reduce((sum, w) => sum + (w.rounds * 3 * exercises.length), 0);
@@ -1486,21 +1091,26 @@
     let supabaseHasDifficultyCol = false;
     const preloadedSrcCache = {};
     let pendingDeleteTimers = {};
+    let pendingSession = null;
 
     let state = {
         activeProfileId: null,
         currentWeek: 1,
         difficulty: 1,
+        warmupEnabled: false,
+        coreOnly: false,
         history: [],
         totalExercisesDone: 0,
         muted: false,
         isActive: false,
         isPaused: false,
+        warmupIndex: 0,
         round: 1,
         totalRounds: 2,
         exIndex: 0,
         sessionStepsDone: 0,
-        phase: 'idle',
+        sessionCompletedIds: [],
+        phase: 'idle', // 'warmup' | 'prep' | 'work' | 'work_half1' | 'side_switch' | 'work_half2' | 'manual' | 'round_rest'
         phaseTotalTime: 1,
         phaseEndTime: 0,
         remainingMsOnPause: 0,
@@ -1509,11 +1119,23 @@
         sessionElapsedBeforeResumeMs: 0,
         sessionResumedAtMs: 0,
         sessionDuration: 0,
-        stopConfirmTimeout: null,
-        halfwayTriggered: false
+        stopConfirmTimeout: null
     };
 
-    /* ================= SCHALING OP MOEILIJKHEIDSGRAAD ================= */
+    /* ================= HULPFUNCTIES ================= */
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function getActiveExercises(coreOnly = state.coreOnly) {
+        return coreOnly ? exercises.filter(ex => ex.cat === 'CORE') : exercises;
+    }
+
     function normalizeDifficulty(val) {
         const num = Number(val);
         if (num === 0.8 || num === 1 || num === 1.25) return num;
@@ -1525,9 +1147,7 @@
         const raw = base * normalizeDifficulty(difficulty);
         const mustBeEven = ex.even || (ex.evenFromWeek && week >= ex.evenFromWeek);
         const minVal = ex.type === 'time' ? 10 : 4;
-        if (mustBeEven) {
-            return Math.max(minVal, Math.round(raw / 2) * 2);
-        }
+        if (mustBeEven) return Math.max(minVal, Math.round(raw / 2) * 2);
         return Math.max(minVal, Math.round(raw));
     }
 
@@ -1538,9 +1158,7 @@
 
     function getSupabaseHeaders(extra = {}) {
         const headers = { 'apikey': SUPABASE_ANON_KEY, ...extra };
-        if (SUPABASE_ANON_KEY.startsWith('eyJ')) {
-            headers['Authorization'] = `Bearer ${SUPABASE_ANON_KEY}`;
-        }
+        if (SUPABASE_ANON_KEY.startsWith('eyJ')) headers['Authorization'] = `Bearer ${SUPABASE_ANON_KEY}`;
         return headers;
     }
 
@@ -1594,12 +1212,12 @@
         if (status === 'synced') {
             badge.className = 'sync-badge';
             badge.innerText = customText || '☁️ CLOUD VERBONDEN';
-            dashStatus.style.color = 'var(--vice-cyan)';
+            dashStatus.style.color = 'var(--accent-cyan)';
             dashStatus.innerText = '☁️ CLOUD SYNC ACTIEF';
         } else if (status === 'local') {
             badge.className = 'sync-badge local';
             badge.innerText = customText || '💾 LOKALE MODUS';
-            dashStatus.style.color = 'var(--gta-gold)';
+            dashStatus.style.color = 'var(--accent-gold)';
             dashStatus.innerText = '💾 LOKALE MODUS';
         } else {
             badge.className = 'sync-badge error';
@@ -1619,9 +1237,7 @@
             muted: profile.muted,
             updated_at: profile.updated_at || new Date().toISOString()
         };
-        if (supabaseHasDifficultyCol) {
-            payload.difficulty = normalizeDifficulty(profile.difficulty);
-        }
+        if (supabaseHasDifficultyCol) payload.difficulty = normalizeDifficulty(profile.difficulty);
         return payload;
     }
 
@@ -1701,7 +1317,7 @@
             updateSyncIndicators('error');
         }
         renderProfileGrid();
-        if (state.activeProfileId && !state.isActive) syncActiveStateFromMap();
+        if (state.activeProfileId && !state.isActive && !pendingSession) syncActiveStateFromMap();
     }
 
     async function saveActiveProfile() {
@@ -1779,27 +1395,31 @@
     function getProfileMetrics(p) {
         const history = Array.isArray(p.history) ? p.history : [];
         const weekStart = getStartOfCurrentWeekMs();
-        let thisWeekCount = 0;
+        let thisWeekCompleteCount = 0;
         let thisWeekSeconds = 0;
         let totalSeconds = 0;
+        let totalCompleteSessions = 0;
 
         history.forEach(h => {
             const dur = Number(h.duration) || 0;
             totalSeconds += dur;
+            if (!h.partial) totalCompleteSessions++;
+
             if (h.date) {
                 const ts = new Date(h.date).getTime();
                 if (!isNaN(ts) && ts >= weekStart) {
-                    thisWeekCount++;
                     thisWeekSeconds += dur;
+                    if (!h.partial) thisWeekCompleteCount++;
                 }
             }
         });
 
         return {
-            thisWeekCount,
+            thisWeekCount: thisWeekCompleteCount,
             thisWeekSeconds,
             totalSeconds,
             totalSessions: history.length,
+            totalCompleteSessions,
             exercisesDone: p.total_exercises_done || 0
         };
     }
@@ -1814,7 +1434,7 @@
         return { level, progress, overallPct, rankName };
     }
 
-    /* ================= PROFIEL SELECTIE, CHALLENGE & LIVE CREW FEED ================= */
+    /* ================= PROFIEL SELECTIE, WEEKSTAND & RECENTE TRAININGEN ================= */
     function getRankedProfiles() {
         return PROFILE_META.map((meta, origIndex) => {
             const p = profilesMap[meta.id] || createDefaultProfile(meta);
@@ -1829,7 +1449,7 @@
         });
     }
 
-    function renderCrewFeed() {
+    function renderActivityFeed() {
         const events = [];
         PROFILE_META.forEach(meta => {
             const p = profilesMap[meta.id];
@@ -1841,15 +1461,17 @@
                     color: meta.color,
                     week: h.week || 1,
                     duration: Number(h.duration) || 0,
-                    difficulty: normalizeDifficulty(h.difficulty),
+                    partial: !!h.partial,
+                    coreOnly: !!h.coreOnly,
+                    rating: Number(h.rating) || 0,
                     ts: new Date(h.date).getTime(),
                     date: h.date
                 });
             });
         });
 
-        const card = document.getElementById('crewFeedCard');
-        const list = document.getElementById('crewFeedList');
+        const card = document.getElementById('activityFeedCard');
+        const list = document.getElementById('activityFeedList');
         if (events.length === 0) {
             card.style.display = 'none';
             return;
@@ -1858,12 +1480,14 @@
         events.sort((a, b) => b.ts - a.ts);
         const latest = events.slice(0, 3);
         list.innerHTML = latest.map(ev => {
-            const diffBadge = ev.difficulty !== 1 ? ` • ${DIFF_LABELS[ev.difficulty]}` : '';
+            const verb = ev.partial ? 'trainde' : 'voltooide';
+            const coreTxt = ev.coreOnly ? ' • Core' : '';
+            const starsHtml = ev.rating > 0 ? `<span class="feed-stars">${'★'.repeat(ev.rating)}</span>` : '';
             return `
                 <div class="feed-item">
                     <div class="feed-text">
                         <span style="color:${ev.color}; font-weight:900;">${ev.name}</span>
-                        voltooide Week ${ev.week} (${formatDurationShort(ev.duration)})${diffBadge}
+                        ${verb} Week ${ev.week} (${formatDurationShort(ev.duration)})${coreTxt}${starsHtml}
                     </div>
                     <div class="feed-time">${formatRelativeTime(ev.date)}</div>
                 </div>`;
@@ -1876,8 +1500,8 @@
         const maxScore = Math.max(1, ...ranked.map(r => r.metrics.exercisesDone));
         const hasAnyActivity = ranked.some(r => r.metrics.exercisesDone > 0 || r.metrics.totalSessions > 0);
 
-        const crewWeekSessions = ranked.reduce((s, r) => s + r.metrics.thisWeekCount, 0);
-        const crewTotalSeconds = ranked.reduce((s, r) => s + r.metrics.totalSeconds, 0);
+        const groupWeekSessions = ranked.reduce((s, r) => s + r.metrics.thisWeekCount, 0);
+        const groupTotalSeconds = ranked.reduce((s, r) => s + r.metrics.totalSeconds, 0);
         const weekSorted = [...ranked].sort((a, b) =>
             b.metrics.thisWeekCount - a.metrics.thisWeekCount ||
             b.metrics.thisWeekSeconds - a.metrics.thisWeekSeconds
@@ -1888,10 +1512,10 @@
         const titleEl = document.getElementById('challengeTitle');
         const subEl = document.getElementById('challengeSub');
 
-        if (crewWeekSessions === 0) {
+        if (groupWeekSessions === 0) {
             titleEl.innerText = '⚡ NOG NIEMAND DEZE WEEK — PAK DE LEIDING!';
-            subEl.innerText = crewTotalSeconds > 0
-                ? `CREW TOTAAL: ${formatDurationShort(crewTotalSeconds)} GETRAIND • WIE START EERST?`
+            subEl.innerText = groupTotalSeconds > 0
+                ? `SAMEN GETRAIND: ${formatDurationShort(groupTotalSeconds)} • WIE START EERST?`
                 : 'DOEL: 3 TRAININGEN PER WEEK • WIE ZET DE EERSTE SCORE NEER?';
         } else if (weekTop.metrics.thisWeekCount === weekSecond.metrics.thisWeekCount) {
             const tiedNames = weekSorted
@@ -1899,11 +1523,11 @@
                 .map(r => r.meta.name.toUpperCase())
                 .join(' & ');
             titleEl.innerText = `🔥 GEDEELDE KOPPOSITIE: ${tiedNames} (${weekTop.metrics.thisWeekCount}x)`;
-            subEl.innerText = `CREW DEZE WEEK: ${crewWeekSessions} SESSIES • TOTAAL: ${formatDurationShort(crewTotalSeconds)}`;
+            subEl.innerText = `DEZE WEEK SAMEN: ${groupWeekSessions} SESSIES • TOTAAL: ${formatDurationShort(groupTotalSeconds)}`;
         } else {
             const leadDiff = weekTop.metrics.thisWeekCount - weekSecond.metrics.thisWeekCount;
             titleEl.innerText = `👑 KOPLOPER DEZE WEEK: ${weekTop.meta.name.toUpperCase()} (${weekTop.metrics.thisWeekCount}/3)`;
-            subEl.innerText = `+${leadDiff} VOOR OP ${weekSecond.meta.name.toUpperCase()} • CREW TOTAAL: ${formatDurationShort(crewTotalSeconds)}`;
+            subEl.innerText = `+${leadDiff} VOOR OP ${weekSecond.meta.name.toUpperCase()} • TOTAAL SAMEN: ${formatDurationShort(groupTotalSeconds)}`;
         }
 
         const grid = document.getElementById('profileGrid');
@@ -1947,7 +1571,7 @@
                     </div>
                     <div class="char-compare-wrap">
                         <div class="char-compare-meta">
-                            <span>${metrics.totalSessions} MISSIES</span>
+                            <span>${metrics.totalSessions} SESSIES</span>
                             <span>${info.overallPct}%</span>
                         </div>
                         <div class="char-compare-track">
@@ -1959,33 +1583,30 @@
             grid.appendChild(card);
         });
 
-        renderCrewFeed();
+        renderActivityFeed();
     }
 
     async function selectProfile(profileId) {
         state.activeProfileId = profileId;
         const meta = PROFILE_META.find(m => m.id === profileId);
 
-        // Actieve profielbalk + startknop + player HUD bijwerken
         const banner = document.getElementById('activeUserBanner');
         banner.style.setProperty('--active-color', meta.color);
         document.getElementById('activeUserAvatar').innerText = meta.letter;
         document.getElementById('activeUserName').innerText = meta.name.toUpperCase();
-        document.getElementById('startMissionBtn').innerText = `START MISSIE • ${meta.name.toUpperCase()} ▶`;
+        document.getElementById('startWorkoutBtn').innerText = `START TRAINING • ${meta.name.toUpperCase()} ▶`;
 
         const gameNameEl = document.getElementById('gamePlayerName');
         gameNameEl.innerText = meta.name.toUpperCase();
         gameNameEl.style.color = meta.color;
 
-        document.getElementById('statsSubtitle').innerText = `${meta.name.toUpperCase()} • CREW OVERZICHT`;
+        document.getElementById('statsSubtitle').innerText = `${meta.name.toUpperCase()} • OVERZICHT & GESCHIEDENIS`;
 
         syncActiveStateFromMap();
         document.getElementById('profileScreen').classList.remove('active');
         document.getElementById('dashboardScreen').classList.add('active');
 
-        if (isSupabaseConfigured()) {
-            await refreshProfilesFromCloud();
-        }
+        if (isSupabaseConfigured()) await refreshProfilesFromCloud();
     }
 
     function openProfileSelect() {
@@ -1999,14 +1620,7 @@
     /* ================= SLIMME JPG-LADER + PRELOADING ================= */
     function getJpgCandidates(exId) {
         if (preloadedSrcCache[exId]) return [preloadedSrcCache[exId]];
-        return [
-            `img/${exId}.jpg`,
-            `img/${exId}.jpeg`,
-            `img/${exId}.JPG`,
-            `${exId}.jpg`,
-            `${exId}.jpeg`,
-            `${exId}.JPG`
-        ];
+        return [`img/${exId}.jpg`, `img/${exId}.jpeg`, `img/${exId}.JPG`, `${exId}.jpg`, `${exId}.jpeg`, `${exId}.JPG`];
     }
 
     function preloadExerciseJpg(exId) {
@@ -2031,6 +1645,14 @@
         imgEl.onload = null;
         imgEl.onerror = null;
 
+        const iconEl = document.getElementById('playerImgIcon');
+        const titleEl = document.getElementById('playerImgTitle');
+        if (imgEl.id === 'playerImg') {
+            if (iconEl) iconEl.style.display = 'none';
+            if (titleEl) titleEl.innerText = 'UITVOERINGSTIP';
+            if (pathEl) pathEl.style.display = 'inline-block';
+        }
+
         if (!preloadedSrcCache[ex.id]) {
             imgEl.style.display = 'none';
             if (fallbackEl) fallbackEl.style.display = 'flex';
@@ -2054,6 +1676,25 @@
             imgEl.src = src;
         }
         tryNext();
+    }
+
+    function showWarmupCard(step) {
+        const imgEl = document.getElementById('playerImg');
+        const fallbackEl = document.getElementById('playerImgFallback');
+        const iconEl = document.getElementById('playerImgIcon');
+        const titleEl = document.getElementById('playerImgTitle');
+        const tipEl = document.getElementById('playerImgTip');
+        const pathEl = document.getElementById('playerImgPath');
+
+        imgEl.onload = null;
+        imgEl.onerror = null;
+        imgEl.style.display = 'none';
+        fallbackEl.style.display = 'flex';
+        iconEl.style.display = 'block';
+        iconEl.innerText = step.icon;
+        titleEl.innerText = 'WARM-UP';
+        tipEl.innerText = step.tip;
+        pathEl.style.display = 'none';
     }
 
     /* ================= AUDIO & WAKE LOCK ================= */
@@ -2085,7 +1726,7 @@
         } catch (e) {}
     }
 
-    function playMissionPassedSound() {
+    function playSuccessSound() {
         playTone(392.00, 0.16, 'triangle', 0.00, 0.22);
         playTone(493.88, 0.16, 'triangle', 0.14, 0.22);
         playTone(587.33, 0.20, 'triangle', 0.28, 0.22);
@@ -2093,9 +1734,9 @@
         playTone(392.00, 0.55, 'sine',     0.44, 0.15);
     }
 
-    function playWastedSound() {
-        playTone(180, 0.35, 'sawtooth', 0.0, 0.14);
-        playTone(130, 0.50, 'sawtooth', 0.25, 0.14);
+    function playStopSound() {
+        playTone(330, 0.16, 'triangle', 0.0, 0.16);
+        playTone(260, 0.28, 'triangle', 0.16, 0.16);
     }
 
     function toggleMute() {
@@ -2138,6 +1779,26 @@
         document.getElementById('gameXpBar').style.width = `${info.progress}%`;
     }
 
+    function updateOptionButtons() {
+        const wBtn = document.getElementById('warmupToggleBtn');
+        wBtn.classList.toggle('active-cyan', state.warmupEnabled);
+        document.getElementById('warmupToggleSub').innerText = state.warmupEnabled ? 'AAN (+2 MIN)' : 'UIT';
+
+        const cBtn = document.getElementById('coreOnlyToggleBtn');
+        cBtn.classList.toggle('active-green', state.coreOnly);
+        document.getElementById('coreOnlyToggleSub').innerText = state.coreOnly ? 'ACTIEF (5 OEF.)' : 'VOLLEDIG (11 OEF.)';
+    }
+
+    function toggleWarmup() {
+        state.warmupEnabled = !state.warmupEnabled;
+        updateOptionButtons();
+    }
+
+    function toggleCoreOnly() {
+        state.coreOnly = !state.coreOnly;
+        renderDashboard();
+    }
+
     function updateDifficultyUI() {
         const btns = document.querySelectorAll('#diffSelector .diff-btn');
         btns.forEach(btn => {
@@ -2151,40 +1812,47 @@
         renderDashboard();
     }
 
-    function renderWantedStars(workoutsThisWeek) {
-        const totalSessions = state.history.length;
+    function renderProgressStars(workoutsThisWeek) {
+        const totalComplete = state.history.filter(h => !h.partial).length;
         let stars = Math.min(3, workoutsThisWeek);
-        if (totalSessions >= 8) stars = Math.min(5, stars + 1);
-        if (totalSessions >= 16) stars = Math.min(5, stars + 1);
+        if (totalComplete >= 8) stars = Math.min(5, stars + 1);
+        if (totalComplete >= 16) stars = Math.min(5, stars + 1);
         let html = '';
         for (let i = 1; i <= 5; i++) html += `<span class="star ${i <= stars ? 'lit' : ''}">★</span>`;
-        document.getElementById('wantedStars').innerHTML = html;
+        document.getElementById('progressStars').innerHTML = html;
     }
 
     function renderDashboard() {
         const weekData = weeklyProgression[state.currentWeek];
+        const activeList = getActiveExercises();
+
         document.getElementById('weekDisplay').innerText = `WEEK ${state.currentWeek}`;
-        document.getElementById('missionName').innerText = MISSION_NAMES[state.currentWeek];
+        document.getElementById('weekSubtitle').innerText = WEEK_TITLES[state.currentWeek];
         document.getElementById('roundsBadge').innerText =
-            weekData.rounds === 2 ? '2 RONDES • BEGINNER OPBOUW' : '3 RONDES • VOLLEDIG CIRCUIT';
+            weekData.rounds === 2 ? '2 RONDES • OPBOUWFASE' : '3 RONDES • VOLLEDIG CIRCUIT';
+        document.getElementById('circuitTitle').innerText =
+            state.coreOnly ? `ALLEEN CORE (${activeList.length} OEFENINGEN)` : `TRAININGSCIRCUIT (${activeList.length} OEFENINGEN)`;
 
         updateDifficultyUI();
+        updateOptionButtons();
 
         const list = document.getElementById('previewList');
         list.innerHTML = '';
-        exercises.forEach((ex, idx) => {
+        activeList.forEach((ex, idx) => {
             const val = getTargetValue(state.currentWeek, ex, state.difficulty);
+            const origIdx = exercises.findIndex(e => e.id === ex.id);
+            const subTag = (ex.id === 'calfraises' && state.currentWeek >= 5) ? '<span class="preview-sub-tag">1 BEEN</span>' : '';
             const row = document.createElement('div');
             row.className = 'preview-item';
-            row.onclick = () => openPreviewModal(idx);
+            row.onclick = () => openPreviewModal(origIdx);
             row.innerHTML = `
                 <div class="preview-thumb-wrap">
                     <img id="thumb_${ex.id}" alt="${ex.name}">
-                    <span class="thumb-badge" id="thumbFallback_${ex.id}" style="color:var(--vice-cyan);">${idx + 1}</span>
+                    <span class="thumb-badge" id="thumbFallback_${ex.id}" style="color:var(--accent-cyan);">${idx + 1}</span>
                 </div>
                 <div class="preview-info">
                     <div class="preview-name">${ex.name}</div>
-                    <span class="cat-pill cat-${ex.cat}">${ex.cat}</span>
+                    <span class="cat-pill cat-${ex.cat}">${ex.cat}</span>${subTag}
                 </div>
                 <span class="preview-val">${val} ${ex.unit}</span>
             `;
@@ -2198,15 +1866,15 @@
             );
         });
 
-        const workoutsThisWeek = state.history.filter(h => h.week === state.currentWeek).length;
+        const completeThisWeek = state.history.filter(h => h.week === state.currentWeek && !h.partial).length;
         const tracker = document.getElementById('weekTracker');
         tracker.innerHTML = '';
-        const slots = Math.max(3, workoutsThisWeek);
+        const slots = Math.max(3, completeThisWeek);
         for (let i = 0; i < slots; i++) {
-            const done = i < workoutsThisWeek;
-            tracker.innerHTML += `<div class="mission-slot ${done ? 'completed' : ''}">${done ? '✓' : (i + 1)}</div>`;
+            const done = i < completeThisWeek;
+            tracker.innerHTML += `<div class="session-slot ${done ? 'completed' : ''}">${done ? '✓' : (i + 1)}</div>`;
         }
-        renderWantedStars(workoutsThisWeek);
+        renderProgressStars(completeThisWeek);
     }
 
     function changeWeek(dir) {
@@ -2234,36 +1902,43 @@
         document.getElementById('previewModal').classList.remove('show');
     }
 
-    /* ================= WORKOUT ENGINE (KLOKVASTE DATE.NOW() TIMER) ================= */
+    /* ================= WORKOUT ENGINE (KLOKVASTE DATE.NOW() + WARM-UP + SIDE SWITCH + VORIGE) ================= */
     function startWorkout() {
         getAudioCtx();
         requestWakeLock();
         clearAllTimers();
 
+        const activeList = getActiveExercises();
         state.isActive = true;
         state.isPaused = false;
+        state.warmupIndex = 0;
         state.round = 1;
         state.totalRounds = weeklyProgression[state.currentWeek].rounds;
         state.exIndex = 0;
         state.sessionStepsDone = 0;
+        state.sessionCompletedIds = [];
         state.sessionElapsedBeforeResumeMs = 0;
         state.sessionResumedAtMs = Date.now();
         state.sessionDuration = 0;
 
-        resetStopButton();
+        resetEndButton();
         updatePauseButton();
         updateLevelUI();
-        updateArmorBar();
+        updateSessionBar();
         updateSessionClockUI();
 
-        preloadExerciseJpg(exercises[0].id);
-        if (exercises[1]) preloadExerciseJpg(exercises[1].id);
+        preloadExerciseJpg(activeList[0].id);
+        if (activeList[1]) preloadExerciseJpg(activeList[1].id);
 
         document.getElementById('dashboardScreen').classList.remove('active');
         document.getElementById('playerScreen').classList.add('active');
 
         state.timerInterval = setInterval(tickWorkout, 200);
-        startPrep();
+        if (state.warmupEnabled) {
+            startWarmupStep();
+        } else {
+            startPrep();
+        }
     }
 
     function clearAllTimers() {
@@ -2284,16 +1959,25 @@
         document.getElementById('sessionTimerDisplay').innerText = `${m}:${s}`;
     }
 
-    function updateArmorBar() {
-        const totalSteps = state.totalRounds * exercises.length;
+    function updateSessionBar() {
+        const activeList = getActiveExercises();
+        const totalSteps = state.totalRounds * activeList.length;
         const pct = Math.min(100, (state.sessionStepsDone / totalSteps) * 100);
-        document.getElementById('gameArmorBar').style.width = `${pct}%`;
-        document.getElementById('gameArmorText').innerText = `${state.sessionStepsDone}/${totalSteps}`;
+        document.getElementById('gameSessionBar').style.width = `${pct}%`;
+        document.getElementById('gameSessionText').innerText = `${state.sessionStepsDone}/${totalSteps}`;
+    }
+
+    function updatePrevButtonState() {
+        const btn = document.getElementById('prevBtn');
+        const atVeryStartWarmup = state.phase === 'warmup' && state.warmupIndex === 0;
+        const atVeryStartWorkout = !state.warmupEnabled && state.round === 1 && state.exIndex === 0 && state.phase === 'prep';
+        btn.disabled = atVeryStartWarmup || atVeryStartWorkout;
     }
 
     function preloadUpcomingExercise() {
-        const nextIdx = state.exIndex < exercises.length - 1 ? state.exIndex + 1 : 0;
-        preloadExerciseJpg(exercises[nextIdx].id);
+        const activeList = getActiveExercises();
+        const nextIdx = state.exIndex < activeList.length - 1 ? state.exIndex + 1 : 0;
+        preloadExerciseJpg(activeList[nextIdx].id);
     }
 
     function startTimedPhase(phaseName, durationSec) {
@@ -2303,6 +1987,7 @@
         state.remainingMsOnPause = durationSec * 1000;
         state.lastAnnouncedSec = durationSec;
         renderTimerProgress(durationSec * 1000);
+        updatePrevButtonState();
     }
 
     function renderTimerProgress(msLeft) {
@@ -2313,11 +1998,29 @@
         document.getElementById('timerBarFill').style.width = `${Math.max(0, Math.min(100, pct))}%`;
     }
 
+    function startWarmupStep() {
+        const step = WARMUP_STEPS[state.warmupIndex];
+        document.getElementById('playerScreen').className = 'screen active state-warmup';
+        document.getElementById('phaseBanner').innerText = 'WARM-UP';
+        document.getElementById('roundDisplay').innerText = `STAP ${state.warmupIndex + 1} / ${WARMUP_STEPS.length}`;
+        document.getElementById('exStatusLine').innerText = step.name;
+        document.getElementById('timerUnit').innerText = 'SEC';
+        document.getElementById('splitNote').innerText = 'RUSTIG LOSMAKEN VOOR DE START';
+        document.getElementById('actionBtn').style.display = 'none';
+        const skipBtn = document.getElementById('skipBtn');
+        skipBtn.innerText = 'SLA STAP OVER ⏭';
+        skipBtn.style.display = 'block';
+
+        showWarmupCard(step);
+        startTimedPhase('warmup', step.duration);
+    }
+
     function tickWorkout() {
         if (!state.isActive || state.isPaused) return;
         updateSessionClockUI();
 
-        if (state.phase !== 'prep' && state.phase !== 'work' && state.phase !== 'round_rest') return;
+        const timedPhases = ['warmup', 'prep', 'work', 'work_half1', 'side_switch', 'work_half2', 'round_rest'];
+        if (!timedPhases.includes(state.phase)) return;
 
         const msLeft = Math.max(0, state.phaseEndTime - Date.now());
         const secLeft = Math.ceil(msLeft / 1000);
@@ -2325,51 +2028,60 @@
 
         if (secLeft !== state.lastAnnouncedSec) {
             state.lastAnnouncedSec = secLeft;
-
-            if (state.phase === 'prep') {
+            if (state.phase === 'prep' || state.phase === 'side_switch') {
                 if (secLeft > 0 && secLeft <= 3) playTone(600, 0.08);
             } else if (state.phase === 'round_rest') {
                 if (secLeft > 0 && secLeft <= 5) playTone(600, 0.08);
-            } else if (state.phase === 'work') {
-                const ex = exercises[state.exIndex];
-                const halfwayPoint = Math.floor(state.phaseTotalTime / 2);
-                if (ex.halfwayAlert && !state.halfwayTriggered && secLeft <= halfwayPoint && halfwayPoint > 0 && secLeft > 0) {
-                    state.halfwayTriggered = true;
-                    playTone(1046, 0.15, 'triangle', 0);
-                    playTone(1318, 0.20, 'triangle', 0.14);
-                    triggerSwitchAlert();
-                } else if (secLeft > 0 && secLeft <= 3) {
-                    playTone(880, 0.09);
-                }
+            } else if (state.phase === 'warmup' || state.phase === 'work' || state.phase === 'work_half1' || state.phase === 'work_half2') {
+                if (secLeft > 0 && secLeft <= 3) playTone(880, 0.09);
             }
         }
 
         if (msLeft <= 0) {
-            if (state.phase === 'prep') {
+            if (state.phase === 'warmup') {
+                playTone(880, 0.14, 'triangle');
+                if (state.warmupIndex < WARMUP_STEPS.length - 1) {
+                    state.warmupIndex++;
+                    startWarmupStep();
+                } else {
+                    startPrep();
+                }
+            } else if (state.phase === 'prep') {
                 playTone(920, 0.18, 'triangle');
                 startExercise();
+            } else if (state.phase === 'work_half1') {
+                playTone(1046, 0.15, 'triangle', 0);
+                playTone(1318, 0.20, 'triangle', 0.14);
+                triggerSwitchAlert();
+                startSideSwitch();
+            } else if (state.phase === 'side_switch') {
+                playTone(920, 0.18, 'triangle');
+                startSideSecondHalf();
+            } else if (state.phase === 'work' || state.phase === 'work_half2') {
+                playTone(1200, 0.25, 'triangle');
+                completeStep();
             } else if (state.phase === 'round_rest') {
                 playTone(950, 0.2, 'triangle');
                 startExercise();
-            } else if (state.phase === 'work') {
-                playTone(1200, 0.25, 'triangle');
-                completeStep();
             }
         }
     }
 
     function startPrep() {
-        const ex = exercises[state.exIndex];
+        const activeList = getActiveExercises();
+        const ex = activeList[state.exIndex];
         const target = getTargetValue(state.currentWeek, ex, state.difficulty);
 
         document.getElementById('playerScreen').className = 'screen active state-rest';
         document.getElementById('phaseBanner').innerText = 'KLAARMAKEN';
-        document.getElementById('roundDisplay').innerText = `R${state.round}/${state.totalRounds} • ${state.exIndex + 1}/${exercises.length}`;
+        document.getElementById('roundDisplay').innerText = `R${state.round}/${state.totalRounds} • ${state.exIndex + 1}/${activeList.length}`;
         document.getElementById('exStatusLine').innerText = `STRAKS: ${ex.name} (${target} ${ex.unit})`;
         document.getElementById('timerUnit').innerText = 'SEC';
         document.getElementById('splitNote').innerText = ex.split ? ex.split(target, state.currentWeek) : 'NEEM JE POSITIE IN';
         document.getElementById('actionBtn').style.display = 'none';
-        document.getElementById('skipBtn').style.display = 'block';
+        const skipBtn = document.getElementById('skipBtn');
+        skipBtn.innerText = 'SLA RUST OVER ⏭';
+        skipBtn.style.display = 'block';
 
         loadExerciseJpg(
             document.getElementById('playerImg'),
@@ -2383,13 +2095,12 @@
     }
 
     function startExercise() {
-        const ex = exercises[state.exIndex];
+        const activeList = getActiveExercises();
+        const ex = activeList[state.exIndex];
         const targetVal = getTargetValue(state.currentWeek, ex, state.difficulty);
-        state.halfwayTriggered = false;
 
-        document.getElementById('roundDisplay').innerText = `R${state.round}/${state.totalRounds} • ${state.exIndex + 1}/${exercises.length}`;
+        document.getElementById('roundDisplay').innerText = `R${state.round}/${state.totalRounds} • ${state.exIndex + 1}/${activeList.length}`;
         document.getElementById('exStatusLine').innerText = ex.name;
-        document.getElementById('splitNote').innerText = ex.split ? ex.split(targetVal, state.currentWeek) : '';
         document.getElementById('skipBtn').style.display = 'none';
 
         loadExerciseJpg(
@@ -2401,9 +2112,18 @@
         );
         preloadUpcomingExercise();
 
-        if (ex.type === 'time') {
+        if (ex.type === 'time' && ex.splitSwitch) {
+            const halfVal = Math.max(5, Math.round(targetVal / 2));
+            document.getElementById('playerScreen').className = 'screen active state-work';
+            document.getElementById('phaseBanner').innerText = 'ZIJDE 1 (LINKS)';
+            document.getElementById('splitNote').innerText = `DEEL 1 VAN 2 • DAARNA ${SIDE_SWITCH_TIME}s WISSELPAUZE`;
+            document.getElementById('timerUnit').innerText = 'SEC';
+            document.getElementById('actionBtn').style.display = 'none';
+            startTimedPhase('work_half1', halfVal);
+        } else if (ex.type === 'time') {
             document.getElementById('playerScreen').className = 'screen active state-work';
             document.getElementById('phaseBanner').innerText = 'HOU VOL!';
+            document.getElementById('splitNote').innerText = ex.split ? ex.split(targetVal, state.currentWeek) : '';
             document.getElementById('timerUnit').innerText = 'SEC';
             document.getElementById('actionBtn').style.display = 'none';
             startTimedPhase('work', targetVal);
@@ -2411,11 +2131,45 @@
             state.phase = 'manual';
             document.getElementById('playerScreen').className = 'screen active state-manual';
             document.getElementById('phaseBanner').innerText = 'HERHALINGEN';
+            document.getElementById('splitNote').innerText = ex.split ? ex.split(targetVal, state.currentWeek) : '';
             document.getElementById('timerDisplay').innerText = targetVal;
-            document.getElementById('timerUnit').innerText = 'REPS';
+            document.getElementById('timerUnit').innerText = 'KEER';
             document.getElementById('timerBarFill').style.width = '100%';
             document.getElementById('actionBtn').style.display = 'block';
+            updatePrevButtonState();
         }
+    }
+
+    function startSideSwitch() {
+        const activeList = getActiveExercises();
+        const ex = activeList[state.exIndex];
+        const halfVal = Math.max(5, Math.round(getTargetValue(state.currentWeek, ex, state.difficulty) / 2));
+
+        document.getElementById('playerScreen').className = 'screen active state-rest';
+        document.getElementById('phaseBanner').innerText = 'WISSEL VAN KANT';
+        document.getElementById('exStatusLine').innerText = `DRAAI OM • ${ex.name}`;
+        document.getElementById('splitNote').innerText = `STRAKS ZIJDE 2 (RECHTS) • ${halfVal} SEC`;
+        document.getElementById('timerUnit').innerText = 'SEC';
+        document.getElementById('actionBtn').style.display = 'none';
+        const skipBtn = document.getElementById('skipBtn');
+        skipBtn.innerText = 'IK LIG KLAAR ▶';
+        skipBtn.style.display = 'block';
+        startTimedPhase('side_switch', SIDE_SWITCH_TIME);
+    }
+
+    function startSideSecondHalf() {
+        const activeList = getActiveExercises();
+        const ex = activeList[state.exIndex];
+        const halfVal = Math.max(5, Math.round(getTargetValue(state.currentWeek, ex, state.difficulty) / 2));
+
+        document.getElementById('playerScreen').className = 'screen active state-work';
+        document.getElementById('phaseBanner').innerText = 'ZIJDE 2 (RECHTS)';
+        document.getElementById('exStatusLine').innerText = ex.name;
+        document.getElementById('splitNote').innerText = 'LAATSTE HELFT • HOU VOL!';
+        document.getElementById('timerUnit').innerText = 'SEC';
+        document.getElementById('skipBtn').style.display = 'none';
+        document.getElementById('actionBtn').style.display = 'none';
+        startTimedPhase('work_half2', halfVal);
     }
 
     function triggerSwitchAlert() {
@@ -2432,21 +2186,92 @@
         completeStep();
     }
 
-    function skipRest() {
+    function skipCurrentTimed() {
         if (state.isPaused) return;
-        if (state.phase === 'prep' || state.phase === 'round_rest') {
+        if (state.phase === 'warmup') {
+            playTone(750, 0.1);
+            if (state.warmupIndex < WARMUP_STEPS.length - 1) {
+                state.warmupIndex++;
+                startWarmupStep();
+            } else {
+                startPrep();
+            }
+        } else if (state.phase === 'prep' || state.phase === 'round_rest') {
             playTone(750, 0.1);
             startExercise();
+        } else if (state.phase === 'side_switch') {
+            playTone(920, 0.14, 'triangle');
+            startSideSecondHalf();
+        }
+    }
+
+    function goPrevStep() {
+        if (!state.isActive) return;
+        const activeList = getActiveExercises();
+
+        if (state.phase === 'warmup') {
+            if (state.warmupIndex > 0) {
+                state.warmupIndex--;
+                startWarmupStep();
+            }
+            return;
+        }
+
+        if (state.phase === 'side_switch' || state.phase === 'work_half2') {
+            startExercise();
+            return;
+        }
+
+        if (state.phase === 'round_rest') {
+            if (state.round > 1) {
+                state.round--;
+                state.exIndex = activeList.length - 1;
+                rollbackLastCompletedStep();
+                startExercise();
+            }
+            return;
+        }
+
+        if (state.exIndex > 0) {
+            state.exIndex--;
+            rollbackLastCompletedStep();
+            startExercise();
+        } else if (state.round > 1) {
+            state.round--;
+            state.exIndex = activeList.length - 1;
+            rollbackLastCompletedStep();
+            startExercise();
+        } else if (state.warmupEnabled) {
+            state.warmupIndex = WARMUP_STEPS.length - 1;
+            startWarmupStep();
+        } else {
+            startPrep();
+        }
+    }
+
+    function rollbackLastCompletedStep() {
+        if (state.sessionStepsDone > 0) {
+            state.sessionStepsDone--;
+            state.sessionCompletedIds.pop();
+            state.totalExercisesDone = Math.max(0, state.totalExercisesDone - 1);
+            saveActiveProfile();
+            updateLevelUI();
+            updateSessionBar();
         }
     }
 
     function completeStep() {
+        const activeList = getActiveExercises();
+        const doneEx = activeList[state.exIndex];
+
         state.phase = 'transition';
         state.totalExercisesDone++;
         state.sessionStepsDone++;
+        if (doneEx) state.sessionCompletedIds.push(doneEx.id);
+
         saveActiveProfile();
         updateLevelUI();
-        updateArmorBar();
+        updateSessionBar();
 
         const floatEl = document.getElementById('xpFloat');
         floatEl.classList.remove('animate');
@@ -2457,7 +2282,8 @@
     }
 
     function nextStep() {
-        if (state.exIndex < exercises.length - 1) {
+        const activeList = getActiveExercises();
+        if (state.exIndex < activeList.length - 1) {
             state.exIndex++;
             startPrep();
         } else if (state.round < state.totalRounds) {
@@ -2465,12 +2291,12 @@
             state.exIndex = 0;
             startRoundRest();
         } else {
-            finishWorkout(true);
+            concludeWorkout(true);
         }
     }
 
     function startRoundRest() {
-        const firstEx = exercises[0];
+        const firstEx = getActiveExercises()[0];
 
         document.getElementById('playerScreen').className = 'screen active state-rest';
         document.getElementById('phaseBanner').innerText = 'GROTE PAUZE';
@@ -2479,7 +2305,9 @@
         document.getElementById('splitNote').innerText = 'DRINK WATER & SCHUD JE BENEN LOS';
         document.getElementById('timerUnit').innerText = 'SEC';
         document.getElementById('actionBtn').style.display = 'none';
-        document.getElementById('skipBtn').style.display = 'block';
+        const skipBtn = document.getElementById('skipBtn');
+        skipBtn.innerText = 'SLA RUST OVER ⏭';
+        skipBtn.style.display = 'block';
 
         loadExerciseJpg(
             document.getElementById('playerImg'),
@@ -2488,23 +2316,23 @@
             document.getElementById('playerImgTip'),
             firstEx
         );
-
         startTimedPhase('round_rest', ROUND_REST);
     }
 
-    /* ================= PAUZE & AFBREKEN ================= */
+    /* ================= PAUZE & BEËINDIGEN ================= */
     function togglePause() {
         if (!state.isActive) return;
+        const timedPhases = ['warmup', 'prep', 'work', 'work_half1', 'side_switch', 'work_half2', 'round_rest'];
         if (!state.isPaused) {
             state.isPaused = true;
             state.sessionElapsedBeforeResumeMs += Math.max(0, Date.now() - state.sessionResumedAtMs);
-            if (state.phase === 'prep' || state.phase === 'work' || state.phase === 'round_rest') {
+            if (timedPhases.includes(state.phase)) {
                 state.remainingMsOnPause = Math.max(0, state.phaseEndTime - Date.now());
             }
         } else {
             state.isPaused = false;
             state.sessionResumedAtMs = Date.now();
-            if (state.phase === 'prep' || state.phase === 'work' || state.phase === 'round_rest') {
+            if (timedPhases.includes(state.phase)) {
                 state.phaseEndTime = Date.now() + state.remainingMsOnPause;
             }
         }
@@ -2522,66 +2350,134 @@
         }
     }
 
-    function handleStopClick() {
+    function handleEndClick() {
         const btn = document.getElementById('stopBtn');
         if (!btn.classList.contains('confirm-stop')) {
             btn.classList.add('confirm-stop');
             btn.innerText = 'ZEKER STOPPEN?';
             if (state.stopConfirmTimeout) clearTimeout(state.stopConfirmTimeout);
-            state.stopConfirmTimeout = setTimeout(resetStopButton, 4000);
+            state.stopConfirmTimeout = setTimeout(resetEndButton, 4000);
         } else {
-            quitWorkout();
+            concludeWorkout(false);
         }
     }
 
-    function resetStopButton() {
+    function resetEndButton() {
         const btn = document.getElementById('stopBtn');
         btn.classList.remove('confirm-stop');
-        btn.innerText = '✕ AFBREKEN';
+        btn.innerText = '■ BEËINDIG';
     }
 
-    function quitWorkout() {
+    /* ================= AFRONDEN, 5 STERREN & COMMENTAAR ================= */
+    function concludeWorkout(isComplete) {
         state.sessionDuration = getCurrentSessionDurationSec();
         state.isActive = false;
         clearAllTimers();
         releaseWakeLock();
-        resetStopButton();
-        playWastedSound();
-        openResultModal('MISSION FAILED', 'WASTED', 'Je behaalde XP is opgeslagen, maar de sessie telt niet mee voor je weekdoel.', false);
-    }
+        resetEndButton();
 
-    function finishWorkout(success) {
-        state.sessionDuration = getCurrentSessionDurationSec();
-        state.isActive = false;
-        clearAllTimers();
-        releaseWakeLock();
-        resetStopButton();
-        if (success) {
-            state.history.push({
-                date: new Date().toISOString(),
-                week: state.currentWeek,
-                rounds: state.totalRounds,
-                difficulty: state.difficulty,
-                duration: state.sessionDuration
-            });
-            saveActiveProfile();
-            playMissionPassedSound();
-            const m = Math.floor(state.sessionDuration / 60);
-            const s = state.sessionDuration % 60;
-            openResultModal('MISSION PASSED!', '+RESPECT', `${MISSION_NAMES[state.currentWeek]} voltooid in ${m}m ${s}s.`, true);
-        }
-    }
+        const activeList = getActiveExercises();
+        const totalSteps = state.totalRounds * activeList.length;
 
-    function openResultModal(title, respect, text, isSuccess) {
+        pendingSession = {
+            date: new Date().toISOString(),
+            week: state.currentWeek,
+            rounds: state.totalRounds,
+            difficulty: state.difficulty,
+            duration: state.sessionDuration,
+            partial: !isComplete,
+            coreOnly: state.coreOnly,
+            stepsDone: state.sessionStepsDone,
+            totalSteps,
+            completedIds: [...state.sessionCompletedIds],
+            rating: 0,
+            note: ''
+        };
+
+        if (isComplete) playSuccessSound();
+        else playStopSound();
+
         const box = document.getElementById('resultModalBox');
-        box.className = isSuccess ? 'modal-box' : 'modal-box failed';
-        document.getElementById('modalTitle').innerText = title;
-        document.getElementById('modalRespect').innerText = respect;
-        document.getElementById('modalText').innerText = text;
+        box.className = isComplete ? 'modal-box' : 'modal-box partial';
+
+        const m = Math.floor(state.sessionDuration / 60);
+        const s = state.sessionDuration % 60;
+        const durStr = m > 0 ? `${m}m ${s}s` : `${s}s`;
+
+        if (isComplete) {
+            document.getElementById('modalTitle').innerText = 'TRAINING VOLTOOID!';
+            document.getElementById('modalSubBanner').innerText = 'GOED GEDAAN!';
+            const modeTxt = state.coreOnly ? ' (Alleen Core)' : '';
+            document.getElementById('modalText').innerText = `Week ${state.currentWeek}${modeTxt} afgerond in ${durStr}.`;
+            document.getElementById('saveSessionBtn').innerText = 'OPSLAAN IN GESCHIEDENIS';
+            document.getElementById('discardSessionBtn').style.display = 'none';
+        } else {
+            document.getElementById('modalTitle').innerText = 'TRAINING BEËINDIGD';
+            document.getElementById('modalSubBanner').innerText = `${durStr} GETRAIND`;
+            document.getElementById('modalText').innerText =
+                `${state.sessionStepsDone} van ${totalSteps} oefeningen voltooid. Je getrainde tijd en voortgang worden opgeslagen (telt niet voor het 3/3 weekdoel).`;
+            document.getElementById('saveSessionBtn').innerText = 'TIJD & TRAINING OPSLAAN';
+            document.getElementById('discardSessionBtn').style.display = 'inline-block';
+        }
+
+        // Check of 3e volledige training van deze week is bereikt
+        const completeInWeekBefore = state.history.filter(h => h.week === state.currentWeek && !h.partial).length;
+        const nextWeekBox = document.getElementById('nextWeekBox');
+        const advanceCb = document.getElementById('advanceWeekCheckbox');
+        if (isComplete && (completeInWeekBefore + 1) >= 3 && state.currentWeek < 8) {
+            document.getElementById('nextWeekText').innerText = `Week ${state.currentWeek} doel (3/3) bereikt! Door naar Week ${state.currentWeek + 1}`;
+            advanceCb.checked = true;
+            nextWeekBox.style.display = 'flex';
+        } else {
+            advanceCb.checked = false;
+            nextWeekBox.style.display = 'none';
+        }
+
+        document.getElementById('sessionNoteInput').value = '';
+        setSessionRating(0);
         document.getElementById('resultModal').classList.add('show');
     }
 
-    function closeResultModal() {
+    function setSessionRating(val) {
+        if (pendingSession) {
+            pendingSession.rating = (pendingSession.rating === val && val !== 0) ? 0 : val;
+        }
+        const activeVal = pendingSession ? pendingSession.rating : 0;
+        document.querySelectorAll('#starPicker .star-btn').forEach(btn => {
+            btn.classList.toggle('selected', Number(btn.dataset.val) <= activeVal);
+        });
+        document.getElementById('ratingLabel').innerText = RATING_LABELS[activeVal];
+    }
+
+    function savePendingSession() {
+        if (!pendingSession) {
+            closeResultModalToDashboard();
+            return;
+        }
+
+        pendingSession.note = document.getElementById('sessionNoteInput').value.trim();
+        state.history.push(pendingSession);
+
+        const advanceCb = document.getElementById('advanceWeekCheckbox');
+        if (advanceCb && advanceCb.checked && !pendingSession.partial && state.currentWeek < 8) {
+            state.currentWeek++;
+        }
+
+        pendingSession = null;
+        saveActiveProfile();
+        closeResultModalToDashboard();
+    }
+
+    function discardPendingSession() {
+        if (pendingSession && pendingSession.stepsDone > 0) {
+            state.totalExercisesDone = Math.max(0, state.totalExercisesDone - pendingSession.stepsDone);
+            saveActiveProfile();
+        }
+        pendingSession = null;
+        closeResultModalToDashboard();
+    }
+
+    function closeResultModalToDashboard() {
         document.getElementById('resultModal').classList.remove('show');
         document.getElementById('playerScreen').classList.remove('active');
         document.getElementById('dashboardScreen').classList.add('active');
@@ -2589,7 +2485,7 @@
         renderDashboard();
     }
 
-    /* ================= STATISTIEKEN, CREW RANKING & SESSIES WISSEN ================= */
+    /* ================= STATISTIEKEN, KLASSEMENT & GESCHIEDENIS ================= */
     async function showStats() {
         document.getElementById('dashboardScreen').classList.remove('active');
         document.getElementById('statsScreen').classList.add('active');
@@ -2621,8 +2517,8 @@
 
         const removed = state.history.splice(historyIdx, 1)[0];
         if (removed) {
-            const rounds = removed.rounds || (weeklyProgression[removed.week] ? weeklyProgression[removed.week].rounds : 2);
-            const stepsToRemove = rounds * exercises.length;
+            const fallbackSteps = (removed.rounds || (weeklyProgression[removed.week] ? weeklyProgression[removed.week].rounds : 2)) * exercises.length;
+            const stepsToRemove = typeof removed.stepsDone === 'number' ? removed.stepsDone : fallbackSteps;
             state.totalExercisesDone = Math.max(0, state.totalExercisesDone - stepsToRemove);
         }
         saveActiveProfile();
@@ -2646,32 +2542,32 @@
 
     function calculateStats() {
         const container = document.getElementById('statsContent');
-        const rankedCrew = getRankedProfiles();
+        const rankedUsers = getRankedProfiles();
 
-        let crewRows = '';
-        rankedCrew.forEach((item, i) => {
+        let rankRows = '';
+        rankedUsers.forEach((item, i) => {
             const { meta, metrics, info } = item;
             const isMe = meta.id === state.activeProfileId;
-            crewRows += `
-                <div class="crew-row ${isMe ? 'is-me' : ''}">
-                    <div class="crew-left">
-                        <div class="crew-pos">${i === 0 && metrics.exercisesDone > 0 ? '👑' : '#' + (i + 1)}</div>
+            rankRows += `
+                <div class="rank-row ${isMe ? 'is-me' : ''}">
+                    <div class="rank-left">
+                        <div class="rank-pos">${i === 0 && metrics.exercisesDone > 0 ? '👑' : '#' + (i + 1)}</div>
                         <div>
-                            <div class="crew-name" style="color:${meta.color};">${meta.name}${isMe ? ' (JIJ)' : ''}</div>
-                            <div class="crew-sub">${metrics.thisWeekCount}/3 DEZE WEEK • ${formatDurationShort(metrics.totalSeconds)} TOTAAL</div>
+                            <div class="rank-name" style="color:${meta.color};">${meta.name}${isMe ? ' (JIJ)' : ''}</div>
+                            <div class="rank-sub-row">${metrics.thisWeekCount}/3 DEZE WEEK • ${formatDurationShort(metrics.totalSeconds)} TOTAAL</div>
                         </div>
                     </div>
-                    <div class="crew-right">
+                    <div class="rank-right">
                         <div class="stats-val-gold">LVL ${info.level}</div>
-                        <div class="crew-right-sub">${metrics.totalSessions} MISSIES</div>
+                        <div class="rank-right-sub">${metrics.totalSessions} SESSIES</div>
                     </div>
                 </div>`;
         });
 
-        const crewHtml = `
-            <div class="gta-panel panel-cyan">
-                <div class="panel-header-row"><h3>CREW LEADERBOARD</h3><span class="tap-hint">LIVE STAND</span></div>
-                ${crewRows}
+        const leaderboardHtml = `
+            <div class="panel-card panel-cyan">
+                <div class="panel-header-row"><h3>KLASSEMENT</h3><span class="tap-hint">LIVE STAND</span></div>
+                ${rankRows}
             </div>`;
 
         const grandTotal = {};
@@ -2688,45 +2584,61 @@
             exercises.forEach(ex => weekExTotals[ex.id] = 0);
 
             workouts.forEach(h => {
-                if (h.duration) totalSecondsTrained += Number(h.duration) || 0;
-                const rCount = h.rounds || weeklyProgression[w].rounds;
+                totalSecondsTrained += Number(h.duration) || 0;
                 const hDiff = normalizeDifficulty(h.difficulty);
-                exercises.forEach(ex => {
-                    const val = getTargetValue(w, ex, hDiff) * rCount;
-                    weekExTotals[ex.id] += val;
-                    grandTotal[ex.id] += val;
-                });
+                if (Array.isArray(h.completedIds)) {
+                    h.completedIds.forEach(exId => {
+                        const exObj = exercises.find(e => e.id === exId);
+                        if (exObj) {
+                            const val = getTargetValue(w, exObj, hDiff);
+                            weekExTotals[exId] += val;
+                            grandTotal[exId] += val;
+                        }
+                    });
+                } else {
+                    const rCount = h.rounds || weeklyProgression[w].rounds;
+                    exercises.forEach(ex => {
+                        const val = getTargetValue(w, ex, hDiff) * rCount;
+                        weekExTotals[ex.id] += val;
+                        grandTotal[ex.id] += val;
+                    });
+                }
             });
 
             let rows = '';
             exercises.forEach(ex => {
-                rows += `<div class="stats-detail-row"><span>${ex.name}</span><span>${weekExTotals[ex.id]} ${ex.unit}</span></div>`;
+                if (weekExTotals[ex.id] > 0) {
+                    rows += `<div class="stats-detail-row"><span>${ex.name}</span><span>${weekExTotals[ex.id]} ${ex.unit}</span></div>`;
+                }
             });
 
-            weeksHtml += `
-                <div class="gta-panel panel-cyan">
-                    <div class="panel-header-row">
-                        <h3>WEEK ${w} — ${MISSION_NAMES[w]}</h3>
-                        <span class="tap-hint">${workouts.length}x VOLTOOID</span>
-                    </div>
-                    ${rows}
-                </div>`;
+            if (rows) {
+                weeksHtml += `
+                    <div class="panel-card panel-cyan">
+                        <div class="panel-header-row">
+                            <h3>WEEK ${w} — ${WEEK_TITLES[w]}</h3>
+                            <span class="tap-hint">${workouts.length} SESSIE${workouts.length === 1 ? '' : 'S'}</span>
+                        </div>
+                        ${rows}
+                    </div>`;
+            }
         }
 
+        const totalCompleteSessions = state.history.filter(h => !h.partial).length;
         const totalPct = Math.min(100, (state.totalExercisesDone / TOTAL_EXERCISES_IN_PROGRAM) * 100);
-        const disciplinePct = Math.min(100, (state.history.length / 24) * 100);
+        const consistencyPct = Math.min(100, (totalCompleteSessions / 24) * 100);
 
         const skillsHtml = `
-            <div class="gta-panel panel-gold">
-                <div class="panel-header-row"><h3 style="color:var(--gta-gold);">JOUW GTA STATS</h3><span class="tap-hint">${state.history.length} / 24 MISSIES</span></div>
-                ${buildSkillBar('CORE & BUIK', totalPct, 'var(--gta-green)')}
-                ${buildSkillBar('COAST ARMOR (80KM)', totalPct, 'var(--vice-cyan)')}
-                ${buildSkillBar('UPPER & RUG', totalPct, 'var(--gta-gold)')}
-                ${buildSkillBar('DISCIPLINE', disciplinePct, 'var(--vice-pink)')}
+            <div class="panel-card panel-gold">
+                <div class="panel-header-row"><h3 style="color:var(--accent-gold);">JOUW VOORTGANG</h3><span class="tap-hint">${totalCompleteSessions} / 24 VOLTOOID</span></div>
+                ${buildSkillBar('BUIK & CORE', totalPct, 'var(--accent-green)')}
+                ${buildSkillBar('BENEN & STABILITEIT', totalPct, 'var(--accent-cyan)')}
+                ${buildSkillBar('BOVENLICHAAM & RUG', totalPct, 'var(--accent-gold)')}
+                ${buildSkillBar('CONSISTENTIE', consistencyPct, 'var(--accent-pink)')}
             </div>`;
 
         if (state.history.length === 0) {
-            container.innerHTML = crewHtml + skillsHtml + '<div class="gta-panel" style="text-align:center; padding:26px; color:var(--text-mute);">Nog geen voltooide missies. Start Week 1 om je eerste stats vrij te spelen!</div>';
+            container.innerHTML = leaderboardHtml + skillsHtml + '<div class="panel-card" style="text-align:center; padding:26px; color:var(--text-mute);">Nog geen trainingen opgeslagen. Start Week 1 om je geschiedenis op te bouwen!</div>';
             return;
         }
 
@@ -2734,24 +2646,43 @@
             .map((h, idx) => ({ h, idx }))
             .sort((a, b) => new Date(b.h.date || 0) - new Date(a.h.date || 0));
 
-        let logRows = '';
+        let logCards = '';
         indexedLogs.forEach(({ h, idx }) => {
             const hDiff = normalizeDifficulty(h.difficulty);
             const diffTxt = hDiff !== 1 ? ` • ${DIFF_LABELS[hDiff]}` : '';
-            logRows += `
-                <div class="log-row">
-                    <div>
-                        <div class="log-main">Week ${h.week} • ${formatDurationShort(h.duration)}${diffTxt}</div>
-                        <div class="log-sub">${formatDateShort(h.date)} • ${h.rounds || weeklyProgression[h.week].rounds} rondes</div>
+            const statusBadge = h.partial
+                ? `<span class="log-badge partial">Gedeeltelijk${typeof h.stepsDone === 'number' && h.totalSteps ? ' ' + h.stepsDone + '/' + h.totalSteps : ''}</span>`
+                : `<span class="log-badge done">Voltooid</span>`;
+            const coreBadge = h.coreOnly ? `<span class="log-badge core">Alleen Core</span>` : '';
+            const rating = Number(h.rating) || 0;
+            const starsRow = rating > 0
+                ? `<div class="log-stars">${'★'.repeat(rating)}<span style="opacity:0.22;">${'★'.repeat(5 - rating)}</span></div>`
+                : '';
+            const noteRow = h.note
+                ? `<div class="log-note">${escapeHtml(h.note)}</div>`
+                : '';
+
+            logCards += `
+                <div class="log-card">
+                    <div class="log-top">
+                        <div>
+                            <div class="log-main">
+                                <span>Week ${h.week} • ${formatDurationShort(h.duration)}</span>
+                                ${statusBadge}${coreBadge}
+                            </div>
+                            <div class="log-sub">${formatDateShort(h.date)} • ${h.rounds || weeklyProgression[h.week].rounds} rondes${diffTxt}</div>
+                        </div>
+                        <button class="btn-del-log" onclick="handleDeleteSession(${idx}, this)" title="Verwijder training">🗑️</button>
                     </div>
-                    <button class="btn-del-log" onclick="handleDeleteSession(${idx}, this)" title="Verwijder sessie">🗑️</button>
+                    ${starsRow}
+                    ${noteRow}
                 </div>`;
         });
 
         const logsHtml = `
-            <div class="gta-panel">
-                <div class="panel-header-row"><h3 style="color:var(--vice-pink);">JOUW SESSIE-LOG</h3><span class="tap-hint">WIS TESTSESSIES</span></div>
-                ${logRows}
+            <div class="panel-card">
+                <div class="panel-header-row"><h3 style="color:var(--accent-pink);">TRAININGSGESCHIEDENIS</h3><span class="tap-hint">${state.history.length} SESSIES</span></div>
+                ${logCards}
             </div>`;
 
         let grandRows = '';
@@ -2760,13 +2691,13 @@
         });
 
         const grandHtml = `
-            <div class="gta-panel">
-                <div class="panel-header-row"><h3 style="color:var(--vice-pink);">TOTAAL ALLER TIJDEN</h3></div>
+            <div class="panel-card">
+                <div class="panel-header-row"><h3 style="color:var(--accent-pink);">TOTAAL ALLER TIJDEN</h3></div>
                 <div class="stats-time-big">⏱️ ${formatDurationShort(totalSecondsTrained)}</div>
                 ${grandRows}
             </div>`;
 
-        container.innerHTML = crewHtml + skillsHtml + logsHtml + grandHtml + weeksHtml;
+        container.innerHTML = leaderboardHtml + skillsHtml + logsHtml + grandHtml + weeksHtml;
     }
 
     /* ================= INIT ================= */
