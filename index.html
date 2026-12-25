@@ -135,11 +135,11 @@
         }
         .select-hero {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
         }
         .select-logo {
             font-family: var(--font-display);
-            font-size: 3.6rem;
+            font-size: 3.5rem;
             line-height: 0.9;
             letter-spacing: 4px;
             margin: 0;
@@ -149,21 +149,21 @@
             filter: drop-shadow(0 4px 16px rgba(255, 46, 147, 0.45));
         }
         .select-sub {
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             font-weight: 800;
-            letter-spacing: 2.5px;
+            letter-spacing: 2.4px;
             color: var(--gta-gold);
             text-transform: uppercase;
-            margin-top: 6px;
+            margin-top: 5px;
         }
         .sync-badge {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            margin-top: 12px;
+            margin-top: 10px;
             padding: 5px 12px;
             border-radius: 999px;
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             font-weight: 800;
             letter-spacing: 0.8px;
             text-transform: uppercase;
@@ -182,23 +182,56 @@
             color: #ff8b95;
         }
 
+        /* CREW CHALLENGE BANNER OP INLOGSCHERM */
+        .challenge-banner {
+            background: linear-gradient(135deg, rgba(255, 200, 61, 0.16), rgba(255, 46, 147, 0.16));
+            border: 2px solid rgba(255, 200, 61, 0.55);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            text-align: center;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+        }
+        .challenge-title {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            letter-spacing: 1.4px;
+            color: var(--gta-gold);
+            line-height: 1.05;
+        }
+        .challenge-sub {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-soft);
+            margin-top: 4px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
         .profile-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-bottom: 18px;
+            gap: 12px;
+            margin-bottom: 16px;
         }
         .char-card {
             background: var(--card-bg);
-            border: 2.5px solid rgba(255, 255, 255, 0.2);
+            border: 2.5px solid rgba(255, 255, 255, 0.18);
             border-radius: 20px;
-            padding: 18px 14px;
+            padding: 14px 12px 13px 12px;
             text-align: center;
             cursor: pointer;
             position: relative;
             overflow: hidden;
             box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
             transition: transform 0.14s, border-color 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .char-card.is-leader {
+            border-color: var(--gta-gold);
+            box-shadow: 0 0 26px rgba(255, 200, 61, 0.24), 0 10px 26px rgba(0, 0, 0, 0.5);
         }
         .char-card:active { transform: scale(0.96); }
         .char-card::before {
@@ -208,52 +241,136 @@
             height: 5px;
             background: var(--char-color, var(--vice-cyan));
         }
+
+        .char-top-badges {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .char-pos-badge {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            letter-spacing: 0.8px;
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            color: var(--text-soft);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .char-card.is-leader .char-pos-badge {
+            background: linear-gradient(90deg, var(--gta-gold), var(--vice-sunset));
+            color: #14081c;
+            border-color: #fff;
+        }
+        .char-lvl-badge {
+            font-size: 0.64rem;
+            font-weight: 800;
+            color: var(--vice-cyan);
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            padding: 2px 7px;
+            border-radius: 8px;
+            text-transform: uppercase;
+        }
+
         .char-avatar {
-            width: 60px;
-            height: 60px;
-            margin: 4px auto 10px auto;
-            border-radius: 16px;
+            width: 50px;
+            height: 50px;
+            margin: 2px auto 7px auto;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: var(--font-display);
-            font-size: 2.1rem;
+            font-size: 1.9rem;
             color: #0b0618;
             background: var(--char-color, var(--vice-cyan));
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.45);
         }
         .char-name {
             font-family: var(--font-display);
-            font-size: 1.95rem;
-            letter-spacing: 1.8px;
-            line-height: 1;
-            margin-bottom: 4px;
+            font-size: 1.85rem;
+            letter-spacing: 1.5px;
+            line-height: 0.95;
+            margin-bottom: 3px;
             color: #fff;
         }
         .char-rank {
-            font-size: 0.65rem;
+            font-size: 0.6rem;
             font-weight: 800;
             color: var(--gta-gold);
-            letter-spacing: 0.7px;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
             margin-bottom: 10px;
-            min-height: 16px;
         }
-        .char-stats-row {
-            display: flex;
-            justify-content: center;
+
+        /* 2 UITDAGINGS-BLOKJES PER KAART (DEZE WEEK + TOTALE TIJD) */
+        .char-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 6px;
-            flex-wrap: wrap;
+            margin-bottom: 9px;
         }
-        .char-pill {
-            font-size: 0.66rem;
+        .metric-box {
+            background: rgba(0, 0, 0, 0.48);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 11px;
+            padding: 6px 4px;
+        }
+        .metric-box.week-hot {
+            border-color: rgba(56, 229, 77, 0.6);
+            background: rgba(56, 229, 77, 0.12);
+        }
+        .metric-box.week-active {
+            border-color: rgba(0, 240, 255, 0.5);
+            background: rgba(0, 240, 255, 0.1);
+        }
+        .metric-val {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            line-height: 1;
+            letter-spacing: 0.8px;
+            color: #fff;
+        }
+        .metric-box.week-hot .metric-val { color: #7cff8d; }
+        .metric-box.week-active .metric-val { color: var(--vice-cyan); }
+        .metric-lbl {
+            font-size: 0.54rem;
             font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 999px;
-            background: rgba(0, 0, 0, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            color: var(--text-soft);
+            color: var(--text-mute);
             text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* VERGELIJKINGSBALK T.O.V. KOPLOPER */
+        .char-compare-wrap {
+            width: 100%;
+            text-align: left;
+        }
+        .char-compare-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.58rem;
+            font-weight: 800;
+            color: var(--text-mute);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .char-compare-track {
+            width: 100%;
+            height: 7px;
+            background: rgba(0, 0, 0, 0.65);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .char-compare-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: var(--char-color, var(--vice-cyan));
+            transition: width 0.4s ease;
         }
 
         .refresh-btn {
@@ -264,7 +381,7 @@
             color: var(--text-soft);
             padding: 10px 18px;
             font-family: var(--font-ui);
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 800;
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -614,7 +731,7 @@
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
         }
 
-        /* VOLLE BREEDTE 4:3 FOTO-KAART (EXACT VOOR JOUW JPG'S) */
+        /* VOLLE BREEDTE 4:3 FOTO-KAART */
         .photo-frame {
             width: 100%;
             aspect-ratio: 4 / 3;
@@ -815,27 +932,35 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 9px 10px;
-            margin-bottom: 6px;
+            padding: 10px;
+            margin-bottom: 7px;
             border-radius: 12px;
             background: rgba(255, 255, 255, 0.04);
             border: 1.5px solid rgba(255, 255, 255, 0.08);
+            gap: 8px;
         }
         .crew-row.is-me { border-color: var(--gta-gold); background: rgba(255, 200, 61, 0.12); }
-        .crew-left { display: flex; align-items: center; gap: 10px; }
-        .crew-pos { font-family: var(--font-display); font-size: 1.4rem; color: var(--gta-gold); width: 22px; }
+        .crew-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .crew-pos { font-family: var(--font-display); font-size: 1.45rem; color: var(--gta-gold); width: 24px; flex-shrink: 0; }
         .crew-name { font-weight: 800; font-size: 0.92rem; }
-        .crew-sub { font-size: 0.68rem; color: var(--text-mute); font-weight: 700; text-transform: uppercase; }
+        .crew-sub { font-size: 0.65rem; color: var(--text-mute); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
+        .crew-right { text-align: right; flex-shrink: 0; }
+        .crew-right-sub { font-size: 0.64rem; color: var(--vice-cyan); font-weight: 800; text-transform: uppercase; }
     </style>
 </head>
 <body>
 
-    <!-- CHARACTER SELECT (4 PROFIELEN) -->
+    <!-- CHARACTER SELECT (4 PROFIELEN + CHALLENGE) -->
     <div id="profileScreen" class="screen active">
         <div class="select-hero">
             <h1 class="select-logo">VICE CORE</h1>
-            <div class="select-sub">KIES JE PROFIEL</div>
+            <div class="select-sub">KIES JE PROFIEL &amp; PAK DE KOPPOSITIE</div>
             <div id="syncStatusBadge" class="sync-badge">⏳ VERBINDEN...</div>
+        </div>
+
+        <div class="challenge-banner" id="challengeBanner">
+            <div class="challenge-title" id="challengeTitle">⚡ CREW STAND LADEN...</div>
+            <div class="challenge-sub" id="challengeSub">DEZE WEEK • DOEL: 3 TRAININGEN</div>
         </div>
 
         <div class="profile-grid" id="profileGrid"></div>
@@ -1002,13 +1127,13 @@
 
 <script>
     // =====================================================================
-    // SUPABASE INSTELLINGEN — PLAK HIER JE EIGEN PROJECT URL & ANON KEY
+    // SUPABASE INSTELLINGEN
     // =====================================================================
-    const SUPABASE_URL = 'https://tyuxecjgfizyfulqhcdq.supabase.co/rest/v1/';
+    const SUPABASE_URL = 'https://tyuxecjgfizyfulqhcdq.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_8thYUaWdr70m3IE_b1HYYA_GF8ql-28';
     const TABLE_NAME = 'vice_core_profiles';
 
-    const LOCAL_CACHE_KEY = 'https://tyuxecjgfizyfulqhcdq.supabase.co/rest/v1/';
+    const LOCAL_CACHE_KEY = 'vice_core_profiles_cache_v2';
     const PREP_TIME = 15;
     const ROUND_REST = 90;
 
@@ -1070,7 +1195,7 @@
     const TOTAL_EXERCISES_IN_PROGRAM = Object.values(weeklyProgression).reduce((sum, w) => sum + (w.rounds * 3 * exercises.length), 0);
 
     let profilesMap = {};
-    let cloudStatus = 'local'; // 'synced' | 'local' | 'error'
+    let cloudStatus = 'local';
 
     let state = {
         activeProfileId: null,
@@ -1095,6 +1220,18 @@
     };
 
     /* ================= SUPABASE CLOUD SYNC ================= */
+    function getBaseSupabaseUrl() {
+        return SUPABASE_URL.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+    }
+
+    function getSupabaseHeaders(extra = {}) {
+        const headers = { 'apikey': SUPABASE_ANON_KEY, ...extra };
+        if (SUPABASE_ANON_KEY.startsWith('eyJ')) {
+            headers['Authorization'] = `Bearer ${SUPABASE_ANON_KEY}`;
+        }
+        return headers;
+    }
+
     function isSupabaseConfigured() {
         return SUPABASE_URL.startsWith('http') && !SUPABASE_ANON_KEY.includes('PLAK_HIER');
     }
@@ -1159,11 +1296,8 @@
         }
         updateSyncIndicators('synced', '⏳ SYNCHRONISEREN...');
         try {
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=*`, {
-                headers: {
-                    'apikey': SUPABASE_ANON_KEY,
-                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-                }
+            const res = await fetch(`${getBaseSupabaseUrl()}/rest/v1/${TABLE_NAME}?select=*`, {
+                headers: getSupabaseHeaders()
             });
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const rows = await res.json();
@@ -1206,14 +1340,12 @@
 
         if (!isSupabaseConfigured()) return;
         try {
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
+            const res = await fetch(`${getBaseSupabaseUrl()}/rest/v1/${TABLE_NAME}`, {
                 method: 'POST',
-                headers: {
-                    'apikey': SUPABASE_ANON_KEY,
-                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                headers: getSupabaseHeaders({
                     'Content-Type': 'application/json',
                     'Prefer': 'resolution=merge-duplicates'
-                },
+                }),
                 body: JSON.stringify(record)
             });
             if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1235,7 +1367,50 @@
         renderDashboard();
     }
 
-    /* ================= PROFIEL SELECTIE ================= */
+    /* ================= PROFIEL METRICS (DEZE WEEK + UUR/MIN) ================= */
+    function getStartOfCurrentWeekMs() {
+        const now = new Date();
+        const day = now.getDay(); // 0 = zondag, 1 = maandag
+        const diffToMonday = day === 0 ? -6 : 1 - day;
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday, 0, 0, 0, 0).getTime();
+    }
+
+    function formatDurationShort(totalSeconds) {
+        if (!totalSeconds || totalSeconds <= 0) return '0m';
+        if (totalSeconds < 60) return '<1m';
+        const hrs = Math.floor(totalSeconds / 3600);
+        const mins = Math.floor((totalSeconds % 3600) / 60);
+        return hrs > 0 ? `${hrs}u ${mins}m` : `${mins}m`;
+    }
+
+    function getProfileMetrics(p) {
+        const history = Array.isArray(p.history) ? p.history : [];
+        const weekStart = getStartOfCurrentWeekMs();
+        let thisWeekCount = 0;
+        let thisWeekSeconds = 0;
+        let totalSeconds = 0;
+
+        history.forEach(h => {
+            const dur = Number(h.duration) || 0;
+            totalSeconds += dur;
+            if (h.date) {
+                const ts = new Date(h.date).getTime();
+                if (!isNaN(ts) && ts >= weekStart) {
+                    thisWeekCount++;
+                    thisWeekSeconds += dur;
+                }
+            }
+        });
+
+        return {
+            thisWeekCount,
+            thisWeekSeconds,
+            totalSeconds,
+            totalSessions: history.length,
+            exercisesDone: p.total_exercises_done || 0
+        };
+    }
+
     function getLevelInfoFor(totalExercisesDone) {
         const rawLevel = (totalExercisesDone / TOTAL_EXERCISES_IN_PROGRAM) * 100;
         const level = Math.min(100, Math.floor(rawLevel) + 1);
@@ -1246,25 +1421,103 @@
         return { level, progress, overallPct, rankName };
     }
 
+    /* ================= PROFIEL SELECTIE & CHALLENGE ================= */
+    function getRankedProfiles() {
+        return PROFILE_META.map((meta, origIndex) => {
+            const p = profilesMap[meta.id] || createDefaultProfile(meta);
+            const metrics = getProfileMetrics(p);
+            const info = getLevelInfoFor(metrics.exercisesDone);
+            return { meta, p, metrics, info, origIndex };
+        }).sort((a, b) => {
+            if (b.metrics.exercisesDone !== a.metrics.exercisesDone) return b.metrics.exercisesDone - a.metrics.exercisesDone;
+            if (b.metrics.thisWeekCount !== a.metrics.thisWeekCount) return b.metrics.thisWeekCount - a.metrics.thisWeekCount;
+            if (b.metrics.totalSeconds !== a.metrics.totalSeconds) return b.metrics.totalSeconds - a.metrics.totalSeconds;
+            return a.origIndex - b.origIndex;
+        });
+    }
+
     function renderProfileGrid() {
+        const ranked = getRankedProfiles();
+        const maxScore = Math.max(1, ...ranked.map(r => r.metrics.exercisesDone));
+        const hasAnyActivity = ranked.some(r => r.metrics.exercisesDone > 0 || r.metrics.totalSessions > 0);
+
+        // Crew challenge banner bovenaan
+        const crewWeekSessions = ranked.reduce((s, r) => s + r.metrics.thisWeekCount, 0);
+        const crewTotalSeconds = ranked.reduce((s, r) => s + r.metrics.totalSeconds, 0);
+        const weekSorted = [...ranked].sort((a, b) =>
+            b.metrics.thisWeekCount - a.metrics.thisWeekCount ||
+            b.metrics.thisWeekSeconds - a.metrics.thisWeekSeconds
+        );
+        const weekTop = weekSorted[0];
+        const weekSecond = weekSorted[1];
+
+        const titleEl = document.getElementById('challengeTitle');
+        const subEl = document.getElementById('challengeSub');
+
+        if (crewWeekSessions === 0) {
+            titleEl.innerText = '⚡ NOG NIEMAND DEZE WEEK — PAK DE LEIDING!';
+            subEl.innerText = crewTotalSeconds > 0
+                ? `CREW TOTAAL: ${formatDurationShort(crewTotalSeconds)} GETRAIND • WIE START EERST?`
+                : 'DOEL: 3 TRAININGEN PER WEEK • WIE ZET DE EERSTE SCORE NEER?';
+        } else if (weekTop.metrics.thisWeekCount === weekSecond.metrics.thisWeekCount) {
+            const tiedNames = weekSorted
+                .filter(r => r.metrics.thisWeekCount === weekTop.metrics.thisWeekCount)
+                .map(r => r.meta.name.toUpperCase())
+                .join(' & ');
+            titleEl.innerText = `🔥 GEDEELDE KOPPOSITIE: ${tiedNames} (${weekTop.metrics.thisWeekCount}x)`;
+            subEl.innerText = `CREW DEZE WEEK: ${crewWeekSessions} SESSIES • TOTAAL: ${formatDurationShort(crewTotalSeconds)}`;
+        } else {
+            const leadDiff = weekTop.metrics.thisWeekCount - weekSecond.metrics.thisWeekCount;
+            titleEl.innerText = `👑 KOPLOPER DEZE WEEK: ${weekTop.meta.name.toUpperCase()} (${weekTop.metrics.thisWeekCount}/3)`;
+            subEl.innerText = `+${leadDiff} VOOR OP ${weekSecond.meta.name.toUpperCase()} • CREW TOTAAL: ${formatDurationShort(crewTotalSeconds)}`;
+        }
+
         const grid = document.getElementById('profileGrid');
         grid.innerHTML = '';
-        PROFILE_META.forEach(meta => {
-            const p = profilesMap[meta.id] || createDefaultProfile(meta);
-            const info = getLevelInfoFor(p.total_exercises_done || 0);
-            const sessions = (p.history || []).length;
+
+        ranked.forEach((item, idx) => {
+            const { meta, p, metrics, info } = item;
+            const isLeader = hasAnyActivity && idx === 0;
+            const barPct = hasAnyActivity ? Math.max(metrics.exercisesDone > 0 ? 8 : 0, Math.round((metrics.exercisesDone / maxScore) * 100)) : 0;
+
+            let weekBoxClass = 'metric-box';
+            if (metrics.thisWeekCount >= 3) weekBoxClass += ' week-hot';
+            else if (metrics.thisWeekCount > 0) weekBoxClass += ' week-active';
+
             const card = document.createElement('div');
-            card.className = 'char-card';
+            card.className = `char-card ${isLeader ? 'is-leader' : ''}`;
             card.style.setProperty('--char-color', meta.color);
             card.onclick = () => selectProfile(meta.id);
             card.innerHTML = `
-                <div class="char-avatar">${meta.letter}</div>
-                <div class="char-name">${meta.name}</div>
-                <div class="char-rank">${info.rankName}</div>
-                <div class="char-stats-row">
-                    <span class="char-pill">LVL ${info.level}</span>
-                    <span class="char-pill">W${p.current_week || 1}</span>
-                    <span class="char-pill">${sessions}✓</span>
+                <div>
+                    <div class="char-top-badges">
+                        <span class="char-pos-badge">${isLeader ? '👑 #1' : '#' + (idx + 1)}</span>
+                        <span class="char-lvl-badge">LVL ${info.level} • W${p.current_week || 1}</span>
+                    </div>
+                    <div class="char-avatar">${meta.letter}</div>
+                    <div class="char-name">${meta.name}</div>
+                    <div class="char-rank">${info.rankName}</div>
+                </div>
+                <div>
+                    <div class="char-metrics">
+                        <div class="${weekBoxClass}">
+                            <div class="metric-val">${metrics.thisWeekCount}/3</div>
+                            <div class="metric-lbl">DEZE WEEK</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-val">${formatDurationShort(metrics.totalSeconds)}</div>
+                            <div class="metric-lbl">TOTAAL TIJD</div>
+                        </div>
+                    </div>
+                    <div class="char-compare-wrap">
+                        <div class="char-compare-meta">
+                            <span>${metrics.totalSessions} MISSIES</span>
+                            <span>${info.overallPct}%</span>
+                        </div>
+                        <div class="char-compare-track">
+                            <div class="char-compare-fill" style="width:${barPct}%;"></div>
+                        </div>
+                    </div>
                 </div>
             `;
             grid.appendChild(card);
@@ -1282,7 +1535,6 @@
         document.getElementById('profileScreen').classList.remove('active');
         document.getElementById('dashboardScreen').classList.add('active');
 
-        // Achtergrond-sync om zeker de laatste stand van andere toestellen op te halen
         if (isSupabaseConfigured()) {
             await refreshProfilesFromCloud();
         }
@@ -1844,35 +2096,25 @@
 
     function calculateStats() {
         const container = document.getElementById('statsContent');
-
-        // Crew ranking (alle 4 profielen)
-        const rankedCrew = PROFILE_META.map(meta => {
-            const p = profilesMap[meta.id] || createDefaultProfile(meta);
-            const info = getLevelInfoFor(p.total_exercises_done || 0);
-            return {
-                id: meta.id,
-                name: meta.name,
-                color: meta.color,
-                level: info.level,
-                rankName: info.rankName,
-                sessions: (p.history || []).length,
-                exercisesDone: p.total_exercises_done || 0
-            };
-        }).sort((a, b) => b.exercisesDone - a.exercisesDone);
+        const rankedCrew = getRankedProfiles();
 
         let crewRows = '';
-        rankedCrew.forEach((c, i) => {
-            const isMe = c.id === state.activeProfileId;
+        rankedCrew.forEach((item, i) => {
+            const { meta, metrics, info } = item;
+            const isMe = meta.id === state.activeProfileId;
             crewRows += `
                 <div class="crew-row ${isMe ? 'is-me' : ''}">
                     <div class="crew-left">
-                        <div class="crew-pos">#${i + 1}</div>
+                        <div class="crew-pos">${i === 0 && metrics.exercisesDone > 0 ? '👑' : '#' + (i + 1)}</div>
                         <div>
-                            <div class="crew-name" style="color:${c.color};">${c.name}${isMe ? ' (JIJ)' : ''}</div>
-                            <div class="crew-sub">${c.rankName} • ${c.sessions} MISSIES</div>
+                            <div class="crew-name" style="color:${meta.color};">${meta.name}${isMe ? ' (JIJ)' : ''}</div>
+                            <div class="crew-sub">${metrics.thisWeekCount}/3 DEZE WEEK • ${formatDurationShort(metrics.totalSeconds)} TOTAAL</div>
                         </div>
                     </div>
-                    <div class="stats-val-gold">LVL ${c.level}</div>
+                    <div class="crew-right">
+                        <div class="stats-val-gold">LVL ${info.level}</div>
+                        <div class="crew-right-sub">${metrics.totalSessions} MISSIES</div>
+                    </div>
                 </div>`;
         });
 
@@ -1933,10 +2175,6 @@
             return;
         }
 
-        const hrs = Math.floor(totalSecondsTrained / 3600);
-        const mins = Math.floor((totalSecondsTrained % 3600) / 60);
-        const timeStr = hrs > 0 ? `${hrs}u ${mins}m` : `${mins} min`;
-
         let grandRows = '';
         exercises.forEach(ex => {
             grandRows += `<div class="stats-detail-row"><span>${ex.name}</span><span class="stats-val-gold">${grandTotal[ex.id]} ${ex.unit}</span></div>`;
@@ -1945,7 +2183,7 @@
         const grandHtml = `
             <div class="gta-panel">
                 <div class="panel-header-row"><h3 style="color:var(--vice-pink);">TOTAAL ALLER TIJDEN</h3></div>
-                <div class="stats-time-big">⏱️ ${timeStr}</div>
+                <div class="stats-time-big">⏱️ ${formatDurationShort(totalSecondsTrained)}</div>
                 ${grandRows}
             </div>`;
 
