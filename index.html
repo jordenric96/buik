@@ -268,12 +268,19 @@
     const SIDE_SWITCH_TIME = 5;
     const ROUND_REST = 90;
 
-    // DE 4 PROFIELEN (MET PROFIEL-SPECIFIEKE OEFENING-WISSEL VOOR LORE)
+    // AANGEPASTE OEFENINGEN VOOR DANA & LORE
+    const WOMEN_OVERRIDES = {
+        tibialis: 'donkeykicks',
+        calfraises: 'sumosquats',
+        leghold: 'deadbugs'
+    };
+
+    // DE 4 PROFIELEN
     const PROFILE_META = [
         { id: 'joel',   name: 'Joël',   letter: 'J', color: '#00f0ff' },
-        { id: 'lore',   name: 'Lore',   letter: 'L', color: '#ff2e93', overrides: { tibialis: 'donkeykicks' } },
+        { id: 'lore',   name: 'Lore',   letter: 'L', color: '#ff2e93', overrides: WOMEN_OVERRIDES },
         { id: 'jorden', name: 'Jorden', letter: 'J', color: '#ffc83d' },
-        { id: 'dana',   name: 'Dana',   letter: 'D', color: '#38e54d' }
+        { id: 'dana',   name: 'Dana',   letter: 'D', color: '#38e54d', overrides: WOMEN_OVERRIDES }
     ];
 
     const DIFF_LABELS = { 0.8: 'LICHT', 1: 'NORMAAL', 1.25: 'ZWAAR' };
@@ -303,7 +310,7 @@
         2: 'RITME VINDEN',
         3: 'NAAR 3 RONDES',
         4: 'STERKE CORE',
-        5: 'OVERSTAP 1 BEEN',
+        5: 'UITHOUDING VERHOGEN',
         6: 'KRACHT OPBOUWEN',
         7: 'LAATSTE LOODJES',
         8: 'TOPCONDITIE'
@@ -331,7 +338,7 @@
         { id: 'leghold',     name: 'Leg Hold',                  cat: 'CORE',  type: 'time', unit: 'sec', tip: 'Onderrug plat in de mat. Komt je rug los? Houd je benen wat hoger.' }
     ];
 
-    // PROFIEL-SPECIFIEKE ALTERNATIEVE OEFENINGEN
+    // PROFIEL-SPECIFIEKE ALTERNATIEVE OEFENINGEN (DANA & LORE)
     const extraExercises = {
         donkeykicks: {
             id: 'donkeykicks',
@@ -342,19 +349,37 @@
             even: true,
             tip: 'Op handen en knieën, buik aangespannen, duw één hiel gecontroleerd omhoog richting plafond (geen holle rug).',
             split: (v) => `${v/2} LINKS + ${v/2} RECHTS`
+        },
+        sumosquats: {
+            id: 'sumosquats',
+            name: 'Sumo Squats',
+            cat: 'BENEN',
+            type: 'reps',
+            unit: 'x',
+            tip: 'Voeten breed uit elkaar met tenen ~45° naar buiten. Zak recht omlaag met trotse borst en knijp bovenin je billen samen.'
+        },
+        deadbugs: {
+            id: 'deadbugs',
+            name: 'Dead Bugs',
+            cat: 'CORE',
+            type: 'reps',
+            unit: 'x',
+            even: true,
+            tip: 'Onderrug continu plat in de mat. Strek traag en gecontroleerd tegengestelde arm en been uit, wissel links en rechts af.',
+            split: (v) => `${v/2} LINKS + ${v/2} RECHTS (AFWISSELEN)`
         }
     };
 
-    // GEBALANCEERD BEGINNERSSCHEMA (INCL. DONKEY KICKS VOOR LORE)
+    // GEBALANCEERD BEGINNERSSCHEMA
     const weeklyProgression = {
-        1: { rounds: 2, plank: 25, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 20, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 12, pushup: 6,  superman: 8,  leghold: 15 },
-        2: { rounds: 2, plank: 30, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 24, tibialis: 14, donkeykicks: 20, bicycle: 14, calfraises: 15, pushup: 8,  superman: 10, leghold: 20 },
-        3: { rounds: 3, plank: 30, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 24, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 14, pushup: 7,  superman: 9,  leghold: 18 },
-        4: { rounds: 3, plank: 35, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 30, tibialis: 15, donkeykicks: 20, bicycle: 16, calfraises: 18, pushup: 9,  superman: 11, leghold: 22 },
-        5: { rounds: 3, plank: 45, lunges: 14, legraise: 12, glutebridge: 14, sideplank: 34, tibialis: 18, donkeykicks: 22, bicycle: 18, calfraises: 12, pushup: 11, superman: 12, leghold: 26 },
-        6: { rounds: 3, plank: 50, lunges: 16, legraise: 14, glutebridge: 16, sideplank: 40, tibialis: 20, donkeykicks: 24, bicycle: 22, calfraises: 14, pushup: 13, superman: 14, leghold: 30 },
-        7: { rounds: 3, plank: 60, lunges: 20, legraise: 15, glutebridge: 20, sideplank: 44, tibialis: 22, donkeykicks: 28, bicycle: 24, calfraises: 16, pushup: 15, superman: 15, leghold: 35 },
-        8: { rounds: 3, plank: 65, lunges: 22, legraise: 16, glutebridge: 22, sideplank: 50, tibialis: 24, donkeykicks: 30, bicycle: 26, calfraises: 18, pushup: 16, superman: 16, leghold: 40 }
+        1: { rounds: 2, plank: 25, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 20, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 12, sumosquats: 12, pushup: 6,  superman: 8,  leghold: 15, deadbugs: 10 },
+        2: { rounds: 2, plank: 30, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 24, tibialis: 14, donkeykicks: 20, bicycle: 14, calfraises: 15, sumosquats: 15, pushup: 8,  superman: 10, leghold: 20, deadbugs: 12 },
+        3: { rounds: 3, plank: 30, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 24, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 14, sumosquats: 12, pushup: 7,  superman: 9,  leghold: 18, deadbugs: 10 },
+        4: { rounds: 3, plank: 35, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 30, tibialis: 15, donkeykicks: 20, bicycle: 16, calfraises: 18, sumosquats: 15, pushup: 9,  superman: 11, leghold: 22, deadbugs: 12 },
+        5: { rounds: 3, plank: 45, lunges: 14, legraise: 12, glutebridge: 14, sideplank: 34, tibialis: 18, donkeykicks: 22, bicycle: 18, calfraises: 12, sumosquats: 18, pushup: 11, superman: 12, leghold: 26, deadbugs: 14 },
+        6: { rounds: 3, plank: 50, lunges: 16, legraise: 14, glutebridge: 16, sideplank: 40, tibialis: 20, donkeykicks: 24, bicycle: 22, calfraises: 14, sumosquats: 20, pushup: 13, superman: 14, leghold: 30, deadbugs: 16 },
+        7: { rounds: 3, plank: 60, lunges: 20, legraise: 15, glutebridge: 20, sideplank: 44, tibialis: 22, donkeykicks: 28, bicycle: 24, calfraises: 16, sumosquats: 22, pushup: 15, superman: 15, leghold: 35, deadbugs: 18 },
+        8: { rounds: 3, plank: 65, lunges: 22, legraise: 16, glutebridge: 22, sideplank: 50, tibialis: 24, donkeykicks: 30, bicycle: 26, calfraises: 18, sumosquats: 24, pushup: 16, superman: 16, leghold: 40, deadbugs: 20 }
     };
 
     const TOTAL_EXERCISES_IN_PROGRAM = Object.values(weeklyProgression).reduce((sum, w) => sum + (w.rounds * 3 * exercises.length), 0);
