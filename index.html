@@ -268,14 +268,14 @@
     const SIDE_SWITCH_TIME = 5;
     const ROUND_REST = 90;
 
-    // AANGEPASTE OEFENINGEN VOOR DANA & LORE
+    // AANGEPASTE OEFENINGEN VOOR DANA & LORE (#6 Donkey Kicks, #8 Sumo Squats, #11 Dead Bugs)
     const WOMEN_OVERRIDES = {
-        tibialis: 'donkeykicks',
+        sumosquats: 'donkeykicks',
         calfraises: 'sumosquats',
         leghold: 'deadbugs'
     };
 
-    // DE 4 PROFIELEN (MET VROUWENFOTO'S & AANGEPASTE OEFENINGEN VOOR LORE & DANA)
+    // DE 4 PROFIELEN
     const PROFILE_META = [
         { id: 'joel',   name: 'Joël',   letter: 'J', color: '#00f0ff' },
         { id: 'lore',   name: 'Lore',   letter: 'L', color: '#ff2e93', overrides: WOMEN_OVERRIDES, imgSuffix: '_vrouw' },
@@ -324,13 +324,14 @@
         { name: 'Lichte squats & enkelrollen', icon: '🦵', duration: 30, tip: 'Zak rustig half door je knieën (niet te diep) en draai je enkels even soepel los.' }
     ];
 
+    // BASISSCHEMA (JOËL & JORDEN — #6 IS NU SUMO SQUATS)
     const exercises = [
         { id: 'plank',       name: 'De Plank',                  cat: 'CORE',  type: 'time', unit: 'sec', tip: 'Ellebogen recht onder schouders, buik en billen aangespannen.' },
         { id: 'lunges',      name: 'Reverse Lunges',            cat: 'BENEN', type: 'reps', unit: 'x',   even: true, tip: 'Stap rustig achteruit, voorste knie boven enkel.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS (AFWISSELEN)` },
         { id: 'legraise',    name: 'Lying Leg Raises',          cat: 'CORE',  type: 'reps', unit: 'x',   tip: 'Onderrug plat in de mat duwen. Knieën licht buigen mag in het begin.' },
         { id: 'glutebridge', name: 'Single-Leg Glute Bridges',  cat: 'BENEN', type: 'reps', unit: 'x',   even: true, tip: 'Duw op vanuit de hiel, bekken horizontaal houden.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS` },
         { id: 'sideplank',   name: 'Side Plank',                cat: 'CORE',  type: 'time', unit: 'sec', even: true, splitSwitch: true, tip: 'Heupen hoog duwen. Onderste knie op de mat mag in week 1–2.', split: (v) => `${v/2}s LINKS + 5s WISSEL + ${v/2}s RECHTS` },
-        { id: 'tibialis',    name: 'Tibialis Raises (muur)',    cat: 'BENEN', type: 'reps', unit: 'x',   tip: 'Rug tegen de muur, benen recht, trek tenen hoog op richting schenen.' },
+        { id: 'sumosquats',  name: 'Sumo Squats',               cat: 'BENEN', type: 'reps', unit: 'x',   tip: 'Voeten breed uit elkaar met tenen ~45° naar buiten. Zak recht omlaag met trotse borst en knijp bovenin je billen samen.' },
         { id: 'bicycle',     name: 'Bicycle Crunches',          cat: 'CORE',  type: 'reps', unit: 'x',   even: true, tip: 'Schouderblad draait traag naar knie, onderrug blijft op de mat.' },
         { id: 'calfraises',  name: 'Calf Raises',               cat: 'BENEN', type: 'reps', unit: 'x',   evenFromWeek: 5, tip: 'Hielen zo hoog mogelijk liften, 1-2 sec pauze bovenaan.', split: (v, w) => w >= 5 ? `${v/2} LINKS + ${v/2} RECHTS (OP 1 BEEN)` : 'OP 2 BENEN (TRAAG & GECONTROLEERD)' },
         { id: 'pushup',      name: 'Push-ups',                  cat: 'BOVEN', type: 'reps', unit: 'x',   tip: 'Romp in één rechte lijn. Op knieën of handen op een stevige tafel mag altijd.' },
@@ -338,7 +339,7 @@
         { id: 'leghold',     name: 'Leg Hold',                  cat: 'CORE',  type: 'time', unit: 'sec', tip: 'Onderrug plat in de mat. Komt je rug los? Houd je benen wat hoger.' }
     ];
 
-    // PROFIEL-SPECIFIEKE ALTERNATIEVE OEFENINGEN (DANA & LORE)
+    // EXTRA OEFENINGEN (DANA & LORE + LEGACY TIBIALIS VOOR OUDE STATISTIEKEN)
     const extraExercises = {
         donkeykicks: {
             id: 'donkeykicks',
@@ -350,14 +351,6 @@
             tip: 'Op handen en knieën, buik aangespannen, duw één hiel gecontroleerd omhoog richting plafond (geen holle rug).',
             split: (v) => `${v/2} LINKS + ${v/2} RECHTS`
         },
-        sumosquats: {
-            id: 'sumosquats',
-            name: 'Sumo Squats',
-            cat: 'BENEN',
-            type: 'reps',
-            unit: 'x',
-            tip: 'Voeten breed uit elkaar met tenen ~45° naar buiten. Zak recht omlaag met trotse borst en knijp bovenin je billen samen.'
-        },
         deadbugs: {
             id: 'deadbugs',
             name: 'Dead Bugs',
@@ -367,6 +360,14 @@
             even: true,
             tip: 'Onderrug continu plat in de mat. Strek traag en gecontroleerd tegengestelde arm en been uit, wissel links en rechts af.',
             split: (v) => `${v/2} LINKS + ${v/2} RECHTS (AFWISSELEN)`
+        },
+        tibialis: {
+            id: 'tibialis',
+            name: 'Tibialis Raises (muur)',
+            cat: 'BENEN',
+            type: 'reps',
+            unit: 'x',
+            tip: 'Rug tegen de muur, benen recht, trek tenen hoog op richting schenen.'
         }
     };
 
@@ -448,7 +449,8 @@
         const overrides = (meta && meta.overrides) ? meta.overrides : {};
         return exercises.map(ex => {
             const replacementId = overrides[ex.id];
-            return (replacementId && extraExercises[replacementId]) ? extraExercises[replacementId] : ex;
+            const replacement = replacementId ? getExerciseById(replacementId) : null;
+            return replacement || ex;
         });
     }
 
@@ -978,7 +980,7 @@
         if (isSupabaseConfigured()) refreshProfilesFromCloud();
     }
 
-    /* ================= SLIMME JPG-LADER (INCL. _VROUW VARIANT + CACHE FIX) ================= */
+    /* ================= SLIMME JPG-LADER (INCL. _VROUW & SUMOSQUATS_MAN + CACHE FIX) ================= */
     function getActiveImgSuffix() {
         const meta = PROFILE_META.find(m => m.id === state.activeProfileId);
         return (meta && meta.imgSuffix) ? meta.imgSuffix : '';
@@ -996,6 +998,13 @@
                 `img/${exId}${suffix}.jpeg`,
                 `img/${exId}${suffix}.JPG`,
                 `${exId}${suffix}.jpg`
+            );
+        } else if (exId === 'sumosquats') {
+            list.push(
+                `img/sumosquats_man.jpg`,
+                `img/sumosquats_man.jpeg`,
+                `img/sumosquats_man.JPG`,
+                `sumosquats_man.jpg`
             );
         }
         list.push(
