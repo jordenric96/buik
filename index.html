@@ -65,16 +65,6 @@
             <button class="btn-switch-user" onclick="openProfileSelect()">⇄ WISSEL</button>
         </div>
 
-        <!-- 3-DAGEN HERINNERINGSBANNER (AUTOMATISCH ZICHTBAAR BIJ >= 3 DAGEN RUST) -->
-        <div id="inactivityReminderBanner" style="display:none; margin-bottom:14px; padding:11px 14px; border-radius:14px; background:linear-gradient(135deg, rgba(255,46,147,0.22), rgba(255,200,61,0.16)); border:1.5px solid rgba(255,200,61,0.65); color:#fff;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-                <div style="font-size:0.78rem; font-weight:800; line-height:1.35;" id="inactivityReminderText">
-                    ⏰ Let op: al 3 dagen geen training gedaan!
-                </div>
-                <button type="button" onclick="showStats()" style="flex-shrink:0; background:rgba(255,200,61,0.22); border:1px solid var(--accent-gold); color:var(--accent-gold); border-radius:9px; padding:6px 10px; font-size:0.68rem; font-weight:900; letter-spacing:0.5px; cursor:pointer;">STATS</button>
-            </div>
-        </div>
-
         <div class="profile-card">
             <div class="status-row">
                 <div>
@@ -238,7 +228,7 @@
         <div id="statsContent"></div>
     </div>
 
-    <!-- RESULT / FEEDBACK MODAL (AL AUTOMATISCH OPGESLAGEN + STERREN, NOTITIE, STRETCH & AGENDA-MELDING) -->
+    <!-- RESULT / FEEDBACK MODAL (AL AUTOMATISCH OPGESLAGEN + STERREN, NOTITIE & STRETCH) -->
     <div id="resultModal" class="modal-overlay">
         <div class="modal-box" id="resultModalBox">
             <h2 class="modal-banner-title" id="modalTitle">TRAINING VOLTOOID!</h2>
@@ -265,7 +255,6 @@
             </label>
 
             <button type="button" class="modal-btn" id="startStretchAfterBtn" onclick="startStretchFromModal()" style="background:linear-gradient(90deg, #00b8ff, var(--accent-cyan)); color:#081822; margin-bottom:10px;">🧘 NOG EVEN STRETCHEN (± 5 MIN)</button>
-            <button type="button" class="modal-btn" id="reminderIcsBtn" onclick="downloadReminderICS(3)" style="background:rgba(255,200,61,0.16); border:1.5px solid var(--accent-gold); color:var(--accent-gold); margin-bottom:10px; font-size:0.84rem;">⏰ ZET GSM-MELDING OVER 3 DAGEN</button>
             <button class="modal-btn" id="saveSessionBtn" onclick="confirmResultModal()">KLAAR &amp; SLUITEN</button>
             <button type="button" class="discard-link" id="discardSessionBtn" onclick="discardCurrentSession()">Toch niet opslaan (weggooien)</button>
         </div>
@@ -299,6 +288,9 @@
     const STRETCH_PREP_TIME = 8;
     const SIDE_SWITCH_TIME = 5;
     const ROUND_REST = 90;
+
+    // STARTWEEK VAN DE APP (MAANDAG 28 DECEMBER 2026)
+    const APP_START_WEEK_DATE = new Date(2026, 11, 28, 0, 0, 0, 0);
 
     const TIMED_PHASES = [
         'warmup', 'prep', 'work', 'work_half1', 'side_switch', 'work_half2', 'round_rest',
@@ -410,147 +402,13 @@
     // BASISSCHEMA (JOËL & JORDEN — #6 SUMO SQUATS, #8 HAMMER CURLS 10 KG)
     const exercises = [
         { id: 'plank',       name: 'De Plank',                  cat: 'CORE',  type: 'time', unit: 'sec', tip: 'Ellebogen recht onder schouders, buik en billen aangespannen.' },
-        { id: 'lunges',      name: 'Reverse Lunges',            cat: 'BENEN', type: 'reps', unit: 'x',   even: true, tip: 'Stap rustig achteruit, voorste knie boven enkel.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS (AFWISSELEN)` },
+        { id: 'lunges',      name: 'Reverse Lunges',            cat: 'BENEN', type: 'reps', unit: 'x',   even: true, tip: 'Stap rustig achteruit, voorste knie boven enkel.', split: (v) => `${v/2} LINKS +${v/2} RECHTS (AFWISSELEN)` },
         { id: 'legraise',    name: 'Lying Leg Raises',          cat: 'CORE',  type: 'reps', unit: 'x',   tip: 'Onderrug plat in de mat duwen. Knieën licht buigen mag in het begin.' },
-        { id: 'glutebridge', name: 'Single-Leg Glute Bridges',  cat: 'BENEN', type: 'reps', unit: 'x',   even: true, tip: 'Duw op vanuit de hiel, bekken horizontaal houden.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS` },
-        { id: 'sideplank',   name: 'Side Plank',                cat: 'CORE',  type: 'time', unit: 'sec', even: true, splitSwitch: true, tip: 'Heupen hoog duwen. Onderste knie op de mat mag in week 1–2.', split: (v) => `${v/2}s LINKS + 5s WISSEL + ${v/2}s RECHTS` },
+        { id: 'glutebridge', name: 'Single-Leg Glute Bridges',  cat: 'BENEN', type: 'reps', unit: 'x',   even: true, tip: 'Duw op vanuit de hiel, bekken horizontaal houden.', split: (v) => `${v/2} LINKS +${v/2} RECHTS` },
+        { id: 'sideplank',   name: 'Side Plank',                cat: 'CORE',  type: 'time', unit: 'sec', even: true, splitSwitch: true, tip: 'Heupen hoog duwen. Onderste knie op de mat mag in week 1–2.', split: (v) => `${v/2}s LINKS + 5s WISSEL +${v/2}s RECHTS` },
         { id: 'sumosquats',  name: 'Sumo Squats',               cat: 'BENEN', type: 'reps', unit: 'x',   tip: 'Voeten breed uit elkaar met tenen ~45° naar buiten. Zak recht omlaag met trotse borst en knijp bovenin je billen samen.' },
         { id: 'bicycle',     name: 'Bicycle Crunches',          cat: 'CORE',  type: 'reps', unit: 'x',   even: true, tip: 'Schouderblad draait traag naar knie, onderrug blijft op de mat.' },
-        { id: 'hammercurls', name: 'Hammer Curls (10 kg)',      cat: 'BOVEN', type: 'reps', unit: 'x',   even: true, tip: 'Neutrale hamergreep (duim omhoog), elleboog stil tegen je zij. Gecontroleerd optillen en traag laten zakken zonder te zwaaien.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS (10 KG HALTER)` },
-        { id: 'pushup',      name: 'Push-ups',                  cat: 'BOVEN', type: 'reps', unit: 'x',   tip: 'Romp in één rechte lijn. Op knieën of handen op een stevige tafel mag altijd.' },
-        { id: 'superman',    name: 'Superman Pulls',            cat: 'BOVEN', type: 'reps', unit: 'x',   tip: 'Borst en benen licht van de mat, trek ellebogen naar ribben.' },
-        { id: 'leghold',     name: 'Leg Hold',                  cat: 'CORE',  type: 'time', unit: 'sec', tip: 'Onderrug plat in de mat. Komt je rug los? Houd je benen wat hoger.' }
-    ];
-
-    // EXTRA OEFENINGEN (DANA & LORE + LEGACY OEFENINGEN VOOR OUDE STATISTIEKEN)
-    const extraExercises = {
-        donkeykicks: {
-            id: 'donkeykicks',
-            name: 'Donkey Kicks',
-            cat: 'BENEN',
-            type: 'reps',
-            unit: 'x',
-            even: true,
-            tip: 'Op handen en knieën, buik aangespannen, duw één hiel gecontroleerd omhoog richting plafond (geen holle rug).',
-            split: (v) => `${v/2} LINKS + ${v/2} RECHTS`
-        },
-        deadbugs: {
-            id: 'deadbugs',
-            name: 'Dead Bugs',
-            cat: 'CORE',
-            type: 'reps',
-            unit: 'x',
-            even: true,
-            tip: 'Onderrug continu plat in de mat. Strek traag en gecontroleerd tegengestelde arm en been uit, wissel links en rechts af.',
-            split: (v) => `${v/2} LINKS + ${v/2} RECHTS (AFWISSELEN)`
-        },
-        calfraises: {
-            id: 'calfraises',
-            name: 'Calf Raises',
-            cat: 'BENEN',
-            type: 'reps',
-            unit: 'x',
-            evenFromWeek: 5,
-            tip: 'Hielen zo hoog mogelijk liften, 1-2 sec pauze bovenaan.'
-        },
-        tibialis: {
-            id: 'tibialis',
-            name: 'Tibialis Raises (muur)',
-            cat: 'BENEN',
-            type: 'reps',
-            unit: 'x',
-            tip: 'Rug tegen de muur, benen recht, trek tenen hoog op richting schenen.'
-        }
-    };
-
-    // GEBALANCEERD BEGINNERSSCHEMA
-    const weeklyProgression = {
-        1: { rounds: 2, plank: 25, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 20, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 12, hammercurls: 12, sumosquats: 12, pushup: 6,  superman: 8,  leghold: 15, deadbugs: 10 },
-        2: { rounds: 2, plank: 30, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 24, tibialis: 14, donkeykicks: 20, bicycle: 14, calfraises: 15, hammercurls: 14, sumosquats: 15, pushup: 8,  superman: 10, leghold: 20, deadbugs: 12 },
-        3: { rounds: 3, plank: 30, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 24, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 14, hammercurls: 12, sumosquats: 12, pushup: 7,  superman: 9,  leghold: 18, deadbugs: 10 },
-        4: { rounds: 3, plank: 35, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 30, tibialis: 15, donkeykicks: 20, bicycle: 16, calfraises: 18, hammercurls: 14, sumosquats: 15, pushup: 9,  superman: 11, leghold: 22, deadbugs: 12 },
-        5: { rounds: 3, plank: 45, lunges: 14, legraise: 12, glutebridge: 14, sideplank: 34, tibialis: 18, donkeykicks: 22, bicycle: 18, calfraises: 12, hammercurls: 16, sumosquats: 18, pushup: 11, superman: 12, leghold: 26, deadbugs: 14 },
-        6: { rounds: 3, plank: 50, lunges: 16, legraise: 14, glutebridge: 16, sideplank: 40, tibialis: 20, donkeykicks: 24, bicycle: 22, calfraises: 14, hammercurls: 18, sumosquats: 20, pushup: 13, superman: 14, leghold: 30, deadbugs: 16 },
-        7: { rounds: 3, plank: 60, lunges: 20, legraise: 15, glutebridge: 20, sideplank: 44, tibialis: 22, donkeykicks: 28, bicycle: 24, calfraises: 16, hammercurls: 20, sumosquats: 22, pushup: 15, superman: 15, leghold: 35, deadbugs: 18 },
-        8: { rounds: 3, plank: 65, lunges: 22, legraise: 16, glutebridge: 22, sideplank: 50, tibialis: 24, donkeykicks: 30, bicycle: 26, calfraises: 18, hammercurls: 24, sumosquats: 24, pushup: 16, superman: 16, leghold: 40, deadbugs: 20 }
-    };
-
-    const TOTAL_EXERCISES_IN_PROGRAM = Object.values(weeklyProgression).reduce((sum, w) => sum + (w.rounds * 3 * exercises.length), 0);
-
-    let profilesMap = {};
-    let cloudStatus = 'local';
-    let supabaseHasDifficultyCol = false;
-    const preloadedSrcCache = {};
-    let pendingDeleteTimers = {};
-    let modalSessionId = null;
-    let activeStatsTab = 'overview';
-
-    let state = {
-        activeProfileId: null,
-        activeSessionId: null,
-        currentWeek: 1,
-        difficulty: 1,
-        warmupEnabled: false,
-        coreOnly: false,
-        history: [],
-        totalExercisesDone: 0,
-        muted: false,
-        isActive: false,
-        isStretchMode: false,
-        stretchIndex: 0,
-        isPaused: false,
-        warmupIndex: 0,
-        round: 1,
-        totalRounds: 2,
-        exIndex: 0,
-        sessionStepsDone: 0,
-        sessionCompletedIds: [],
-        phase: 'idle',
-        phaseTotalTime: 1,
-        phaseEndTime: 0,
-        remainingMsOnPause: 0,
-        lastAnnouncedSec: -1,
-        timerInterval: null,
-        sessionElapsedBeforeResumeMs: 0,
-        sessionResumedAtMs: 0,
-        sessionDuration: 0,
-        stopConfirmTimeout: null
-    };
-
-    /* ================= HULPFUNCTIES ================= */
-    function generateSessionId() {
-        return 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
-    }
-
-    function escapeHtml(str) {
-        return String(str || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-    }
-
-    function isKettlebellOptionalProfile(profileId = state.activeProfileId) {
-        const meta = PROFILE_META.find(m => m.id === profileId);
-        return !!(meta && meta.kbOptional);
-    }
-
-    function isKettlebellExercise(exId, profileId = state.activeProfileId) {
-        return isKettlebellOptionalProfile(profileId) && (exId === 'sumosquats' || exId === 'lunges');
-    }
-
-    function getExerciseSplitText(ex, targetVal, week) {
-        if (isKettlebellOptionalProfile()) {
-            if (ex.id === 'sumosquats') return 'OPTIONEEL: MET 4 KG KETTLEBELL VOOR DE BORST';
-            if (ex.id === 'lunges') return `${targetVal/2} LINKS + ${targetVal/2} RECHTS • OPTIONEEL 4 KG KB`;
-        }
-        return ex.split ? ex.split(targetVal, week) : '';
-    }
-
-    function getExerciseTipText(ex) {
-        if (isKettlebellExercise(ex.id)) {
-            return `${ex.tip} Optioneel: indien je wil, mag je hiervoor de 4 kg kettlebell gebruiken.`;
+        { id: 'hammercurls', name: 'Hammer Curls (10 kg)',      cat: 'BOVEN', type: 'reps', unit: 'x',   even: true, tip: 'Neutrale hamergreep (duim omhoog), elleboog stil tegen je zij. Gecontroleerd optillen en traag laten zakken zonder te zwaaien.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS (10 KG HALTER)` }, { id: 'pushup',      name: 'Push-ups',                  cat: 'BOVEN', type: 'reps', unit: 'x',   tip: 'Romp in één rechte lijn. Op knieën of handen op een stevige tafel mag altijd.' }, { id: 'superman',    name: 'Superman Pulls',            cat: 'BOVEN', type: 'reps', unit: 'x',   tip: 'Borst en benen licht van de mat, trek ellebogen naar ribben.' }, { id: 'leghold',     name: 'Leg Hold',                  cat: 'CORE',  type: 'time', unit: 'sec', tip: 'Onderrug plat in de mat. Komt je rug los? Houd je benen wat hoger.' } ];  // EXTRA OEFENINGEN (DANA & LORE + LEGACY OEFENINGEN VOOR OUDE STATISTIEKEN) const extraExercises = { donkeykicks: { id: 'donkeykicks', name: 'Donkey Kicks', cat: 'BENEN', type: 'reps', unit: 'x', even: true, tip: 'Op handen en knieën, buik aangespannen, duw één hiel gecontroleerd omhoog richting plafond (geen holle rug).', split: (v) => `${v/2} LINKS + ${v/2} RECHTS` }, deadbugs: { id: 'deadbugs', name: 'Dead Bugs', cat: 'CORE', type: 'reps', unit: 'x', even: true, tip: 'Onderrug continu plat in de mat. Strek traag en gecontroleerd tegengestelde arm en been uit, wissel links en rechts af.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS (AFWISSELEN)` }, calfraises: { id: 'calfraises', name: 'Calf Raises', cat: 'BENEN', type: 'reps', unit: 'x', evenFromWeek: 5, tip: 'Hielen zo hoog mogelijk liften, 1-2 sec pauze bovenaan.' }, tibialis: { id: 'tibialis', name: 'Tibialis Raises (muur)', cat: 'BENEN', type: 'reps', unit: 'x', tip: 'Rug tegen de muur, benen recht, trek tenen hoog op richting schenen.' } };  // GEBALANCEERD BEGINNERSSCHEMA const weeklyProgression = { 1: { rounds: 2, plank: 25, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 20, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 12, hammercurls: 12, sumosquats: 12, pushup: 6,  superman: 8,  leghold: 15, deadbugs: 10 }, 2: { rounds: 2, plank: 30, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 24, tibialis: 14, donkeykicks: 20, bicycle: 14, calfraises: 15, hammercurls: 14, sumosquats: 15, pushup: 8,  superman: 10, leghold: 20, deadbugs: 12 }, 3: { rounds: 3, plank: 30, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 24, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 14, hammercurls: 12, sumosquats: 12, pushup: 7,  superman: 9,  leghold: 18, deadbugs: 10 }, 4: { rounds: 3, plank: 35, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 30, tibialis: 15, donkeykicks: 20, bicycle: 16, calfraises: 18, hammercurls: 14, sumosquats: 15, pushup: 9,  superman: 11, leghold: 22, deadbugs: 12 }, 5: { rounds: 3, plank: 45, lunges: 14, legraise: 12, glutebridge: 14, sideplank: 34, tibialis: 18, donkeykicks: 22, bicycle: 18, calfraises: 12, hammercurls: 16, sumosquats: 18, pushup: 11, superman: 12, leghold: 26, deadbugs: 14 }, 6: { rounds: 3, plank: 50, lunges: 16, legraise: 14, glutebridge: 16, sideplank: 40, tibialis: 20, donkeykicks: 24, bicycle: 22, calfraises: 14, hammercurls: 18, sumosquats: 20, pushup: 13, superman: 14, leghold: 30, deadbugs: 16 }, 7: { rounds: 3, plank: 60, lunges: 20, legraise: 15, glutebridge: 20, sideplank: 44, tibialis: 22, donkeykicks: 28, bicycle: 24, calfraises: 16, hammercurls: 20, sumosquats: 22, pushup: 15, superman: 15, leghold: 35, deadbugs: 18 }, 8: { rounds: 3, plank: 65, lunges: 22, legraise: 16, glutebridge: 22, sideplank: 50, tibialis: 24, donkeykicks: 30, bicycle: 26, calfraises: 18, hammercurls: 24, sumosquats: 24, pushup: 16, superman: 16, leghold: 40, deadbugs: 20 } };  const TOTAL_EXERCISES_IN_PROGRAM = Object.values(weeklyProgression).reduce((sum, w) => sum + (w.rounds * 3 * exercises.length), 0);  let profilesMap = {}; let cloudStatus = 'local'; let supabaseHasDifficultyCol = false; const preloadedSrcCache = {}; let pendingDeleteTimers = {}; let modalSessionId = null; let activeStatsTab = 'overview';  let state = { activeProfileId: null, activeSessionId: null, currentWeek: 1, difficulty: 1, warmupEnabled: false, coreOnly: false, history: [], totalExercisesDone: 0, muted: false, isActive: false, isStretchMode: false, stretchIndex: 0, isPaused: false, warmupIndex: 0, round: 1, totalRounds: 2, exIndex: 0, sessionStepsDone: 0, sessionCompletedIds: [], phase: 'idle', phaseTotalTime: 1, phaseEndTime: 0, remainingMsOnPause: 0, lastAnnouncedSec: -1, timerInterval: null, sessionElapsedBeforeResumeMs: 0, sessionResumedAtMs: 0, sessionDuration: 0, stopConfirmTimeout: null };  /* ================= HULPFUNCTIES ================= */ function generateSessionId() { return 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }  function escapeHtml(str) { return String(str \vert{}\vert{} '') .replace(/&/g, '&amp;') .replace(/</g, '&lt;') .replace(/>/g, '&gt;') .replace(/"/g, '&quot;') .replace(/'/g, '&#39;'); }  function isKettlebellOptionalProfile(profileId = state.activeProfileId) { const meta = PROFILE_META.find(m => m.id === profileId); return !!(meta && meta.kbOptional); }  function isKettlebellExercise(exId, profileId = state.activeProfileId) { return isKettlebellOptionalProfile(profileId) && (exId === 'sumosquats' \vert{}\vert{} exId === 'lunges'); }  function getExerciseSplitText(ex, targetVal, week) { if (isKettlebellOptionalProfile()) { if (ex.id === 'sumosquats') return 'OPTIONEEL: MET 4 KG KETTLEBELL VOOR DE BORST'; if (ex.id === 'lunges') return `${targetVal/2} LINKS + ${targetVal/2} RECHTS • OPTIONEEL 4 KG KB`; } return ex.split ? ex.split(targetVal, week) : ''; }  function getExerciseTipText(ex) { if (isKettlebellExercise(ex.id)) { return `${ex.tip} Optioneel: indien je wil, mag je hiervoor de 4 kg kettlebell gebruiken.`;
         }
         return ex.tip;
     }
@@ -621,53 +479,6 @@
         if (days === 0) return 'Vandaag';
         if (days === 1) return 'Gisteren';
         return `${days}d geleden`;
-    }
-
-    /* ================= AGENDA-MELDING (.ICS EXPORT VOOR IPHONE & ANDROID) ================= */
-    function downloadReminderICS(daysAhead = 3) {
-        const meta = PROFILE_META.find(m => m.id === state.activeProfileId);
-        const nameTxt = meta ? meta.name : 'Vice Core';
-        const target = new Date();
-        target.setDate(target.getDate() + daysAhead);
-        target.setHours(19, 0, 0, 0);
-
-        const pad = (n) => String(n).padStart(2, '0');
-        const fmtLocal = (d) =>
-            `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
-
-        const end = new Date(target.getTime() + 25 * 60000);
-        const dtStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-        const uid = `vicecore-${Date.now()}@jordenric96`;
-
-        const icsLines = [
-            'BEGIN:VCALENDAR',
-            'VERSION:2.0',
-            'PRODID:-//Vice Core//Workout Reminder//NL',
-            'BEGIN:VEVENT',
-            `UID:${uid}`,
-            `DTSTAMP:${dtStamp}`,
-            `DTSTART:${fmtLocal(target)}`,
-            `DTEND:${fmtLocal(end)}`,
-            `SUMMARY:Vice Core — Tijd voor je training (${nameTxt})`,
-            `DESCRIPTION:Let op: al ${daysAhead} dagen geen training gedaan! Open Vice Core en pak je volgende sessie mee.`,
-            'BEGIN:VALARM',
-            'ACTION:DISPLAY',
-            `DESCRIPTION:Let op, al ${daysAhead} dagen geen training gedaan!`,
-            'TRIGGER:PT0M',
-            'END:VALARM',
-            'END:VEVENT',
-            'END:VCALENDAR'
-        ];
-
-        const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `vice-core-herinnering-${daysAhead}d.ics`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
 
     /* ================= SUPABASE CLOUD SYNC + OFFLINE BESCHERMING ================= */
@@ -924,15 +735,7 @@
         if (totalSeconds < 60) return '<1m';
         const hrs = Math.floor(totalSeconds / 3600);
         const mins = Math.floor((totalSeconds % 3600) / 60);
-        return hrs > 0 ? `${hrs}u ${mins}m` : `${mins}m`;
-    }
-
-    function formatRelativeTime(isoDate) {
-        if (!isoDate) return '';
-        const diffSec = Math.max(0, Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000));
-        if (diffSec < 60) return 'zojuist';
-        const mins = Math.floor(diffSec / 60);
-        if (mins < 60) return `${mins}m geleden`;
+        return hrs > 0 ? `${hrs}u${mins}m` : `${mins}m`; }  function formatRelativeTime(isoDate) { if (!isoDate) return ''; const diffSec = Math.max(0, Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000)); if (diffSec < 60) return 'zojuist'; const mins = Math.floor(diffSec / 60); if (mins < 60) return `${mins}m geleden`;
         const hrs = Math.floor(mins / 60);
         if (hrs < 24) return `${hrs}u geleden`;
         const days = Math.floor(hrs / 24);
@@ -1423,18 +1226,6 @@
         document.getElementById('progressStars').innerHTML = html;
     }
 
-    function renderInactivityBanner() {
-        const banner = document.getElementById('inactivityReminderBanner');
-        const textEl = document.getElementById('inactivityReminderText');
-        const daysAgo = getDaysSinceLastWorkout(state.history);
-        if (daysAgo !== null && daysAgo >= 3) {
-            textEl.innerText = `⏰ Let op: al ${daysAgo} dagen geen training gedaan — tijd om weer op de mat te springen!`;
-            banner.style.display = 'block';
-        } else {
-            banner.style.display = 'none';
-        }
-    }
-
     function renderDashboard() {
         const weekData = weeklyProgression[state.currentWeek];
         const activeList = getActiveExercises();
@@ -1449,7 +1240,6 @@
         const kbNotice = document.getElementById('kbOptionalNotice');
         kbNotice.style.display = (isKettlebellOptionalProfile() && !state.coreOnly) ? 'block' : 'none';
 
-        renderInactivityBanner();
         updateDifficultyUI();
         updateOptionButtons();
 
@@ -1754,7 +1544,6 @@
         document.getElementById('sessionNoteInput').style.display = 'none';
         document.getElementById('nextWeekBox').style.display = 'none';
         document.getElementById('startStretchAfterBtn').style.display = 'none';
-        document.getElementById('reminderIcsBtn').style.display = 'block';
         document.getElementById('discardSessionBtn').style.display = 'none';
         document.getElementById('saveSessionBtn').innerText = 'TERUG NAAR DASHBOARD';
         document.getElementById('resultModal').classList.add('show');
@@ -2267,7 +2056,6 @@
         document.getElementById('ratingBox').style.display = 'block';
         document.getElementById('sessionNoteInput').style.display = 'block';
         document.getElementById('startStretchAfterBtn').style.display = 'block';
-        document.getElementById('reminderIcsBtn').style.display = 'block';
 
         const m = Math.floor(state.sessionDuration / 60);
         const s = state.sessionDuration % 60;
@@ -2469,14 +2257,16 @@
             weekCounts[wStart] = (weekCounts[wStart] || 0) + 1;
         });
 
+        const todayStartMs = getStartOfDayMs(new Date());
         const currentWeekMs = getMondayStartMs(new Date());
+        const currentMonday = new Date(currentWeekMs);
         const WEEK_MS = 7 * 86400000;
 
         let currentStreak = 0;
-        let checkMs = (weekCounts[currentWeekMs] || 0) >= 2 ? currentWeekMs : currentWeekMs - WEEK_MS;
-        while ((weekCounts[checkMs] || 0) >= 2) {
+        let checkDate = new Date(currentMonday.getFullYear(), currentMonday.getMonth(), currentMonday.getDate() - ((weekCounts[currentWeekMs] || 0) >= 2 ? 0 : 7));
+        while ((weekCounts[checkDate.getTime()] || 0) >= 2) {
             currentStreak++;
-            checkMs -= WEEK_MS;
+            checkDate = new Date(checkDate.getFullYear(), checkDate.getMonth(), checkDate.getDate() - 7);
         }
 
         const sortedWeekKeys = Object.keys(weekCounts).map(Number).sort((a, b) => a - b);
@@ -2534,17 +2324,34 @@
         });
         const liftedKg = (grandTotal.hammercurls || 0) * 10;
 
-        // Laatste 8 kalenderweken (voor staafdiagram & heatmap)
+        // 8-weken venster vanaf de startweek (28/12) vooruit — schuift na week 8 automatisch mee
+        const weeksElapsed = Math.round((currentWeekMs - APP_START_WEEK_DATE.getTime()) / WEEK_MS);
+        let firstWeekDate;
+        if (weeksElapsed < 0) {
+            firstWeekDate = currentMonday;
+        } else if (weeksElapsed < 8) {
+            firstWeekDate = APP_START_WEEK_DATE;
+        } else {
+            firstWeekDate = new Date(
+                APP_START_WEEK_DATE.getFullYear(),
+                APP_START_WEEK_DATE.getMonth(),
+                APP_START_WEEK_DATE.getDate() + (weeksElapsed - 7) * 7
+            );
+        }
+
         const weeks8 = [];
-        for (let i = 7; i >= 0; i--) {
-            const wStart = currentWeekMs - i * WEEK_MS;
-            const dStart = new Date(wStart);
-            const label = i === 0 ? 'Nu' : `${dStart.getDate()}/${dStart.getMonth() + 1}`;
+        for (let i = 0; i < 8; i++) {
+            const wDate = new Date(firstWeekDate.getFullYear(), firstWeekDate.getMonth(), firstWeekDate.getDate() + i * 7);
+            const wStart = wDate.getTime();
+            const isCurrentWeek = wStart === currentWeekMs;
+            const isFutureWeek = wStart > currentWeekMs;
+            const label = isCurrentWeek ? 'Nu' : `${wDate.getDate()}/${wDate.getMonth() + 1}`;
             let completeCount = 0;
             let totalCount = 0;
             const days = [];
             for (let dOff = 0; dOff < 7; dOff++) {
-                const dayMs = wStart + dOff * 86400000;
+                const dDate = new Date(wDate.getFullYear(), wDate.getMonth(), wDate.getDate() + dOff);
+                const dayMs = dDate.getTime();
                 const daySessions = valid.filter(h => getStartOfDayMs(new Date(h.date)) === dayMs);
                 const hasComplete = daySessions.some(h => !h.partial);
                 const hasAny = daySessions.length > 0;
@@ -2555,11 +2362,11 @@
                     count: daySessions.length,
                     hasComplete,
                     hasAny,
-                    isToday: dayMs === getStartOfDayMs(new Date()),
-                    isFuture: dayMs > getStartOfDayMs(new Date())
+                    isToday: dayMs === todayStartMs,
+                    isFuture: dayMs > todayStartMs
                 });
             }
-            weeks8.push({ wStart, label, completeCount, totalCount, days });
+            weeks8.push({ wStart, label, isCurrentWeek, isFutureWeek, completeCount, totalCount, days });
         }
 
         return {
@@ -2605,13 +2412,14 @@
             const fill = w.completeCount >= 3
                 ? '#38e54d'
                 : (w.totalCount > 0 ? '#00f0ff' : 'rgba(255,255,255,0.12)');
+            const opacity = w.totalCount > 0 ? '0.92' : (w.isFutureWeek ? '0.24' : '0.45');
             const valLabel = w.totalCount > 0
                 ? `<text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">${w.totalCount}</text>`
                 : '';
             barsSvg += `
-                <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${fill}" opacity="${w.totalCount > 0 ? '0.92' : '0.45'}" />
+                <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${fill}" opacity="${opacity}" />
                 ${valLabel}
-                <text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" fill="${idx === weeks8.length - 1 ? '#ffc83d' : '#a99bc4'}" font-size="8.5" font-weight="700">${w.label}</text>`;
+                <text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" fill="${w.isCurrentWeek ? '#ffc83d' : '#a99bc4'}" font-size="8.5" font-weight="700">${w.label}</text>`;
         });
 
         return `
@@ -2690,7 +2498,7 @@
 
             rowsHtml += `
                 <div style="display:grid; grid-template-columns:38px repeat(7, 1fr); gap:5px; align-items:center; margin-bottom:5px;">
-                    <div style="font-size:0.62rem; font-weight:800; color:var(--text-mute);">${w.label}</div>
+                    <div style="font-size:0.62rem; font-weight:800; color:${w.isCurrentWeek ? '#ffc83d' : 'var(--text-mute)'};">${w.label}</div>
                     ${cells}
                 </div>`;
         });
@@ -2773,24 +2581,6 @@
         const consistencyPct = Math.min(100, (totalCompleteSessions / 24) * 100);
 
         if (activeStatsTab === 'overview') {
-            // STATUS & 3-DAGEN MELDING BALK
-            const isOverdue = analytics.daysAgo !== null && analytics.daysAgo >= 3;
-            const statusBg = isOverdue
-                ? 'linear-gradient(135deg, rgba(255,46,147,0.22), rgba(255,200,61,0.16))'
-                : 'rgba(56,229,77,0.1)';
-            const statusBorder = isOverdue ? 'rgba(255,200,61,0.65)' : 'rgba(56,229,77,0.35)';
-            const statusMsg = analytics.daysAgo === null
-                ? 'Nog geen training gelogd — start vandaag je eerste sessie!'
-                : (isOverdue
-                    ? `⏰ Al ${analytics.daysAgo} dagen geen training gedaan!`
-                    : `✅ Goed bezig! Laatste training: ${formatDaysAgoLabel(analytics.daysAgo).toLowerCase()}.`);
-
-            const statusBarHtml = `
-                <div class="panel-card" style="background:${statusBg}; border-color:${statusBorder}; padding:13px 14px;">
-                    <div style="font-size:0.8rem; font-weight:800; color:#fff; margin-bottom:9px;">${statusMsg}</div>
-                    <button type="button" onclick="downloadReminderICS(3)" style="width:100%; padding:9px 12px; border-radius:10px; background:rgba(255,200,61,0.16); border:1px solid var(--accent-gold); color:var(--accent-gold); font-size:0.74rem; font-weight:900; letter-spacing:0.4px; cursor:pointer;">⏰ ZET GSM-HERINNERING OVER 3 DAGEN (19:00)</button>
-                </div>`;
-
             // 6 PERSOONLIJKE CIJFERTEGELS
             const durRatingVal = analytics.avgDurSec > 0 ? formatDurationShort(analytics.avgDurSec) : '—';
             const durRatingSub = analytics.avgRating ? `Gem. gevoel: ${analytics.avgRating} ★` : 'Gemiddelde sessieduur';
@@ -2807,7 +2597,7 @@
                 <div class="panel-card panel-cyan">
                     <div class="panel-header-row"><h3>JOUW CIJFERS</h3><span class="tap-hint">${state.history.length} SESSIES</span></div>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                        ${buildStatTile('LAATSTE TRAINING', formatDaysAgoLabel(analytics.daysAgo), analytics.valid.length > 0 ? formatDateShort(analytics.valid[analytics.valid.length - 1].date) : 'Start Week 1', isOverdue ? '#ffc83d' : '#38e54d')}
+                        ${buildStatTile('LAATSTE TRAINING', formatDaysAgoLabel(analytics.daysAgo), analytics.valid.length > 0 ? formatDateShort(analytics.valid[analytics.valid.length - 1].date) : 'Start Week 1', '#38e54d')}
                         ${buildStatTile('JOUW RITME', analytics.rhythmText, 'Gem. tijd tussen sessies', '#00f0ff')}
                         ${buildStatTile('WEEKREEKS (2+/WK)', `${analytics.currentStreak} wk`, `Persoonlijk record: ${analytics.bestStreak} wk`, '#ff2e93')}
                         ${buildStatTile('GEM. DUUR & GEVOEL', durRatingVal, durRatingSub, '#ffc83d')}
@@ -2816,7 +2606,7 @@
                     </div>
                 </div>`;
 
-            // 8-WEKEN HEATMAP
+            // 8-WEKEN HEATMAP (VANAF STARTWEEK 28/12)
             const heatmapCardHtml = `
                 <div class="panel-card">
                     <div class="panel-header-row"><h3 style="color:var(--accent-green);">TRAININGSKALENDER (8 WEKEN)</h3><span class="tap-hint">RITME</span></div>
@@ -2847,7 +2637,7 @@
                     ${buildSkillBar('CONSISTENTIE', consistencyPct, 'var(--accent-pink)')}
                 </div>`;
 
-            // SUBTIEL GROEPSOVERZICHT ONDERAAN (GEEN ZWARE VERGELIJKING)
+            // SUBTIEL GROEPSOVERZICHT ONDERAAN
             let rankRows = '';
             rankedUsers.forEach((item, i) => {
                 const { meta, metrics, info } = item;
@@ -2874,7 +2664,7 @@
                     ${rankRows}
                 </div>`;
 
-            container.innerHTML = statusBarHtml + tilesHtml + heatmapCardHtml + weeklyChartHtml + trendCardHtml + skillsHtml + compactGroupHtml;
+            container.innerHTML = tilesHtml + heatmapCardHtml + weeklyChartHtml + trendCardHtml + skillsHtml + compactGroupHtml;
             return;
         }
 
@@ -2893,69 +2683,4 @@
             const hDiff = normalizeDifficulty(h.difficulty);
             const diffTxt = hDiff !== 1 ? ` • ${DIFF_LABELS[hDiff]}` : '';
             const statusBadge = h.partial
-                ? `<span class="log-badge partial">Gedeeltelijk${typeof h.stepsDone === 'number' && h.totalSteps ? ' ' + h.stepsDone + '/' + h.totalSteps : ''}</span>`
-                : `<span class="log-badge done">Voltooid</span>`;
-            const coreBadge = h.coreOnly ? `<span class="log-badge core">Alleen Core</span>` : '';
-            const rating = Number(h.rating) || 0;
-            const starsRow = rating > 0
-                ? `<div class="log-stars">${'★'.repeat(rating)}<span style="opacity:0.22;">${'★'.repeat(5 - rating)}</span></div>`
-                : '';
-            const noteRow = h.note
-                ? `<div class="log-note">${escapeHtml(h.note)}</div>`
-                : '';
-
-            logCards += `
-                <div class="log-card">
-                    <div class="log-top">
-                        <div>
-                            <div class="log-main">
-                                <span>Week ${h.week} • ${formatDurationShort(h.duration)}</span>
-                                ${statusBadge}${coreBadge}
-                            </div>
-                            <div class="log-sub">${formatDateShort(h.date)} • ${h.rounds || weeklyProgression[h.week].rounds} rondes${diffTxt}</div>
-                        </div>
-                        <button class="btn-del-log" onclick="handleDeleteSession(${idx}, this)" title="Verwijder training">🗑️</button>
-                    </div>
-                    ${starsRow}
-                    ${noteRow}
-                </div>`;
-        });
-
-        const logsHtml = `
-            <div class="panel-card">
-                <div class="panel-header-row"><h3 style="color:var(--accent-pink);">TRAININGSGESCHIEDENIS</h3><span class="tap-hint">${state.history.length} SESSIES</span></div>
-                ${logCards}
-            </div>`;
-
-        const grandList = [...profileExList];
-        allExList.forEach(ex => {
-            if (grandTotal[ex.id] > 0 && !grandList.some(item => item.id === ex.id)) {
-                grandList.push(ex);
-            }
-        });
-
-        let grandRows = '';
-        grandList.forEach(ex => {
-            grandRows += `<div class="stats-detail-row"><span>${ex.name}</span><span class="stats-val-gold">${grandTotal[ex.id]} ${ex.unit}</span></div>`;
-        });
-
-        const grandHtml = `
-            <div class="panel-card">
-                <div class="panel-header-row"><h3 style="color:var(--accent-pink);">TOTAAL ALLER TIJDEN</h3></div>
-                <div class="stats-time-big">⏱️ ${formatDurationShort(totalSecondsTrained)}</div>
-                ${grandRows}
-            </div>`;
-
-        container.innerHTML = logsHtml + grandHtml + weeksHtml;
-    }
-
-    /* ================= INIT ================= */
-    function initApp() {
-        loadLocalCache();
-        renderProfileGrid();
-        refreshProfilesFromCloud();
-    }
-    initApp();
-</script>
-</body>
-</html>
+                ? `<span class="log-badge partial">Gedeeltelijk${typeof h.stepsDone === 'number' && h.totalSteps ? ' ' + h.stepsDone
