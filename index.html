@@ -119,7 +119,22 @@
                 <h3 id="circuitTitle">TRAININGSCIRCUIT (11 OEFENINGEN)</h3>
                 <span class="tap-hint">TIK VOOR KAART</span>
             </div>
+            <div id="kbOptionalNotice" style="display:none; margin-bottom:10px; padding:8px 11px; border-radius:11px; background:rgba(255,200,61,0.12); border:1.5px solid rgba(255,200,61,0.45); color:#ffe699; font-size:0.74rem; font-weight:700; line-height:1.4;">
+                🏋️‍♀️ <strong>Optioneel:</strong> indien je wil, mag je bij <strong>Sumo Squats</strong> en <strong>Reverse Lunges</strong> de <strong>4 kg kettlebell</strong> gebruiken.
+            </div>
             <div id="previewList"></div>
+        </div>
+
+        <!-- OPTIONELE COOLING-DOWN STRETCH KAART -->
+        <div class="panel-card panel-cyan" style="border-color: rgba(0, 240, 255, 0.35);">
+            <div class="panel-header-row" style="margin-bottom:8px; padding-bottom:8px;">
+                <h3>🧘 COOLING-DOWN STRETCH (6 OEF.)</h3>
+                <span class="tap-hint">± 5 MIN</span>
+            </div>
+            <div style="font-size:0.74rem; font-weight:600; color:var(--text-soft); margin-bottom:11px; line-height:1.45;">
+                Hoge &amp; diepe kuit, hamstrings, heupbuigers, schouders en Child's Pose — telkens met afbeelding en aftelling. Wordt ook na elke training aangeboden.
+            </div>
+            <button type="button" class="btn-ctrl" onclick="startStretchSession()" style="width:100%; border-color:var(--accent-cyan); color:var(--accent-cyan); background:rgba(0,240,255,0.12);">🧘 START STRETCHING ▶</button>
         </div>
 
         <div class="bottom-action-bar">
@@ -143,7 +158,7 @@
                     <div class="hud-track" style="height:11px;"><div class="hud-fill-green" id="gameXpBar"></div></div>
                 </div>
                 <div>
-                    <div class="mini-bar-label"><span>SESSIE</span><span id="gameSessionText">0/22</span></div>
+                    <div class="mini-bar-label"><span id="gameSessionLabel">SESSIE</span><span id="gameSessionText">0/22</span></div>
                     <div class="hud-track" style="height:11px;"><div class="hud-fill-cyan" id="gameSessionBar"></div></div>
                 </div>
             </div>
@@ -209,14 +224,14 @@
         <div id="statsContent"></div>
     </div>
 
-    <!-- RESULT / FEEDBACK MODAL (AL AUTOMATISCH OPGESLAGEN + STERREN & NOTITIE) -->
+    <!-- RESULT / FEEDBACK MODAL (AL AUTOMATISCH OPGESLAGEN + STERREN, NOTITIE & STRETCH-KEUZE) -->
     <div id="resultModal" class="modal-overlay">
         <div class="modal-box" id="resultModalBox">
             <h2 class="modal-banner-title" id="modalTitle">TRAINING VOLTOOID!</h2>
             <div class="modal-sub-banner" id="modalSubBanner">GOED GEDAAN!</div>
             <p class="modal-text" id="modalText"></p>
 
-            <div class="rating-box">
+            <div class="rating-box" id="ratingBox">
                 <div class="rating-prompt">HOE VOELDE JE JE NA DEZE TRAINING?</div>
                 <div class="star-picker" id="starPicker">
                     <button type="button" class="star-btn" data-val="1" onclick="setSessionRating(1)">★</button>
@@ -228,13 +243,14 @@
                 <div class="rating-label" id="ratingLabel">TIK OP EEN STER (OPTIONEEL)</div>
             </div>
 
-            <textarea id="sessionNoteInput" class="note-input" maxlength="280" placeholder="Extra opmerking... (bv. ging vlot, kuiten pittig, goede focus)"></textarea>
+            <textarea id="sessionNoteInput" class="note-input" maxlength="280" placeholder="Extra opmerking... (bv. ging vlot, armen pittig, goede focus)"></textarea>
 
             <label class="next-week-box" id="nextWeekBox">
                 <input type="checkbox" id="advanceWeekCheckbox" checked>
                 <span id="nextWeekText">Weekdoel (3/3) bereikt! Door naar Week 2</span>
             </label>
 
+            <button type="button" class="modal-btn" id="startStretchAfterBtn" onclick="startStretchFromModal()" style="background:linear-gradient(90deg, #00b8ff, var(--accent-cyan)); color:#081822; margin-bottom:10px;">🧘 NOG EVEN STRETCHEN (± 5 MIN)</button>
             <button class="modal-btn" id="saveSessionBtn" onclick="confirmResultModal()">KLAAR &amp; SLUITEN</button>
             <button type="button" class="discard-link" id="discardSessionBtn" onclick="discardCurrentSession()">Toch niet opslaan (weggooien)</button>
         </div>
@@ -265,22 +281,28 @@
 
     const LOCAL_CACHE_KEY = 'vice_core_profiles_cache_v3';
     const PREP_TIME = 15;
+    const STRETCH_PREP_TIME = 8;
     const SIDE_SWITCH_TIME = 5;
     const ROUND_REST = 90;
+
+    const TIMED_PHASES = [
+        'warmup', 'prep', 'work', 'work_half1', 'side_switch', 'work_half2', 'round_rest',
+        'stretch_prep', 'stretch_half1', 'stretch_switch', 'stretch_half2', 'stretch_hold'
+    ];
 
     // AANGEPASTE OEFENINGEN VOOR DANA & LORE (#6 Donkey Kicks, #8 Sumo Squats, #11 Dead Bugs)
     const WOMEN_OVERRIDES = {
         sumosquats: 'donkeykicks',
-        calfraises: 'sumosquats',
+        hammercurls: 'sumosquats',
         leghold: 'deadbugs'
     };
 
     // DE 4 PROFIELEN
     const PROFILE_META = [
         { id: 'joel',   name: 'Joël',   letter: 'J', color: '#00f0ff' },
-        { id: 'lore',   name: 'Lore',   letter: 'L', color: '#ff2e93', overrides: WOMEN_OVERRIDES, imgSuffix: '_vrouw' },
+        { id: 'lore',   name: 'Lore',   letter: 'L', color: '#ff2e93', overrides: WOMEN_OVERRIDES, imgSuffix: '_vrouw', kbOptional: true },
         { id: 'jorden', name: 'Jorden', letter: 'J', color: '#ffc83d' },
-        { id: 'dana',   name: 'Dana',   letter: 'D', color: '#38e54d', overrides: WOMEN_OVERRIDES, imgSuffix: '_vrouw' }
+        { id: 'dana',   name: 'Dana',   letter: 'D', color: '#38e54d', overrides: WOMEN_OVERRIDES, imgSuffix: '_vrouw', kbOptional: true }
     ];
 
     const DIFF_LABELS = { 0.8: 'LICHT', 1: 'NORMAAL', 1.25: 'ZWAAR' };
@@ -324,7 +346,53 @@
         { name: 'Lichte squats & enkelrollen', icon: '🦵', duration: 30, tip: 'Zak rustig half door je knieën (niet te diep) en draai je enkels even soepel los.' }
     ];
 
-    // BASISSCHEMA (JOËL & JORDEN — #6 IS NU SUMO SQUATS)
+    // OPTIONELE COOLING-DOWN STRETCHES (6 OEFENINGEN MET AFBEELDING & AFTELLING)
+    const STRETCH_STEPS = [
+        {
+            id: 'stretch_kuit_hoog',
+            name: 'Hoge kuitstretch (muur)',
+            duration: 30,
+            splitSwitch: true,
+            tip: 'Handen tegen de muur op schouderhoogte, achterste been volledig gestrekt en hiel stevig plat op de grond.'
+        },
+        {
+            id: 'stretch_kuit_diep',
+            name: 'Diepe kuitstretch (muur)',
+            duration: 30,
+            splitSwitch: true,
+            tip: 'Iets kortere pas tegen de muur, achterste knie bewust licht buigen terwijl de hiel plat op de grond blijft.'
+        },
+        {
+            id: 'stretch_hamstring',
+            name: 'Hamstring stretch (zittend)',
+            duration: 30,
+            splitSwitch: true,
+            tip: 'Zit op de mat met één been gestrekt, rug recht houden en rustig vanuit de heup naar voren kantelen.'
+        },
+        {
+            id: 'stretch_heup',
+            name: 'Heupbuiger stretch (knielend)',
+            duration: 30,
+            splitSwitch: true,
+            tip: 'Achterste knie op de mat, bovenlichaam rechtop, bilspier licht aanspannen en heup rustig naar voren duwen.'
+        },
+        {
+            id: 'stretch_schouder',
+            name: 'Schouderstretch (voor borst)',
+            duration: 30,
+            splitSwitch: true,
+            tip: 'Gestrekte arm recht voor je borst langs, andere arm trekt zachtjes bij de bovenarm. Houd je schouder laag.'
+        },
+        {
+            id: 'stretch_childspose',
+            name: "Child's Pose (rug & schouders)",
+            duration: 40,
+            splitSwitch: false,
+            tip: 'Billen richting hielen, voorhoofd ontspannen op de mat en armen ver naar voren strekken. Diep doorademen.'
+        }
+    ];
+
+    // BASISSCHEMA (JOËL & JORDEN — #6 SUMO SQUATS, #8 HAMMER CURLS 10 KG)
     const exercises = [
         { id: 'plank',       name: 'De Plank',                  cat: 'CORE',  type: 'time', unit: 'sec', tip: 'Ellebogen recht onder schouders, buik en billen aangespannen.' },
         { id: 'lunges',      name: 'Reverse Lunges',            cat: 'BENEN', type: 'reps', unit: 'x',   even: true, tip: 'Stap rustig achteruit, voorste knie boven enkel.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS (AFWISSELEN)` },
@@ -333,13 +401,13 @@
         { id: 'sideplank',   name: 'Side Plank',                cat: 'CORE',  type: 'time', unit: 'sec', even: true, splitSwitch: true, tip: 'Heupen hoog duwen. Onderste knie op de mat mag in week 1–2.', split: (v) => `${v/2}s LINKS + 5s WISSEL + ${v/2}s RECHTS` },
         { id: 'sumosquats',  name: 'Sumo Squats',               cat: 'BENEN', type: 'reps', unit: 'x',   tip: 'Voeten breed uit elkaar met tenen ~45° naar buiten. Zak recht omlaag met trotse borst en knijp bovenin je billen samen.' },
         { id: 'bicycle',     name: 'Bicycle Crunches',          cat: 'CORE',  type: 'reps', unit: 'x',   even: true, tip: 'Schouderblad draait traag naar knie, onderrug blijft op de mat.' },
-        { id: 'calfraises',  name: 'Calf Raises',               cat: 'BENEN', type: 'reps', unit: 'x',   evenFromWeek: 5, tip: 'Hielen zo hoog mogelijk liften, 1-2 sec pauze bovenaan.', split: (v, w) => w >= 5 ? `${v/2} LINKS + ${v/2} RECHTS (OP 1 BEEN)` : 'OP 2 BENEN (TRAAG & GECONTROLEERD)' },
+        { id: 'hammercurls', name: 'Hammer Curls (10 kg)',      cat: 'BOVEN', type: 'reps', unit: 'x',   even: true, tip: 'Neutrale hamergreep (duim omhoog), elleboog stil tegen je zij. Gecontroleerd optillen en traag laten zakken zonder te zwaaien.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS (10 KG HALTER)` },
         { id: 'pushup',      name: 'Push-ups',                  cat: 'BOVEN', type: 'reps', unit: 'x',   tip: 'Romp in één rechte lijn. Op knieën of handen op een stevige tafel mag altijd.' },
         { id: 'superman',    name: 'Superman Pulls',            cat: 'BOVEN', type: 'reps', unit: 'x',   tip: 'Borst en benen licht van de mat, trek ellebogen naar ribben.' },
         { id: 'leghold',     name: 'Leg Hold',                  cat: 'CORE',  type: 'time', unit: 'sec', tip: 'Onderrug plat in de mat. Komt je rug los? Houd je benen wat hoger.' }
     ];
 
-    // EXTRA OEFENINGEN (DANA & LORE + LEGACY TIBIALIS VOOR OUDE STATISTIEKEN)
+    // EXTRA OEFENINGEN (DANA & LORE + LEGACY OEFENINGEN VOOR OUDE STATISTIEKEN)
     const extraExercises = {
         donkeykicks: {
             id: 'donkeykicks',
@@ -361,6 +429,15 @@
             tip: 'Onderrug continu plat in de mat. Strek traag en gecontroleerd tegengestelde arm en been uit, wissel links en rechts af.',
             split: (v) => `${v/2} LINKS + ${v/2} RECHTS (AFWISSELEN)`
         },
+        calfraises: {
+            id: 'calfraises',
+            name: 'Calf Raises',
+            cat: 'BENEN',
+            type: 'reps',
+            unit: 'x',
+            evenFromWeek: 5,
+            tip: 'Hielen zo hoog mogelijk liften, 1-2 sec pauze bovenaan.'
+        },
         tibialis: {
             id: 'tibialis',
             name: 'Tibialis Raises (muur)',
@@ -373,14 +450,14 @@
 
     // GEBALANCEERD BEGINNERSSCHEMA
     const weeklyProgression = {
-        1: { rounds: 2, plank: 25, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 20, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 12, sumosquats: 12, pushup: 6,  superman: 8,  leghold: 15, deadbugs: 10 },
-        2: { rounds: 2, plank: 30, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 24, tibialis: 14, donkeykicks: 20, bicycle: 14, calfraises: 15, sumosquats: 15, pushup: 8,  superman: 10, leghold: 20, deadbugs: 12 },
-        3: { rounds: 3, plank: 30, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 24, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 14, sumosquats: 12, pushup: 7,  superman: 9,  leghold: 18, deadbugs: 10 },
-        4: { rounds: 3, plank: 35, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 30, tibialis: 15, donkeykicks: 20, bicycle: 16, calfraises: 18, sumosquats: 15, pushup: 9,  superman: 11, leghold: 22, deadbugs: 12 },
-        5: { rounds: 3, plank: 45, lunges: 14, legraise: 12, glutebridge: 14, sideplank: 34, tibialis: 18, donkeykicks: 22, bicycle: 18, calfraises: 12, sumosquats: 18, pushup: 11, superman: 12, leghold: 26, deadbugs: 14 },
-        6: { rounds: 3, plank: 50, lunges: 16, legraise: 14, glutebridge: 16, sideplank: 40, tibialis: 20, donkeykicks: 24, bicycle: 22, calfraises: 14, sumosquats: 20, pushup: 13, superman: 14, leghold: 30, deadbugs: 16 },
-        7: { rounds: 3, plank: 60, lunges: 20, legraise: 15, glutebridge: 20, sideplank: 44, tibialis: 22, donkeykicks: 28, bicycle: 24, calfraises: 16, sumosquats: 22, pushup: 15, superman: 15, leghold: 35, deadbugs: 18 },
-        8: { rounds: 3, plank: 65, lunges: 22, legraise: 16, glutebridge: 22, sideplank: 50, tibialis: 24, donkeykicks: 30, bicycle: 26, calfraises: 18, sumosquats: 24, pushup: 16, superman: 16, leghold: 40, deadbugs: 20 }
+        1: { rounds: 2, plank: 25, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 20, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 12, hammercurls: 12, sumosquats: 12, pushup: 6,  superman: 8,  leghold: 15, deadbugs: 10 },
+        2: { rounds: 2, plank: 30, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 24, tibialis: 14, donkeykicks: 20, bicycle: 14, calfraises: 15, hammercurls: 14, sumosquats: 15, pushup: 8,  superman: 10, leghold: 20, deadbugs: 12 },
+        3: { rounds: 3, plank: 30, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 24, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 14, hammercurls: 12, sumosquats: 12, pushup: 7,  superman: 9,  leghold: 18, deadbugs: 10 },
+        4: { rounds: 3, plank: 35, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 30, tibialis: 15, donkeykicks: 20, bicycle: 16, calfraises: 18, hammercurls: 14, sumosquats: 15, pushup: 9,  superman: 11, leghold: 22, deadbugs: 12 },
+        5: { rounds: 3, plank: 45, lunges: 14, legraise: 12, glutebridge: 14, sideplank: 34, tibialis: 18, donkeykicks: 22, bicycle: 18, calfraises: 12, hammercurls: 16, sumosquats: 18, pushup: 11, superman: 12, leghold: 26, deadbugs: 14 },
+        6: { rounds: 3, plank: 50, lunges: 16, legraise: 14, glutebridge: 16, sideplank: 40, tibialis: 20, donkeykicks: 24, bicycle: 22, calfraises: 14, hammercurls: 18, sumosquats: 20, pushup: 13, superman: 14, leghold: 30, deadbugs: 16 },
+        7: { rounds: 3, plank: 60, lunges: 20, legraise: 15, glutebridge: 20, sideplank: 44, tibialis: 22, donkeykicks: 28, bicycle: 24, calfraises: 16, hammercurls: 20, sumosquats: 22, pushup: 15, superman: 15, leghold: 35, deadbugs: 18 },
+        8: { rounds: 3, plank: 65, lunges: 22, legraise: 16, glutebridge: 22, sideplank: 50, tibialis: 24, donkeykicks: 30, bicycle: 26, calfraises: 18, hammercurls: 24, sumosquats: 24, pushup: 16, superman: 16, leghold: 40, deadbugs: 20 }
     };
 
     const TOTAL_EXERCISES_IN_PROGRAM = Object.values(weeklyProgression).reduce((sum, w) => sum + (w.rounds * 3 * exercises.length), 0);
@@ -403,6 +480,8 @@
         totalExercisesDone: 0,
         muted: false,
         isActive: false,
+        isStretchMode: false,
+        stretchIndex: 0,
         isPaused: false,
         warmupIndex: 0,
         round: 1,
@@ -434,6 +513,30 @@
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
+    }
+
+    function isKettlebellOptionalProfile(profileId = state.activeProfileId) {
+        const meta = PROFILE_META.find(m => m.id === profileId);
+        return !!(meta && meta.kbOptional);
+    }
+
+    function isKettlebellExercise(exId, profileId = state.activeProfileId) {
+        return isKettlebellOptionalProfile(profileId) && (exId === 'sumosquats' || exId === 'lunges');
+    }
+
+    function getExerciseSplitText(ex, targetVal, week) {
+        if (isKettlebellOptionalProfile()) {
+            if (ex.id === 'sumosquats') return 'OPTIONEEL: MET 4 KG KETTLEBELL VOOR DE BORST';
+            if (ex.id === 'lunges') return `${targetVal/2} LINKS + ${targetVal/2} RECHTS • OPTIONEEL 4 KG KB`;
+        }
+        return ex.split ? ex.split(targetVal, week) : '';
+    }
+
+    function getExerciseTipText(ex) {
+        if (isKettlebellExercise(ex.id)) {
+            return `${ex.tip} Optioneel: indien je wil, mag je hiervoor de 4 kg kettlebell gebruiken.`;
+        }
+        return ex.tip;
     }
 
     function getExerciseById(exId) {
@@ -980,7 +1083,7 @@
         if (isSupabaseConfigured()) refreshProfilesFromCloud();
     }
 
-    /* ================= SLIMME JPG-LADER (INCL. _VROUW & SUMOSQUATS_MAN + CACHE FIX) ================= */
+    /* ================= SLIMME JPG-LADER (INCL. _VROUW, SUMOSQUATS_MAN & STRETCH) ================= */
     function getActiveImgSuffix() {
         const meta = PROFILE_META.find(m => m.id === state.activeProfileId);
         return (meta && meta.imgSuffix) ? meta.imgSuffix : '';
@@ -1034,7 +1137,7 @@
         tryNext();
     }
 
-    function loadExerciseJpg(imgEl, fallbackEl, pathEl, tipEl, ex) {
+    function loadExerciseJpg(imgEl, fallbackEl, pathEl, tipEl, ex, customTitle = 'UITVOERINGSTIP') {
         const cacheKey = `${ex.id}${getActiveImgSuffix()}`;
         const candidates = getJpgCandidates(ex.id);
         let idx = 0;
@@ -1046,12 +1149,12 @@
             const iconEl = document.getElementById('playerImgIcon');
             const titleEl = document.getElementById('playerImgTitle');
             if (iconEl) iconEl.style.display = 'none';
-            if (titleEl) titleEl.innerText = 'UITVOERINGSTIP';
+            if (titleEl) titleEl.innerText = customTitle;
             if (pathEl) pathEl.style.display = 'inline-block';
         }
 
-        if (pathEl) pathEl.innerText = candidates[0];
-        if (tipEl) tipEl.innerText = ex.tip;
+        if (pathEl) pathEl.innerText = `img/${ex.id}.jpg`;
+        if (tipEl) tipEl.innerText = getExerciseTipText(ex);
 
         function showLoaded(src) {
             preloadedSrcCache[cacheKey] = src;
@@ -1168,7 +1271,7 @@
         if (document.visibilityState === 'visible') {
             requestWakeLock();
             tickWorkout();
-        } else if (state.sessionStepsDone > 0) {
+        } else if (!state.isStretchMode && state.sessionStepsDone > 0) {
             upsertCurrentSessionInHistory(false);
             saveActiveProfile();
         }
@@ -1241,6 +1344,9 @@
         document.getElementById('circuitTitle').innerText =
             state.coreOnly ? `ALLEEN CORE (${activeList.length} OEFENINGEN)` : `TRAININGSCIRCUIT (${activeList.length} OEFENINGEN)`;
 
+        const kbNotice = document.getElementById('kbOptionalNotice');
+        kbNotice.style.display = (isKettlebellOptionalProfile() && !state.coreOnly) ? 'block' : 'none';
+
         updateDifficultyUI();
         updateOptionButtons();
 
@@ -1248,7 +1354,12 @@
         list.innerHTML = '';
         activeList.forEach((ex, idx) => {
             const val = getTargetValue(state.currentWeek, ex, state.difficulty);
-            const subTag = (ex.id === 'calfraises' && state.currentWeek >= 5) ? '<span class="preview-sub-tag">1 BEEN</span>' : '';
+            let subTag = '';
+            if (isKettlebellExercise(ex.id)) {
+                subTag = '<span class="preview-sub-tag">KB 4 KG OPT.</span>';
+            } else if (ex.id === 'hammercurls') {
+                subTag = '<span class="preview-sub-tag">HALTER 10 KG</span>';
+            }
             const row = document.createElement('div');
             row.className = 'preview-item';
             row.onclick = () => openPreviewModal(ex.id);
@@ -1318,6 +1429,7 @@
 
         const activeList = getActiveExercises();
         state.isActive = true;
+        state.isStretchMode = false;
         state.isPaused = false;
         state.activeSessionId = generateSessionId();
         state.warmupIndex = 0;
@@ -1330,6 +1442,7 @@
         state.sessionResumedAtMs = Date.now();
         state.sessionDuration = 0;
 
+        document.getElementById('gameSessionLabel').innerText = 'SESSIE';
         resetEndButton();
         updatePauseButton();
         updateLevelUI();
@@ -1350,6 +1463,200 @@
         }
     }
 
+    /* ================= COOLING-DOWN STRETCH ENGINE ================= */
+    function startStretchFromModal() {
+        const record = findSessionById(modalSessionId);
+        if (record) {
+            record.note = document.getElementById('sessionNoteInput').value.trim();
+            const advanceCb = document.getElementById('advanceWeekCheckbox');
+            if (advanceCb && advanceCb.checked && !record.partial && state.currentWeek < 8) {
+                state.currentWeek++;
+            }
+            saveActiveProfile();
+        }
+        modalSessionId = null;
+        state.activeSessionId = null;
+        document.getElementById('resultModal').classList.remove('show');
+        startStretchSession();
+    }
+
+    function startStretchSession() {
+        getAudioCtx();
+        requestWakeLock();
+        clearAllTimers();
+
+        state.isActive = true;
+        state.isStretchMode = true;
+        state.stretchIndex = 0;
+        state.isPaused = false;
+        state.sessionElapsedBeforeResumeMs = 0;
+        state.sessionResumedAtMs = Date.now();
+        state.sessionDuration = 0;
+
+        document.getElementById('gameSessionLabel').innerText = 'STRETCH';
+        resetEndButton();
+        updatePauseButton();
+        updateLevelUI();
+        updateStretchBar();
+        updateSessionClockUI();
+
+        preloadExerciseJpg(STRETCH_STEPS[0].id);
+        if (STRETCH_STEPS[1]) preloadExerciseJpg(STRETCH_STEPS[1].id);
+
+        document.getElementById('dashboardScreen').classList.remove('active');
+        document.getElementById('playerScreen').classList.add('active');
+
+        state.timerInterval = setInterval(tickWorkout, 200);
+        startStretchPrep();
+    }
+
+    function updateStretchBar() {
+        const total = STRETCH_STEPS.length;
+        const pct = Math.min(100, (state.stretchIndex / total) * 100);
+        document.getElementById('gameSessionBar').style.width = `${pct}%`;
+        document.getElementById('gameSessionText').innerText = `${state.stretchIndex}/${total}`;
+    }
+
+    function preloadUpcomingStretch() {
+        if (state.stretchIndex < STRETCH_STEPS.length - 1) {
+            preloadExerciseJpg(STRETCH_STEPS[state.stretchIndex + 1].id);
+        }
+    }
+
+    function startStretchPrep() {
+        const st = STRETCH_STEPS[state.stretchIndex];
+        updateStretchBar();
+
+        document.getElementById('playerScreen').className = 'screen active state-rest';
+        document.getElementById('phaseBanner').innerText = 'KLAARMAKEN STRETCH';
+        document.getElementById('roundDisplay').innerText = `STRETCH ${state.stretchIndex + 1} / ${STRETCH_STEPS.length}`;
+        document.getElementById('exStatusLine').innerText = `STRAKS: ${st.name}`;
+        document.getElementById('timerUnit').innerText = 'SEC';
+        document.getElementById('splitNote').innerText = st.splitSwitch
+            ? `${st.duration}s LINKS + ${SIDE_SWITCH_TIME}s WISSEL + ${st.duration}s RECHTS`
+            : `${st.duration} SEC RUSTIG AANHOUDEN`;
+        document.getElementById('actionBtn').style.display = 'none';
+        const skipBtn = document.getElementById('skipBtn');
+        skipBtn.innerText = 'START STRETCH NU ▶';
+        skipBtn.style.display = 'block';
+
+        loadExerciseJpg(
+            document.getElementById('playerImg'),
+            document.getElementById('playerImgFallback'),
+            document.getElementById('playerImgPath'),
+            document.getElementById('playerImgTip'),
+            st,
+            'COOLING-DOWN STRETCH'
+        );
+        preloadUpcomingStretch();
+        startTimedPhase('stretch_prep', STRETCH_PREP_TIME);
+    }
+
+    function startStretchActive() {
+        const st = STRETCH_STEPS[state.stretchIndex];
+        document.getElementById('roundDisplay').innerText = `STRETCH ${state.stretchIndex + 1} / ${STRETCH_STEPS.length}`;
+        document.getElementById('exStatusLine').innerText = st.name;
+        document.getElementById('timerUnit').innerText = 'SEC';
+        document.getElementById('actionBtn').style.display = 'none';
+
+        loadExerciseJpg(
+            document.getElementById('playerImg'),
+            document.getElementById('playerImgFallback'),
+            document.getElementById('playerImgPath'),
+            document.getElementById('playerImgTip'),
+            st,
+            'COOLING-DOWN STRETCH'
+        );
+        preloadUpcomingStretch();
+
+        const skipBtn = document.getElementById('skipBtn');
+        document.getElementById('playerScreen').className = 'screen active state-work';
+
+        if (st.splitSwitch) {
+            document.getElementById('phaseBanner').innerText = 'STRETCH LINKS';
+            document.getElementById('splitNote').innerText = `ADEM RUSTIG DOOR • DAARNA ${SIDE_SWITCH_TIME}s WISSEL`;
+            skipBtn.innerText = 'NAAR RECHTS ⏭';
+            skipBtn.style.display = 'block';
+            startTimedPhase('stretch_half1', st.duration);
+        } else {
+            document.getElementById('phaseBanner').innerText = 'HOUD RUSTIG AAN';
+            document.getElementById('splitNote').innerText = 'ONTSPAN JE SCHOUDERS & ADEM DIEP UIT';
+            skipBtn.innerText = state.stretchIndex < STRETCH_STEPS.length - 1 ? 'VOLGENDE STRETCH ⏭' : 'AFRONDEN ✓';
+            skipBtn.style.display = 'block';
+            startTimedPhase('stretch_hold', st.duration);
+        }
+    }
+
+    function startStretchSwitch() {
+        const st = STRETCH_STEPS[state.stretchIndex];
+        document.getElementById('playerScreen').className = 'screen active state-rest';
+        document.getElementById('phaseBanner').innerText = 'WISSEL VAN KANT';
+        document.getElementById('exStatusLine').innerText = `WISSEL • ${st.name}`;
+        document.getElementById('splitNote').innerText = `STRAKS RECHTS • ${st.duration} SEC`;
+        document.getElementById('timerUnit').innerText = 'SEC';
+        document.getElementById('actionBtn').style.display = 'none';
+        const skipBtn = document.getElementById('skipBtn');
+        skipBtn.innerText = 'IK ZIT KLAAR ▶';
+        skipBtn.style.display = 'block';
+        startTimedPhase('stretch_switch', SIDE_SWITCH_TIME);
+    }
+
+    function startStretchSecondHalf() {
+        const st = STRETCH_STEPS[state.stretchIndex];
+        document.getElementById('playerScreen').className = 'screen active state-work';
+        document.getElementById('phaseBanner').innerText = 'STRETCH RECHTS';
+        document.getElementById('exStatusLine').innerText = st.name;
+        document.getElementById('splitNote').innerText = 'ADEM RUSTIG DOOR • GEEN PIJN, WEL REK';
+        document.getElementById('timerUnit').innerText = 'SEC';
+        document.getElementById('actionBtn').style.display = 'none';
+        const skipBtn = document.getElementById('skipBtn');
+        skipBtn.innerText = state.stretchIndex < STRETCH_STEPS.length - 1 ? 'VOLGENDE STRETCH ⏭' : 'AFRONDEN ✓';
+        skipBtn.style.display = 'block';
+        startTimedPhase('stretch_half2', st.duration);
+    }
+
+    function nextStretchStep() {
+        if (state.stretchIndex < STRETCH_STEPS.length - 1) {
+            state.stretchIndex++;
+            startStretchPrep();
+        } else {
+            state.stretchIndex = STRETCH_STEPS.length;
+            updateStretchBar();
+            concludeStretch(true);
+        }
+    }
+
+    function concludeStretch(isComplete) {
+        state.isActive = false;
+        state.isStretchMode = false;
+        clearAllTimers();
+        releaseWakeLock();
+        resetEndButton();
+
+        if (!isComplete) {
+            playStopSound();
+            closeResultModalToDashboard();
+            return;
+        }
+
+        playSuccessSound();
+        modalSessionId = null;
+
+        const box = document.getElementById('resultModalBox');
+        box.className = 'modal-box partial';
+        document.getElementById('modalTitle').innerText = 'COOLING-DOWN KLAAR!';
+        document.getElementById('modalSubBanner').innerText = '6 VAN 6 STRETCHES AFGEROND';
+        document.getElementById('modalText').innerText = 'Kuiten, hamstrings, heupbuigers, schouders en onderrug zijn weer lekker los. Goed voor je herstel!';
+        document.getElementById('ratingBox').style.display = 'none';
+        document.getElementById('sessionNoteInput').style.display = 'none';
+        document.getElementById('nextWeekBox').style.display = 'none';
+        document.getElementById('startStretchAfterBtn').style.display = 'none';
+        document.getElementById('discardSessionBtn').style.display = 'none';
+        document.getElementById('saveSessionBtn').innerText = 'TERUG NAAR DASHBOARD';
+        document.getElementById('resultModal').classList.add('show');
+    }
+
+    /* ================= TIMERS & STAPPEN ================= */
     function clearAllTimers() {
         if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
         if (state.stopConfirmTimeout) { clearTimeout(state.stopConfirmTimeout); state.stopConfirmTimeout = null; }
@@ -1378,6 +1685,10 @@
 
     function updatePrevButtonState() {
         const btn = document.getElementById('prevBtn');
+        if (state.isStretchMode) {
+            btn.disabled = (state.stretchIndex === 0 && state.phase === 'stretch_prep');
+            return;
+        }
         const atVeryStartWarmup = state.phase === 'warmup' && state.warmupIndex === 0;
         const atVeryStartWorkout = !state.warmupEnabled && state.round === 1 && state.exIndex === 0 && state.phase === 'prep';
         btn.disabled = atVeryStartWarmup || atVeryStartWorkout;
@@ -1428,8 +1739,7 @@
         if (!state.isActive || state.isPaused) return;
         updateSessionClockUI();
 
-        const timedPhases = ['warmup', 'prep', 'work', 'work_half1', 'side_switch', 'work_half2', 'round_rest'];
-        if (!timedPhases.includes(state.phase)) return;
+        if (!TIMED_PHASES.includes(state.phase)) return;
 
         const msLeft = Math.max(0, state.phaseEndTime - Date.now());
         const secLeft = Math.ceil(msLeft / 1000);
@@ -1437,10 +1747,12 @@
 
         if (secLeft !== state.lastAnnouncedSec) {
             state.lastAnnouncedSec = secLeft;
-            if (state.phase === 'prep' || state.phase === 'side_switch') {
+            if (state.phase === 'prep' || state.phase === 'side_switch' || state.phase === 'stretch_prep' || state.phase === 'stretch_switch') {
                 if (secLeft > 0 && secLeft <= 3) playTone(600, 0.08);
             } else if (state.phase === 'round_rest') {
                 if (secLeft > 0 && secLeft <= 5) playTone(600, 0.08);
+            } else if (state.phase === 'stretch_half1' || state.phase === 'stretch_half2' || state.phase === 'stretch_hold') {
+                if (secLeft > 0 && secLeft <= 3) playTone(740, 0.08);
             } else if (state.phase === 'warmup' || state.phase === 'work' || state.phase === 'work_half1' || state.phase === 'work_half2') {
                 if (secLeft > 0 && secLeft <= 3) playTone(880, 0.09);
             }
@@ -1472,6 +1784,20 @@
             } else if (state.phase === 'round_rest') {
                 playTone(950, 0.2, 'triangle');
                 startExercise();
+            } else if (state.phase === 'stretch_prep') {
+                playTone(880, 0.14, 'triangle');
+                startStretchActive();
+            } else if (state.phase === 'stretch_half1') {
+                playTone(988, 0.14, 'triangle', 0);
+                playTone(1175, 0.18, 'triangle', 0.14);
+                triggerSwitchAlert();
+                startStretchSwitch();
+            } else if (state.phase === 'stretch_switch') {
+                playTone(880, 0.14, 'triangle');
+                startStretchSecondHalf();
+            } else if (state.phase === 'stretch_half2' || state.phase === 'stretch_hold') {
+                playTone(1046, 0.20, 'triangle');
+                nextStretchStep();
             }
         }
     }
@@ -1480,13 +1806,14 @@
         const activeList = getActiveExercises();
         const ex = activeList[state.exIndex];
         const target = getTargetValue(state.currentWeek, ex, state.difficulty);
+        const splitText = getExerciseSplitText(ex, target, state.currentWeek);
 
         document.getElementById('playerScreen').className = 'screen active state-rest';
         document.getElementById('phaseBanner').innerText = 'KLAARMAKEN';
         document.getElementById('roundDisplay').innerText = `R${state.round}/${state.totalRounds} • ${state.exIndex + 1}/${activeList.length}`;
         document.getElementById('exStatusLine').innerText = `STRAKS: ${ex.name} (${target} ${ex.unit})`;
         document.getElementById('timerUnit').innerText = 'SEC';
-        document.getElementById('splitNote').innerText = ex.split ? ex.split(target, state.currentWeek) : 'NEEM JE POSITIE IN';
+        document.getElementById('splitNote').innerText = splitText || 'NEEM JE POSITIE IN';
         document.getElementById('actionBtn').style.display = 'none';
         const skipBtn = document.getElementById('skipBtn');
         skipBtn.innerText = 'SLA RUST OVER ⏭';
@@ -1507,6 +1834,7 @@
         const activeList = getActiveExercises();
         const ex = activeList[state.exIndex];
         const targetVal = getTargetValue(state.currentWeek, ex, state.difficulty);
+        const splitText = getExerciseSplitText(ex, targetVal, state.currentWeek);
 
         document.getElementById('roundDisplay').innerText = `R${state.round}/${state.totalRounds} • ${state.exIndex + 1}/${activeList.length}`;
         document.getElementById('exStatusLine').innerText = ex.name;
@@ -1532,7 +1860,7 @@
         } else if (ex.type === 'time') {
             document.getElementById('playerScreen').className = 'screen active state-work';
             document.getElementById('phaseBanner').innerText = 'HOU VOL!';
-            document.getElementById('splitNote').innerText = ex.split ? ex.split(targetVal, state.currentWeek) : '';
+            document.getElementById('splitNote').innerText = splitText;
             document.getElementById('timerUnit').innerText = 'SEC';
             document.getElementById('actionBtn').style.display = 'none';
             startTimedPhase('work', targetVal);
@@ -1540,7 +1868,7 @@
             state.phase = 'manual';
             document.getElementById('playerScreen').className = 'screen active state-manual';
             document.getElementById('phaseBanner').innerText = 'HERHALINGEN';
-            document.getElementById('splitNote').innerText = ex.split ? ex.split(targetVal, state.currentWeek) : '';
+            document.getElementById('splitNote').innerText = splitText;
             document.getElementById('timerDisplay').innerText = targetVal;
             document.getElementById('timerUnit').innerText = 'KEER';
             document.getElementById('timerBarFill').style.width = '100%';
@@ -1611,11 +1939,36 @@
         } else if (state.phase === 'side_switch') {
             playTone(920, 0.14, 'triangle');
             startSideSecondHalf();
+        } else if (state.phase === 'stretch_prep') {
+            playTone(820, 0.1);
+            startStretchActive();
+        } else if (state.phase === 'stretch_half1') {
+            playTone(820, 0.1);
+            startStretchSwitch();
+        } else if (state.phase === 'stretch_switch') {
+            playTone(880, 0.12, 'triangle');
+            startStretchSecondHalf();
+        } else if (state.phase === 'stretch_half2' || state.phase === 'stretch_hold') {
+            playTone(880, 0.12, 'triangle');
+            nextStretchStep();
         }
     }
 
     function goPrevStep() {
         if (!state.isActive) return;
+
+        if (state.isStretchMode) {
+            if (state.phase === 'stretch_switch' || state.phase === 'stretch_half2') {
+                startStretchActive();
+            } else if (state.stretchIndex > 0) {
+                state.stretchIndex--;
+                startStretchPrep();
+            } else {
+                startStretchPrep();
+            }
+            return;
+        }
+
         const activeList = getActiveExercises();
 
         if (state.phase === 'warmup') {
@@ -1741,17 +2094,16 @@
     /* ================= PAUZE & BEËINDIGEN ================= */
     function togglePause() {
         if (!state.isActive) return;
-        const timedPhases = ['warmup', 'prep', 'work', 'work_half1', 'side_switch', 'work_half2', 'round_rest'];
         if (!state.isPaused) {
             state.isPaused = true;
             state.sessionElapsedBeforeResumeMs += Math.max(0, Date.now() - state.sessionResumedAtMs);
-            if (timedPhases.includes(state.phase)) {
+            if (TIMED_PHASES.includes(state.phase)) {
                 state.remainingMsOnPause = Math.max(0, state.phaseEndTime - Date.now());
             }
         } else {
             state.isPaused = false;
             state.sessionResumedAtMs = Date.now();
-            if (timedPhases.includes(state.phase)) {
+            if (TIMED_PHASES.includes(state.phase)) {
                 state.phaseEndTime = Date.now() + state.remainingMsOnPause;
             }
         }
@@ -1776,6 +2128,8 @@
             btn.innerText = 'ZEKER STOPPEN?';
             if (state.stopConfirmTimeout) clearTimeout(state.stopConfirmTimeout);
             state.stopConfirmTimeout = setTimeout(resetEndButton, 4000);
+        } else if (state.isStretchMode) {
+            concludeStretch(false);
         } else {
             concludeWorkout(false);
         }
@@ -1787,10 +2141,11 @@
         btn.innerText = '■ BEËINDIG';
     }
 
-    /* ================= AFRONDEN (DIRECT OPGESLAGEN) + 5 STERREN & NOTITIE ================= */
+    /* ================= AFRONDEN (DIRECT OPGESLAGEN) + 5 STERREN, NOTITIE & STRETCH ================= */
     function concludeWorkout(isComplete) {
         state.sessionDuration = getCurrentSessionDurationSec();
         state.isActive = false;
+        state.isStretchMode = false;
         clearAllTimers();
         releaseWakeLock();
         resetEndButton();
@@ -1805,6 +2160,10 @@
         const box = document.getElementById('resultModalBox');
         box.className = isComplete ? 'modal-box' : 'modal-box partial';
 
+        document.getElementById('ratingBox').style.display = 'block';
+        document.getElementById('sessionNoteInput').style.display = 'block';
+        document.getElementById('startStretchAfterBtn').style.display = 'block';
+
         const m = Math.floor(state.sessionDuration / 60);
         const s = state.sessionDuration % 60;
         const durStr = m > 0 ? `${m}m ${s}s` : `${s}s`;
@@ -1813,8 +2172,8 @@
             document.getElementById('modalTitle').innerText = 'TRAINING VOLTOOID!';
             document.getElementById('modalSubBanner').innerText = 'AUTOMATISCH OPGESLAGEN';
             const modeTxt = state.coreOnly ? ' (Alleen Core)' : '';
-            document.getElementById('modalText').innerText = `Week ${state.currentWeek}${modeTxt} afgerond in ${durStr}. Voeg eventueel nog je gevoel en een korte notitie toe.`;
-            document.getElementById('saveSessionBtn').innerText = 'KLAAR & SLUITEN';
+            document.getElementById('modalText').innerText = `Week ${state.currentWeek}${modeTxt} afgerond in ${durStr}. Sluit direct af of pak het optionele stretch-blok mee.`;
+            document.getElementById('saveSessionBtn').innerText = 'SLA STRETCH OVER & SLUIT';
             document.getElementById('discardSessionBtn').style.display = 'none';
         } else {
             document.getElementById('modalTitle').innerText = 'TRAINING BEËINDIGD';
