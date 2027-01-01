@@ -292,21 +292,31 @@
         'stretch_prep', 'stretch_half1', 'stretch_switch', 'stretch_half2', 'stretch_hold'
     ];
 
+    // DANA: #6 Donkey Kicks, #8 Sumo Squats, #11 Dead Bugs
     const WOMEN_OVERRIDES = {
         sumosquats: 'donkeykicks',
         hammercurls: 'sumosquats',
         leghold: 'deadbugs'
     };
 
+    // LORE: #1 Bicycle Crunches, #6 Donkey Kicks, #7 Ab Wheel Rollouts, #8 Sumo Squats, #11 Dead Bugs
+    const LORE_OVERRIDES = {
+        plank: 'bicycle',
+        sumosquats: 'donkeykicks',
+        bicycle: 'abwheel',
+        hammercurls: 'sumosquats',
+        leghold: 'deadbugs'
+    };
+
+    // JORDEN: #1 Ab Wheel Rollouts, #9 Push-ups op steunen (+ #12 Overhead Tricep Extension)
     const JORDEN_OVERRIDES = {
         plank: 'abwheel',
         pushup: 'pushup_handles'
     };
 
-    // DE 4 PROFIELEN (JORDEN: #1 AB WHEEL ROLLOUTS, #9 PUSH-UPS OP STEUNEN, #12 OVERHEAD TRICEP EXTENSION)
     const PROFILE_META = [
         { id: 'joel',   name: 'Joël',   letter: 'J', color: '#00f0ff' },
-        { id: 'lore',   name: 'Lore',   letter: 'L', color: '#ff2e93', overrides: WOMEN_OVERRIDES, imgSuffix: '_vrouw', kbOptional: true },
+        { id: 'lore',   name: 'Lore',   letter: 'L', color: '#ff2e93', overrides: LORE_OVERRIDES, imgSuffix: '_vrouw', kbOptional: true },
         { id: 'jorden', name: 'Jorden', letter: 'J', color: '#ffc83d', overrides: JORDEN_OVERRIDES, extraIds: ['tricepext'] },
         { id: 'dana',   name: 'Dana',   letter: 'D', color: '#38e54d', overrides: WOMEN_OVERRIDES, imgSuffix: '_vrouw', kbOptional: true }
     ];
@@ -370,7 +380,7 @@
             cat: 'CORE',
             type: 'reps',
             unit: 'x',
-            tip: 'Op de knieën, buik en billen hard aanspannen (geen holle rug). Rol gecontroleerd uit met gestrekte armen zover je rug stabiel blijft en trek vanuit je buik terug.',
+            tip: 'Op de knieën (tip: start eventueel op 50–70 cm van een muur), buik en billen hard aanspannen (geen holle rug). Rol gecontroleerd uit met gestrekte armen zover je rug stabiel blijft en trek vanuit je buik terug.',
             split: () => 'OP KNIEËN • GEEN HOLLE RUG (AB ROLLER)'
         },
         pushup_handles: {
@@ -989,7 +999,7 @@
             if (titleEl) titleEl.innerText = customTitle;
             if (pathEl) pathEl.style.display = 'inline-block';
         }
-        if (pathEl) pathEl.innerText = `img/${ex.id}.jpg`;
+        if (pathEl) pathEl.innerText = candidates[0];
         if (tipEl) tipEl.innerText = getExerciseTipText(ex);
 
         function showLoaded(src) {
