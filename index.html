@@ -298,11 +298,16 @@
         leghold: 'deadbugs'
     };
 
-    // DE 4 PROFIELEN (JORDEN HEEFT #12 OVERHEAD TRICEP EXTENSION EXTRA)
+    const JORDEN_OVERRIDES = {
+        plank: 'abwheel',
+        pushup: 'pushup_handles'
+    };
+
+    // DE 4 PROFIELEN (JORDEN: #1 AB WHEEL ROLLOUTS, #9 PUSH-UPS OP STEUNEN, #12 OVERHEAD TRICEP EXTENSION)
     const PROFILE_META = [
         { id: 'joel',   name: 'Joël',   letter: 'J', color: '#00f0ff' },
         { id: 'lore',   name: 'Lore',   letter: 'L', color: '#ff2e93', overrides: WOMEN_OVERRIDES, imgSuffix: '_vrouw', kbOptional: true },
-        { id: 'jorden', name: 'Jorden', letter: 'J', color: '#ffc83d', extraIds: ['tricepext'] },
+        { id: 'jorden', name: 'Jorden', letter: 'J', color: '#ffc83d', overrides: JORDEN_OVERRIDES, extraIds: ['tricepext'] },
         { id: 'dana',   name: 'Dana',   letter: 'D', color: '#38e54d', overrides: WOMEN_OVERRIDES, imgSuffix: '_vrouw', kbOptional: true }
     ];
 
@@ -359,6 +364,24 @@
     ];
 
     const extraExercises = {
+        abwheel: {
+            id: 'abwheel',
+            name: 'Ab Wheel Rollouts',
+            cat: 'CORE',
+            type: 'reps',
+            unit: 'x',
+            tip: 'Op de knieën, buik en billen hard aanspannen (geen holle rug). Rol gecontroleerd uit met gestrekte armen zover je rug stabiel blijft en trek vanuit je buik terug.',
+            split: () => 'OP KNIEËN • GEEN HOLLE RUG (AB ROLLER)'
+        },
+        pushup_handles: {
+            id: 'pushup_handles',
+            name: 'Push-ups (op steunen)',
+            cat: 'BOVEN',
+            type: 'reps',
+            unit: 'x',
+            tip: 'Polsen recht en neutraal op de push-up steunen, romp in één rechte lijn. Zak iets dieper tussen de steunen met ellebogen ~45° naar achteren.',
+            split: () => 'OP PUSH-UP STEUNEN • EXTRA DIEP & POLSVRIENDELIJK'
+        },
         tricepext: {
             id: 'tricepext',
             name: 'Overhead Tricep Extension (10 kg)',
@@ -393,14 +416,14 @@
     };
 
     const weeklyProgression = {
-        1: { rounds: 2, plank: 25, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 20, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 12, hammercurls: 12, sumosquats: 12, pushup: 6,  superman: 8,  leghold: 15, deadbugs: 10, tricepext: 10 },
-        2: { rounds: 2, plank: 30, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 24, tibialis: 14, donkeykicks: 20, bicycle: 14, calfraises: 15, hammercurls: 14, sumosquats: 15, pushup: 8,  superman: 10, leghold: 20, deadbugs: 12, tricepext: 12 },
-        3: { rounds: 3, plank: 30, lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 24, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 14, hammercurls: 12, sumosquats: 12, pushup: 7,  superman: 9,  leghold: 18, deadbugs: 10, tricepext: 10 },
-        4: { rounds: 3, plank: 35, lunges: 12, legraise: 10, glutebridge: 12, sideplank: 30, tibialis: 15, donkeykicks: 20, bicycle: 16, calfraises: 18, hammercurls: 14, sumosquats: 15, pushup: 9,  superman: 11, leghold: 22, deadbugs: 12, tricepext: 12 },
-        5: { rounds: 3, plank: 45, lunges: 14, legraise: 12, glutebridge: 14, sideplank: 34, tibialis: 18, donkeykicks: 22, bicycle: 18, calfraises: 12, hammercurls: 16, sumosquats: 18, pushup: 11, superman: 12, leghold: 26, deadbugs: 14, tricepext: 14 },
-        6: { rounds: 3, plank: 50, lunges: 16, legraise: 14, glutebridge: 16, sideplank: 40, tibialis: 20, donkeykicks: 24, bicycle: 22, calfraises: 14, hammercurls: 18, sumosquats: 20, pushup: 13, superman: 14, leghold: 30, deadbugs: 16, tricepext: 15 },
-        7: { rounds: 3, plank: 60, lunges: 20, legraise: 15, glutebridge: 20, sideplank: 44, tibialis: 22, donkeykicks: 28, bicycle: 24, calfraises: 16, hammercurls: 20, sumosquats: 22, pushup: 15, superman: 15, leghold: 35, deadbugs: 18, tricepext: 16 },
-        8: { rounds: 3, plank: 65, lunges: 22, legraise: 16, glutebridge: 22, sideplank: 50, tibialis: 24, donkeykicks: 30, bicycle: 26, calfraises: 18, hammercurls: 24, sumosquats: 24, pushup: 16, superman: 16, leghold: 40, deadbugs: 20, tricepext: 18 }
+        1: { rounds: 2, plank: 25, abwheel: 6,  lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 20, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 12, hammercurls: 12, sumosquats: 12, pushup: 6,  pushup_handles: 6,  superman: 8,  leghold: 15, deadbugs: 10, tricepext: 10 },
+        2: { rounds: 2, plank: 30, abwheel: 8,  lunges: 12, legraise: 10, glutebridge: 12, sideplank: 24, tibialis: 14, donkeykicks: 20, bicycle: 14, calfraises: 15, hammercurls: 14, sumosquats: 15, pushup: 8,  pushup_handles: 8,  superman: 10, leghold: 20, deadbugs: 12, tricepext: 12 },
+        3: { rounds: 3, plank: 30, abwheel: 7,  lunges: 10, legraise: 8,  glutebridge: 10, sideplank: 24, tibialis: 12, donkeykicks: 16, bicycle: 12, calfraises: 14, hammercurls: 12, sumosquats: 12, pushup: 7,  pushup_handles: 7,  superman: 9,  leghold: 18, deadbugs: 10, tricepext: 10 },
+        4: { rounds: 3, plank: 35, abwheel: 8,  lunges: 12, legraise: 10, glutebridge: 12, sideplank: 30, tibialis: 15, donkeykicks: 20, bicycle: 16, calfraises: 18, hammercurls: 14, sumosquats: 15, pushup: 9,  pushup_handles: 9,  superman: 11, leghold: 22, deadbugs: 12, tricepext: 12 },
+        5: { rounds: 3, plank: 45, abwheel: 10, lunges: 14, legraise: 12, glutebridge: 14, sideplank: 34, tibialis: 18, donkeykicks: 22, bicycle: 18, calfraises: 12, hammercurls: 16, sumosquats: 18, pushup: 11, pushup_handles: 11, superman: 12, leghold: 26, deadbugs: 14, tricepext: 14 },
+        6: { rounds: 3, plank: 50, abwheel: 11, lunges: 16, legraise: 14, glutebridge: 16, sideplank: 40, tibialis: 20, donkeykicks: 24, bicycle: 22, calfraises: 14, hammercurls: 18, sumosquats: 20, pushup: 13, pushup_handles: 13, superman: 14, leghold: 30, deadbugs: 16, tricepext: 15 },
+        7: { rounds: 3, plank: 60, abwheel: 12, lunges: 20, legraise: 15, glutebridge: 20, sideplank: 44, tibialis: 22, donkeykicks: 28, bicycle: 24, calfraises: 16, hammercurls: 20, sumosquats: 22, pushup: 15, pushup_handles: 15, superman: 15, leghold: 35, deadbugs: 18, tricepext: 16 },
+        8: { rounds: 3, plank: 65, abwheel: 14, lunges: 22, legraise: 16, glutebridge: 22, sideplank: 50, tibialis: 24, donkeykicks: 30, bicycle: 26, calfraises: 18, hammercurls: 24, sumosquats: 24, pushup: 16, pushup_handles: 16, superman: 16, leghold: 40, deadbugs: 20, tricepext: 18 }
     };
 
     let profilesMap = {};
@@ -1115,6 +1138,8 @@
             let subTag = '';
             if (isKettlebellExercise(ex.id)) subTag = '<span class="preview-sub-tag">KB 4 KG OPT.</span>';
             else if (ex.id === 'hammercurls' || ex.id === 'tricepext') subTag = '<span class="preview-sub-tag">HALTER 10 KG</span>';
+            else if (ex.id === 'abwheel') subTag = '<span class="preview-sub-tag">AB ROLLER</span>';
+            else if (ex.id === 'pushup_handles') subTag = '<span class="preview-sub-tag">STEUNEN</span>';
 
             const row = document.createElement('div');
             row.className = 'preview-item';
