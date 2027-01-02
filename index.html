@@ -79,6 +79,19 @@
             <div class="hud-track"><div class="hud-fill-green" id="dashXpBar"></div></div>
         </div>
 
+        <!-- DAGELIJKSE STRETCH TRACKER (7 BOLLETJES MA-ZO) & KEUZE -->
+        <div class="panel-card panel-cyan" style="border-color: rgba(0, 240, 255, 0.4);">
+            <div class="panel-header-row" style="margin-bottom:10px; padding-bottom:8px;">
+                <h3>🧘 DAGELIJKSE STRETCH</h3>
+                <span class="tap-hint" id="stretchWeekCount">0 / 7 DAGEN</span>
+            </div>
+            <div id="stretchDayDots" style="display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; margin-bottom:12px;"></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <button type="button" class="btn-ctrl" onclick="startStretchSession('flex')" style="border-color:var(--accent-green); color:var(--accent-green); background:rgba(56,229,77,0.12); padding:10px 6px; font-size:0.72rem; line-height:1.25;">🦵 SOEPELE BENEN<br><span style="font-size:0.62rem; opacity:0.85;">RUSTDAG • ±7 MIN</span></button>
+                <button type="button" class="btn-ctrl" onclick="startStretchSession('cooldown')" style="border-color:var(--accent-cyan); color:var(--accent-cyan); background:rgba(0,240,255,0.12); padding:10px 6px; font-size:0.72rem; line-height:1.25;">🧘 COOLING-DOWN<br><span style="font-size:0.62rem; opacity:0.85;">NA WORKOUT • ±5 MIN</span></button>
+            </div>
+        </div>
+
         <div class="panel-card">
             <div class="week-nav">
                 <button class="btn-hud" onclick="changeWeek(-1)">◀</button>
@@ -122,17 +135,6 @@
                 🏋️‍♀️ <strong>Optioneel:</strong> indien je wil, mag je bij <strong>Sumo Squats</strong> en <strong>Reverse Lunges</strong> de <strong>4 kg kettlebell</strong> gebruiken.
             </div>
             <div id="previewList"></div>
-        </div>
-
-        <div class="panel-card panel-cyan" style="border-color: rgba(0, 240, 255, 0.35);">
-            <div class="panel-header-row" style="margin-bottom:8px; padding-bottom:8px;">
-                <h3>🧘 COOLING-DOWN STRETCH (6 OEF.)</h3>
-                <span class="tap-hint">± 5 MIN</span>
-            </div>
-            <div style="font-size:0.74rem; font-weight:600; color:var(--text-soft); margin-bottom:11px; line-height:1.45;">
-                Hoge &amp; diepe kuit, hamstrings, heupbuigers, schouders en Child's Pose — telkens met afbeelding en aftelling. Wordt ook na elke training aangeboden.
-            </div>
-            <button type="button" class="btn-ctrl" onclick="startStretchSession()" style="width:100%; border-color:var(--accent-cyan); color:var(--accent-cyan); background:rgba(0,240,255,0.12);">🧘 START STRETCHING ▶</button>
         </div>
 
         <div class="bottom-action-bar">
@@ -292,27 +294,9 @@
         'stretch_prep', 'stretch_half1', 'stretch_switch', 'stretch_half2', 'stretch_hold'
     ];
 
-    // DANA: #6 Donkey Kicks, #8 Sumo Squats, #11 Dead Bugs
-    const WOMEN_OVERRIDES = {
-        sumosquats: 'donkeykicks',
-        hammercurls: 'sumosquats',
-        leghold: 'deadbugs'
-    };
-
-    // LORE: #1 Bicycle Crunches, #6 Donkey Kicks, #7 Ab Wheel Rollouts, #8 Sumo Squats, #11 Dead Bugs
-    const LORE_OVERRIDES = {
-        plank: 'bicycle',
-        sumosquats: 'donkeykicks',
-        bicycle: 'abwheel',
-        hammercurls: 'sumosquats',
-        leghold: 'deadbugs'
-    };
-
-    // JORDEN: #1 Ab Wheel Rollouts, #9 Push-ups op steunen (+ #12 Overhead Tricep Extension)
-    const JORDEN_OVERRIDES = {
-        plank: 'abwheel',
-        pushup: 'pushup_handles'
-    };
+    const WOMEN_OVERRIDES = { sumosquats: 'donkeykicks', hammercurls: 'sumosquats', leghold: 'deadbugs' };
+    const LORE_OVERRIDES = { plank: 'bicycle', sumosquats: 'donkeykicks', bicycle: 'abwheel', hammercurls: 'sumosquats', leghold: 'deadbugs' };
+    const JORDEN_OVERRIDES = { plank: 'abwheel', pushup: 'pushup_handles' };
 
     const PROFILE_META = [
         { id: 'joel',   name: 'Joël',   letter: 'J', color: '#00f0ff' },
@@ -324,12 +308,8 @@
     const DIFF_LABELS = { 0.8: 'LICHT', 1: 'NORMAAL', 1.25: 'ZWAAR' };
 
     const RATING_LABELS = {
-        0: 'TIK OP EEN STER (OPTIONEEL)',
-        1: '1/5 • HEEL ZWAAR',
-        2: '2/5 • PITTIG',
-        3: '3/5 • GOED GEVOEL',
-        4: '4/5 • STERK GETRAIND',
-        5: '5/5 • TOPVORM!'
+        0: 'TIK OP EEN STER (OPTIONEEL)', 1: '1/5 • HEEL ZWAAR', 2: '2/5 • PITTIG',
+        3: '3/5 • GOED GEVOEL', 4: '4/5 • STERK GETRAIND', 5: '5/5 • TOPVORM!'
     };
 
     const RANKS = [
@@ -350,6 +330,7 @@
         { name: 'Lichte squats & enkelrollen', icon: '🦵', duration: 30, tip: 'Zak rustig half door je knieën (niet te diep) en draai je enkels even soepel los.' }
     ];
 
+    // COOLING-DOWN STRETCHES (NA WORKOUT — ± 5 MIN)
     const STRETCH_STEPS = [
         { id: 'stretch_kuit_hoog',  name: 'Hoge kuitstretch (muur)',       duration: 30, splitSwitch: true,  tip: 'Handen tegen de muur op schouderhoogte, achterste been volledig gestrekt en hiel stevig plat op de grond.' },
         { id: 'stretch_kuit_diep',  name: 'Diepe kuitstretch (muur)',      duration: 30, splitSwitch: true,  tip: 'Iets kortere pas tegen de muur, achterste knie bewust licht buigen terwijl de hiel plat op de grond blijft.' },
@@ -357,6 +338,16 @@
         { id: 'stretch_heup',       name: 'Heupbuiger stretch (knielend)', duration: 30, splitSwitch: true,  tip: 'Achterste knie op de mat, bovenlichaam rechtop, bilspier licht aanspannen en heup rustig naar voren duwen.' },
         { id: 'stretch_schouder',   name: 'Schouderstretch (voor borst)',  duration: 30, splitSwitch: true,  tip: 'Gestrekte arm recht voor je borst langs, andere arm trekt zachtjes bij de bovenarm. Houd je schouder laag.' },
         { id: 'stretch_childspose', name: "Child's Pose (rug & schouders)", duration: 40, splitSwitch: false, tip: 'Billen richting hielen, voorhoofd ontspannen op de mat en armen ver naar voren strekken. Diep doorademen.' }
+    ];
+
+    // RUSTDAG ROUTINE: SOEPELE BENEN & GROND RAKEN (± 7 MIN)
+    const FLEX_STRETCH_STEPS = [
+        { id: 'flex_kuit_enkel',      name: 'Kuit- & Enkelmobiliteit (muur)',      duration: 30, splitSwitch: true,  tip: 'Voet dicht bij de muur, hiel blijft stevig plat op de grond. Duw je knie rustig richting de muur (lichte, aangename rek — niet forceren bij gevoelige kuit).' },
+        { id: 'flex_figure4',         name: 'Liggende Bil-stretch (Figure-4)',     duration: 35, splitSwitch: true,  tip: 'Lig op je rug, leg je enkel over je andere knie en trek je bovenbeen rustig naar je borst. Ontspant diepe bilspieren en de zone onder je bil.' },
+        { id: 'flex_hamstring_liggend', name: 'Liggende Hamstring (handdoek)',     duration: 35, splitSwitch: true,  tip: 'Lig op je rug met een handdoek of riem rond je voet. Houd je knie licht gebogen en trek zachtjes naar je toe tot milde rek in het midden van je hamstring (geen pijn onder de bil).' },
+        { id: 'flex_rockbacks',       name: 'Heup → Hamstring Rockbacks',          duration: 35, splitSwitch: true,  tip: 'Knielend op de mat: duw eerst 3 sec je heup rustig naar voren, schuif daarna je billen naar achter en strek je voorste been met tenen omhoog. Blijf traag afwisselen.' },
+        { id: 'flex_elephant',        name: 'Elephant Walks (richting grond)',     duration: 45, splitSwitch: false, tip: 'Zet je handen op een stoel, krukje of je schenen met licht gebogen knieën. Strek om de beurt één been rustig uit terwijl de andere knie buigt — top voor hamstrings, knieholtes en kuiten.' },
+        { id: 'flex_ragdoll',         name: 'Ontspannen Vooroverbuiging (Ragdoll)', duration: 40, splitSwitch: false, tip: 'Sta rechtop, buig je knieën bewust zodat je buik richting je bovenbenen zakt, en laat hoofd en armen zwaar hangen. Adem diep uit en strek elke week een millimeter verder.' }
     ];
 
     const exercises = [
@@ -374,55 +365,13 @@
     ];
 
     const extraExercises = {
-        abwheel: {
-            id: 'abwheel',
-            name: 'Ab Wheel Rollouts',
-            cat: 'CORE',
-            type: 'reps',
-            unit: 'x',
-            tip: 'Op de knieën (tip: start eventueel op 50–70 cm van een muur), buik en billen hard aanspannen (geen holle rug). Rol gecontroleerd uit met gestrekte armen zover je rug stabiel blijft en trek vanuit je buik terug.',
-            split: () => 'OP KNIEËN • GEEN HOLLE RUG (AB ROLLER)'
-        },
-        pushup_handles: {
-            id: 'pushup_handles',
-            name: 'Push-ups (op steunen)',
-            cat: 'BOVEN',
-            type: 'reps',
-            unit: 'x',
-            tip: 'Polsen recht en neutraal op de push-up steunen, romp in één rechte lijn. Zak iets dieper tussen de steunen met ellebogen ~45° naar achteren.',
-            split: () => 'OP PUSH-UP STEUNEN • EXTRA DIEP & POLSVRIENDELIJK'
-        },
-        tricepext: {
-            id: 'tricepext',
-            name: 'Overhead Tricep Extension (10 kg)',
-            cat: 'BOVEN',
-            type: 'reps',
-            unit: 'x',
-            tip: 'Houd de 10 kg halter met beide handen achter je hoofd, ellebogen smal en stil naast je hoofd. Buik en billen aanspannen (geen holle rug) en gecontroleerd omhoog uitstrekken.',
-            split: () => 'MET 2 HANDEN • ELLEBOGEN SMAL (10 KG HALTER)'
-        },
-        donkeykicks: {
-            id: 'donkeykicks',
-            name: 'Donkey Kicks',
-            cat: 'BENEN',
-            type: 'reps',
-            unit: 'x',
-            even: true,
-            tip: 'Op handen en knieën, buik aangespannen, duw één hiel gecontroleerd omhoog richting plafond (geen holle rug).',
-            split: (v) => `${v/2} LINKS + ${v/2} RECHTS`
-        },
-        deadbugs: {
-            id: 'deadbugs',
-            name: 'Dead Bugs',
-            cat: 'CORE',
-            type: 'reps',
-            unit: 'x',
-            even: true,
-            tip: 'Onderrug continu plat in de mat. Strek traag en gecontroleerd tegengestelde arm en been uit, wissel links en rechts af.',
-            split: (v) => `${v/2} LINKS + ${v/2} RECHTS (AFWISSELEN)`
-        },
-        calfraises: { id: 'calfraises', name: 'Calf Raises', cat: 'BENEN', type: 'reps', unit: 'x', evenFromWeek: 5, tip: 'Hielen zo hoog mogelijk liften, 1-2 sec pauze bovenaan.' },
-        tibialis:   { id: 'tibialis',   name: 'Tibialis Raises (muur)', cat: 'BENEN', type: 'reps', unit: 'x', tip: 'Rug tegen de muur, benen recht, trek tenen hoog op richting schenen.' }
+        abwheel:        { id: 'abwheel',        name: 'Ab Wheel Rollouts',                cat: 'CORE',  type: 'reps', unit: 'x', tip: 'Op de knieën (tip: start eventueel op 50–70 cm van een muur), buik en billen hard aanspannen (geen holle rug). Rol gecontroleerd uit en trek vanuit je buik terug.', split: () => 'OP KNIEËN • GEEN HOLLE RUG (AB ROLLER)' },
+        pushup_handles: { id: 'pushup_handles', name: 'Push-ups (op steunen)',            cat: 'BOVEN', type: 'reps', unit: 'x', tip: 'Polsen recht en neutraal op de push-up steunen, romp in één rechte lijn. Zak iets dieper tussen de steunen met ellebogen ~45° naar achteren.', split: () => 'OP PUSH-UP STEUNEN • EXTRA DIEP & POLSVRIENDELIJK' },
+        tricepext:      { id: 'tricepext',      name: 'Overhead Tricep Extension (10 kg)', cat: 'BOVEN', type: 'reps', unit: 'x', tip: 'Houd de 10 kg halter met beide handen achter je hoofd, ellebogen smal en stil naast je hoofd. Buik en billen aanspannen (geen holle rug) en gecontroleerd omhoog uitstrekken.', split: () => 'MET 2 HANDEN • ELLEBOGEN SMAL (10 KG HALTER)' },
+        donkeykicks:    { id: 'donkeykicks',    name: 'Donkey Kicks',                     cat: 'BENEN', type: 'reps', unit: 'x', even: true, tip: 'Op handen en knieën, buik aangespannen, duw één hiel gecontroleerd omhoog richting plafond (geen holle rug).', split: (v) => `${v/2} LINKS + ${v/2} RECHTS` },
+        deadbugs:       { id: 'deadbugs',       name: 'Dead Bugs',                        cat: 'CORE',  type: 'reps', unit: 'x', even: true, tip: 'Onderrug continu plat in de mat. Strek traag en gecontroleerd tegengestelde arm en been uit, wissel links en rechts af.', split: (v) => `${v/2} LINKS + ${v/2} RECHTS (AFWISSELEN)` },
+        calfraises:     { id: 'calfraises',     name: 'Calf Raises',                      cat: 'BENEN', type: 'reps', unit: 'x', evenFromWeek: 5, tip: 'Hielen zo hoog mogelijk liften, 1-2 sec pauze bovenaan.' },
+        tibialis:       { id: 'tibialis',       name: 'Tibialis Raises (muur)',           cat: 'BENEN', type: 'reps', unit: 'x', tip: 'Rug tegen de muur, benen recht, trek tenen hoog op richting schenen.' }
     };
 
     const weeklyProgression = {
@@ -447,20 +396,27 @@
     let state = {
         activeProfileId: null, activeSessionId: null, currentWeek: 1, difficulty: 1,
         warmupEnabled: false, coreOnly: false, history: [], totalExercisesDone: 0, muted: false,
-        isActive: false, isStretchMode: false, stretchIndex: 0, isPaused: false, warmupIndex: 0,
-        round: 1, totalRounds: 2, exIndex: 0, sessionStepsDone: 0, sessionCompletedIds: [],
-        phase: 'idle', phaseTotalTime: 1, phaseEndTime: 0, remainingMsOnPause: 0,
-        lastAnnouncedSec: -1, timerInterval: null, sessionElapsedBeforeResumeMs: 0,
-        sessionResumedAtMs: 0, sessionDuration: 0, stopConfirmTimeout: null
+        isActive: false, isStretchMode: false, stretchRoutineType: 'cooldown', stretchIndex: 0,
+        isPaused: false, warmupIndex: 0, round: 1, totalRounds: 2, exIndex: 0,
+        sessionStepsDone: 0, sessionCompletedIds: [], phase: 'idle', phaseTotalTime: 1,
+        phaseEndTime: 0, remainingMsOnPause: 0, lastAnnouncedSec: -1, timerInterval: null,
+        sessionElapsedBeforeResumeMs: 0, sessionResumedAtMs: 0, sessionDuration: 0, stopConfirmTimeout: null
     };
 
     /* ================= HULPFUNCTIES ================= */
-    function generateSessionId() {
-        return 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    function generateSessionId() { return 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
+    function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+
+    function getWorkoutHistory(hist = state.history) {
+        return (Array.isArray(hist) ? hist : []).filter(h => h && h.type !== 'stretch');
     }
 
-    function escapeHtml(str) {
-        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    function getStretchHistory(hist = state.history) {
+        return (Array.isArray(hist) ? hist : []).filter(h => h && h.type === 'stretch');
+    }
+
+    function getActiveStretchSteps() {
+        return state.stretchRoutineType === 'flex' ? FLEX_STRETCH_STEPS : STRETCH_STEPS;
     }
 
     function isKettlebellOptionalProfile(profileId = state.activeProfileId) {
@@ -481,27 +437,19 @@
     }
 
     function getExerciseTipText(ex) {
-        if (isKettlebellExercise(ex.id)) {
-            return `${ex.tip} Optioneel: indien je wil, mag je hiervoor de 4 kg kettlebell gebruiken.`;
-        }
+        if (isKettlebellExercise(ex.id)) return `${ex.tip} Optioneel: indien je wil, mag je hiervoor de 4 kg kettlebell gebruiken.`;
         return ex.tip;
     }
 
-    function getExerciseById(exId) {
-        return exercises.find(e => e.id === exId) || extraExercises[exId] || null;
-    }
-
-    function getAllExercises() {
-        return [...exercises, ...Object.values(extraExercises)];
-    }
+    function getExerciseById(exId) { return exercises.find(e => e.id === exId) || extraExercises[exId] || null; }
+    function getAllExercises() { return [...exercises, ...Object.values(extraExercises)]; }
 
     function getProfileExercises(profileId = state.activeProfileId) {
         const meta = PROFILE_META.find(m => m.id === profileId);
         const overrides = (meta && meta.overrides) ? meta.overrides : {};
         const list = exercises.map(ex => {
-            const replacementId = overrides[ex.id];
-            const replacement = replacementId ? getExerciseById(replacementId) : null;
-            return replacement || ex;
+            const rep = overrides[ex.id] ? getExerciseById(overrides[ex.id]) : null;
+            return rep || ex;
         });
         if (meta && Array.isArray(meta.extraIds)) {
             meta.extraIds.forEach(id => {
@@ -522,23 +470,17 @@
         return coreOnly ? list.filter(ex => ex.cat === 'CORE') : list;
     }
 
-    function normalizeDifficulty(val) {
-        const num = Number(val);
-        return (num === 0.8 || num === 1 || num === 1.25) ? num : 1;
-    }
+    function normalizeDifficulty(val) { const num = Number(val); return (num === 0.8 || num === 1 || num === 1.25) ? num : 1; }
 
     function getTargetValue(week, ex, difficulty = state.difficulty) {
         const base = weeklyProgression[week][ex.id];
         const raw = base * normalizeDifficulty(difficulty);
         const mustBeEven = ex.even || (ex.evenFromWeek && week >= ex.evenFromWeek);
         const minVal = ex.type === 'time' ? 10 : 4;
-        if (mustBeEven) return Math.max(minVal, Math.round(raw / 2) * 2);
-        return Math.max(minVal, Math.round(raw));
+        return mustBeEven ? Math.max(minVal, Math.round(raw / 2) * 2) : Math.max(minVal, Math.round(raw));
     }
 
-    function getStartOfDayMs(dateObj) {
-        return new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()).getTime();
-    }
+    function getStartOfDayMs(dateObj) { return new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()).getTime(); }
 
     function getMondayStartMs(dateObj) {
         const day = dateObj.getDay();
@@ -547,7 +489,7 @@
     }
 
     function getDaysSinceLastWorkout(history = state.history) {
-        const valid = (Array.isArray(history) ? history : []).filter(h => h && h.date && !isNaN(new Date(h.date).getTime()));
+        const valid = getWorkoutHistory(history).filter(h => h.date && !isNaN(new Date(h.date).getTime()));
         if (valid.length === 0) return null;
         let maxTs = 0;
         valid.forEach(h => { const ts = new Date(h.date).getTime(); if (ts > maxTs) maxTs = ts; });
@@ -581,9 +523,7 @@
             if (raw) {
                 const parsed = JSON.parse(raw);
                 PROFILE_META.forEach(m => {
-                    if (parsed[m.id]) {
-                        profilesMap[m.id] = { ...createDefaultProfile(m), ...parsed[m.id], name: m.name, difficulty: normalizeDifficulty(parsed[m.id].difficulty) };
-                    }
+                    if (parsed[m.id]) profilesMap[m.id] = { ...createDefaultProfile(m), ...parsed[m.id], name: m.name, difficulty: normalizeDifficulty(parsed[m.id].difficulty) };
                 });
             }
         } catch (e) {}
@@ -596,20 +536,14 @@
         const badge = document.getElementById('syncStatusBadge');
         const dashStatus = document.getElementById('dashCloudStatus');
         if (status === 'synced') {
-            badge.className = 'sync-badge';
-            badge.innerText = customText || '☁️ CLOUD VERBONDEN';
-            dashStatus.style.color = 'var(--accent-cyan)';
-            dashStatus.innerText = '☁️ CLOUD SYNC ACTIEF';
+            badge.className = 'sync-badge'; badge.innerText = customText || '☁️ CLOUD VERBONDEN';
+            dashStatus.style.color = 'var(--accent-cyan)'; dashStatus.innerText = '☁️ CLOUD SYNC ACTIEF';
         } else if (status === 'local') {
-            badge.className = 'sync-badge local';
-            badge.innerText = customText || '💾 LOKALE MODUS';
-            dashStatus.style.color = 'var(--accent-gold)';
-            dashStatus.innerText = '💾 LOKALE MODUS';
+            badge.className = 'sync-badge local'; badge.innerText = customText || '💾 LOKALE MODUS';
+            dashStatus.style.color = 'var(--accent-gold)'; dashStatus.innerText = '💾 LOKALE MODUS';
         } else {
-            badge.className = 'sync-badge error';
-            badge.innerText = customText || '⚠️ OFFLINE — LOKALE CACHE';
-            dashStatus.style.color = '#ff8b95';
-            dashStatus.innerText = '⚠️ OFFLINE CACHE';
+            badge.className = 'sync-badge error'; badge.innerText = customText || '⚠️ OFFLINE — LOKALE CACHE';
+            dashStatus.style.color = '#ff8b95'; dashStatus.innerText = '⚠️ OFFLINE CACHE';
         }
     }
 
@@ -632,13 +566,9 @@
                 body: JSON.stringify(buildCloudPayload(profile))
             });
             if (!res.ok) throw new Error('HTTP ' + res.status);
-            profile.pendingSync = false;
-            writeLocalCache();
-            return true;
+            profile.pendingSync = false; writeLocalCache(); return true;
         } catch (err) {
-            profile.pendingSync = true;
-            writeLocalCache();
-            return false;
+            profile.pendingSync = true; writeLocalCache(); return false;
         }
     }
 
@@ -657,24 +587,18 @@
                 const local = profilesMap[row.id];
                 const localTs = local.updated_at ? new Date(local.updated_at).getTime() : 0;
                 const cloudTs = row.updated_at ? new Date(row.updated_at).getTime() : 0;
-                if (local.pendingSync && localTs > cloudTs) {
-                    toPushUp.push(local);
-                } else {
-                    profilesMap[row.id] = {
-                        id: row.id, name: local.name, current_week: row.current_week || 1,
-                        difficulty: supabaseHasDifficultyCol ? normalizeDifficulty(row.difficulty) : normalizeDifficulty(local.difficulty),
-                        total_exercises_done: row.total_exercises_done || 0,
-                        history: Array.isArray(row.history) ? row.history : [],
-                        muted: !!row.muted, updated_at: row.updated_at || null, pendingSync: false
-                    };
-                }
+                if (local.pendingSync && localTs > cloudTs) toPushUp.push(local);
+                else profilesMap[row.id] = {
+                    id: row.id, name: local.name, current_week: row.current_week || 1,
+                    difficulty: supabaseHasDifficultyCol ? normalizeDifficulty(row.difficulty) : normalizeDifficulty(local.difficulty),
+                    total_exercises_done: row.total_exercises_done || 0,
+                    history: Array.isArray(row.history) ? row.history : [],
+                    muted: !!row.muted, updated_at: row.updated_at || null, pendingSync: false
+                };
             });
             for (const pendingProfile of toPushUp) await pushProfileRecordToCloud(pendingProfile);
-            writeLocalCache();
-            updateSyncIndicators('synced');
-        } catch (err) {
-            updateSyncIndicators('error');
-        }
+            writeLocalCache(); updateSyncIndicators('synced');
+        } catch (err) { updateSyncIndicators('error'); }
         renderProfileGrid();
         if (state.activeProfileId && !state.isActive && !modalSessionId) syncActiveStateFromMap();
     }
@@ -703,9 +627,7 @@
         state.history = Array.isArray(p.history) ? p.history : [];
         state.totalExercisesDone = p.total_exercises_done || 0;
         state.muted = !!p.muted;
-        updateMuteButtons();
-        updateLevelUI();
-        renderDashboard();
+        updateMuteButtons(); updateLevelUI(); renderDashboard();
     }
 
     /* ================= LIVE SESSIE-OPSLAG ================= */
@@ -769,7 +691,7 @@
     }
 
     function getProfileMetrics(p) {
-        const history = Array.isArray(p.history) ? p.history : [];
+        const history = getWorkoutHistory(p.history);
         const weekStart = getStartOfCurrentWeekMs();
         let thisWeekCompleteCount = 0, thisWeekSeconds = 0, totalSeconds = 0, totalCompleteSessions = 0;
         history.forEach(h => {
@@ -818,8 +740,8 @@
         const events = [];
         PROFILE_META.forEach(meta => {
             const p = profilesMap[meta.id];
-            if (!p || !Array.isArray(p.history)) return;
-            p.history.forEach(h => {
+            if (!p) return;
+            getWorkoutHistory(p.history).forEach(h => {
                 if (!h.date) return;
                 events.push({
                     name: meta.name, color: meta.color, week: h.week || 1,
@@ -837,14 +759,7 @@
             const verb = ev.partial ? 'trainde' : 'voltooide';
             const coreTxt = ev.coreOnly ? ' • Core' : '';
             const starsHtml = ev.rating > 0 ? `<span class="feed-stars">${'★'.repeat(ev.rating)}</span>` : '';
-            return `
-                <div class="feed-item">
-                    <div class="feed-text">
-                        <span style="color:${ev.color}; font-weight:900;">${ev.name}</span>
-                        ${verb} Week ${ev.week} (${formatDurationShort(ev.duration)})${coreTxt}${starsHtml}
-                    </div>
-                    <div class="feed-time">${formatRelativeTime(ev.date)}</div>
-                </div>`;
+            return `<div class="feed-item"><div class="feed-text"><span style="color:${ev.color}; font-weight:900;">${ev.name}</span> ${verb} Week ${ev.week} (${formatDurationShort(ev.duration)})${coreTxt}${starsHtml}</div><div class="feed-time">${formatRelativeTime(ev.date)}</div></div>`;
         }).join('');
         card.style.display = 'block';
     }
@@ -893,24 +808,15 @@
             card.onclick = () => selectProfile(meta.id);
             card.innerHTML = `
                 <div>
-                    <div class="char-top-badges">
-                        <span class="char-pos-badge">${isLeader ? '👑 #1' : '#' + (idx + 1)}</span>
-                        <span class="char-lvl-badge">LVL ${info.level} • W${p.current_week || 1}</span>
-                    </div>
+                    <div class="char-top-badges"><span class="char-pos-badge">${isLeader ? '👑 #1' : '#' + (idx + 1)}</span><span class="char-lvl-badge">LVL ${info.level} • W${p.current_week || 1}</span></div>
                     <div class="char-avatar">${meta.letter}</div>
                     <div class="char-name">${meta.name}</div>
                     <div class="char-rank">${info.rankName}${diffTag}</div>
                 </div>
                 <div>
                     <div class="char-metrics">
-                        <div class="${weekBoxClass}">
-                            <div class="metric-val">${metrics.thisWeekCount}/3</div>
-                            <div class="metric-lbl">DEZE WEEK</div>
-                        </div>
-                        <div class="metric-box">
-                            <div class="metric-val">${formatDurationShort(metrics.totalSeconds)}</div>
-                            <div class="metric-lbl">TOTAAL TIJD</div>
-                        </div>
+                        <div class="${weekBoxClass}"><div class="metric-val">${metrics.thisWeekCount}/3</div><div class="metric-lbl">DEZE WEEK</div></div>
+                        <div class="metric-box"><div class="metric-val">${formatDurationShort(metrics.totalSeconds)}</div><div class="metric-lbl">TOTAAL TIJD</div></div>
                     </div>
                     <div class="char-compare-wrap">
                         <div class="char-compare-meta"><span>${metrics.totalSessions} SESSIES</span><span>${info.overallPct}%</span></div>
@@ -960,11 +866,8 @@
         const cacheKey = `${exId}${suffix}`;
         if (preloadedSrcCache[cacheKey]) return [preloadedSrcCache[cacheKey]];
         const list = [];
-        if (suffix) {
-            list.push(`img/${exId}${suffix}.jpg`, `img/${exId}${suffix}.jpeg`, `img/${exId}${suffix}.JPG`, `${exId}${suffix}.jpg`);
-        } else if (exId === 'sumosquats') {
-            list.push(`img/sumosquats_man.jpg`, `img/sumosquats_man.jpeg`, `img/sumosquats_man.JPG`, `sumosquats_man.jpg`);
-        }
+        if (suffix) list.push(`img/${exId}${suffix}.jpg`, `img/${exId}${suffix}.jpeg`, `img/${exId}${suffix}.JPG`, `${exId}${suffix}.jpg`);
+        else if (exId === 'sumosquats') list.push(`img/sumosquats_man.jpg`, `img/sumosquats_man.jpeg`, `img/sumosquats_man.JPG`, `sumosquats_man.jpg`);
         list.push(`img/${exId}.jpg`, `img/${exId}.jpeg`, `img/${exId}.JPG`, `${exId}.jpg`, `${exId}.jpeg`, `${exId}.JPG`);
         return list;
     }
@@ -989,8 +892,7 @@
         const cacheKey = `${ex.id}${getActiveImgSuffix()}`;
         const candidates = getJpgCandidates(ex.id);
         let idx = 0;
-        imgEl.onload = null;
-        imgEl.onerror = null;
+        imgEl.onload = null; imgEl.onerror = null;
 
         if (imgEl.id === 'playerImg') {
             const iconEl = document.getElementById('playerImgIcon');
@@ -1012,11 +914,7 @@
             if (fallbackEl) fallbackEl.style.display = 'flex';
         }
         function tryNext() {
-            if (idx >= candidates.length) {
-                imgEl.style.display = 'none';
-                if (fallbackEl) fallbackEl.style.display = 'flex';
-                return;
-            }
+            if (idx >= candidates.length) { imgEl.style.display = 'none'; if (fallbackEl) fallbackEl.style.display = 'flex'; return; }
             const src = candidates[idx++];
             imgEl.onload = () => showLoaded(src);
             imgEl.onerror = tryNext;
@@ -1086,7 +984,55 @@
         else if (!state.isStretchMode && state.sessionStepsDone > 0) { upsertCurrentSessionInHistory(false); saveActiveProfile(); }
     });
 
-    /* ================= DASHBOARD UI ================= */
+    /* ================= DASHBOARD UI & DAGELIJKSE STRETCH-BOLLETJES ================= */
+    function renderStretchTracker() {
+        const container = document.getElementById('stretchDayDots');
+        const countEl = document.getElementById('stretchWeekCount');
+        if (!container) return;
+
+        const todayMs = getStartOfDayMs(new Date());
+        const mondayMs = getMondayStartMs(new Date());
+        const mondayDate = new Date(mondayMs);
+        const stretchedDays = new Set();
+
+        getStretchHistory(state.history).forEach(s => {
+            if (s.date && !isNaN(new Date(s.date).getTime())) {
+                stretchedDays.add(getStartOfDayMs(new Date(s.date)));
+            }
+        });
+
+        const dayLabels = ['MA', 'DI', 'WO', 'DO', 'VR', 'ZA', 'ZO'];
+        let doneCount = 0;
+        let html = '';
+
+        for (let i = 0; i < 7; i++) {
+            const dMs = new Date(mondayDate.getFullYear(), mondayDate.getMonth(), mondayDate.getDate() + i).getTime();
+            const isDone = stretchedDays.has(dMs);
+            const isToday = dMs === todayMs;
+            if (isDone) doneCount++;
+
+            const bg = isDone
+                ? 'linear-gradient(135deg, #00f0ff, #38e54d)'
+                : 'rgba(255,255,255,0.05)';
+            const border = isDone
+                ? '2px solid #38e54d'
+                : (isToday ? '2px solid #ffc83d' : '1.5px solid rgba(255,255,255,0.2)');
+            const shadow = isDone ? '0 0 10px rgba(56,229,77,0.45)' : 'none';
+            const lblColor = isToday ? '#ffc83d' : (isDone ? '#38e54d' : 'var(--text-mute)');
+
+            html += `
+                <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
+                    <div style="width:32px; height:32px; border-radius:50%; background:${bg}; border:${border}; box-shadow:${shadow}; display:flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:900; color:#091810;">
+                        ${isDone ? '✓' : ''}
+                    </div>
+                    <span style="font-size:0.62rem; font-weight:800; color:${lblColor};">${dayLabels[i]}</span>
+                </div>`;
+        }
+
+        container.innerHTML = html;
+        if (countEl) countEl.innerText = `${doneCount} / 7 DAGEN`;
+    }
+
     function updateLevelUI() {
         const info = getLevelInfoFor(state.totalExercisesDone, state.activeProfileId);
         document.getElementById('dashRankTitle').innerText = info.rankName;
@@ -1119,7 +1065,7 @@
     function setDifficulty(val) { state.difficulty = normalizeDifficulty(val); saveActiveProfile(); renderDashboard(); }
 
     function renderProgressStars(workoutsThisWeek) {
-        const totalComplete = state.history.filter(h => !h.partial).length;
+        const totalComplete = getWorkoutHistory(state.history).filter(h => !h.partial).length;
         let stars = Math.min(3, workoutsThisWeek);
         if (totalComplete >= 8) stars = Math.min(5, stars + 1);
         if (totalComplete >= 16) stars = Math.min(5, stars + 1);
@@ -1131,6 +1077,8 @@
     function renderDashboard() {
         const weekData = weeklyProgression[state.currentWeek];
         const activeList = getActiveExercises();
+
+        renderStretchTracker();
 
         document.getElementById('weekDisplay').innerText = `WEEK ${state.currentWeek}`;
         document.getElementById('weekSubtitle').innerText = WEEK_TITLES[state.currentWeek];
@@ -1155,20 +1103,14 @@
             row.className = 'preview-item';
             row.onclick = () => openPreviewModal(ex.id);
             row.innerHTML = `
-                <div class="preview-thumb-wrap">
-                    <img id="thumb_${ex.id}" alt="${ex.name}">
-                    <span class="thumb-badge" id="thumbFallback_${ex.id}" style="color:var(--accent-cyan);">${idx + 1}</span>
-                </div>
-                <div class="preview-info">
-                    <div class="preview-name">${ex.name}</div>
-                    <span class="cat-pill cat-${ex.cat}">${ex.cat}</span>${subTag}
-                </div>
+                <div class="preview-thumb-wrap"><img id="thumb_${ex.id}" alt="${ex.name}"><span class="thumb-badge" id="thumbFallback_${ex.id}" style="color:var(--accent-cyan);">${idx + 1}</span></div>
+                <div class="preview-info"><div class="preview-name">${ex.name}</div><span class="cat-pill cat-${ex.cat}">${ex.cat}</span>${subTag}</div>
                 <span class="preview-val">${val} ${ex.unit}</span>`;
             list.appendChild(row);
             loadExerciseJpg(document.getElementById(`thumb_${ex.id}`), document.getElementById(`thumbFallback_${ex.id}`), null, null, ex);
         });
 
-        const completeThisWeek = state.history.filter(h => h.week === state.currentWeek && !h.partial).length;
+        const completeThisWeek = getWorkoutHistory(state.history).filter(h => h.week === state.currentWeek && !h.partial).length;
         const tracker = document.getElementById('weekTracker');
         tracker.innerHTML = '';
         const slots = Math.max(3, completeThisWeek);
@@ -1183,18 +1125,14 @@
         const next = state.currentWeek + dir;
         if (next < 1 || next > 8) return;
         state.currentWeek = next;
-        saveActiveProfile();
-        renderDashboard();
+        saveActiveProfile(); renderDashboard();
     }
 
     function openPreviewModal(exId) {
         const ex = getExerciseById(exId);
         if (!ex) return;
         document.getElementById('previewFallbackTitle').innerText = ex.name;
-        loadExerciseJpg(
-            document.getElementById('previewImg'), document.getElementById('previewImgFallback'),
-            document.getElementById('previewImgPath'), document.getElementById('previewImgTip'), ex
-        );
+        loadExerciseJpg(document.getElementById('previewImg'), document.getElementById('previewImgFallback'), document.getElementById('previewImgPath'), document.getElementById('previewImgTip'), ex);
         document.getElementById('previewModal').classList.add('show');
     }
     function closePreviewModal() { document.getElementById('previewModal').classList.remove('show'); }
@@ -1230,18 +1168,21 @@
         }
         modalSessionId = null; state.activeSessionId = null;
         document.getElementById('resultModal').classList.remove('show');
-        startStretchSession();
+        startStretchSession('cooldown');
     }
 
-    function startStretchSession() {
+    function startStretchSession(routineType = 'cooldown') {
         getAudioCtx(); requestWakeLock(); clearAllTimers();
-        state.isActive = true; state.isStretchMode = true; state.stretchIndex = 0; state.isPaused = false;
+        state.isActive = true; state.isStretchMode = true;
+        state.stretchRoutineType = routineType === 'flex' ? 'flex' : 'cooldown';
+        state.stretchIndex = 0; state.isPaused = false;
         state.sessionElapsedBeforeResumeMs = 0; state.sessionResumedAtMs = Date.now(); state.sessionDuration = 0;
 
-        document.getElementById('gameSessionLabel').innerText = 'STRETCH';
+        const steps = getActiveStretchSteps();
+        document.getElementById('gameSessionLabel').innerText = state.stretchRoutineType === 'flex' ? 'LENIGHEID' : 'STRETCH';
         resetEndButton(); updatePauseButton(); updateLevelUI(); updateStretchBar(); updateSessionClockUI();
-        preloadExerciseJpg(STRETCH_STEPS[0].id);
-        if (STRETCH_STEPS[1]) preloadExerciseJpg(STRETCH_STEPS[1].id);
+        preloadExerciseJpg(steps[0].id);
+        if (steps[1]) preloadExerciseJpg(steps[1].id);
 
         document.getElementById('dashboardScreen').classList.remove('active');
         document.getElementById('playerScreen').classList.add('active');
@@ -1250,21 +1191,25 @@
     }
 
     function updateStretchBar() {
-        const total = STRETCH_STEPS.length;
+        const total = getActiveStretchSteps().length;
         document.getElementById('gameSessionBar').style.width = `${Math.min(100, (state.stretchIndex / total) * 100)}%`;
         document.getElementById('gameSessionText').innerText = `${state.stretchIndex}/${total}`;
     }
 
     function preloadUpcomingStretch() {
-        if (state.stretchIndex < STRETCH_STEPS.length - 1) preloadExerciseJpg(STRETCH_STEPS[state.stretchIndex + 1].id);
+        const steps = getActiveStretchSteps();
+        if (state.stretchIndex < steps.length - 1) preloadExerciseJpg(steps[state.stretchIndex + 1].id);
     }
 
     function startStretchPrep() {
-        const st = STRETCH_STEPS[state.stretchIndex];
+        const steps = getActiveStretchSteps();
+        const st = steps[state.stretchIndex];
+        const cardTitle = state.stretchRoutineType === 'flex' ? 'SOEPELE BENEN' : 'COOLING-DOWN STRETCH';
         updateStretchBar();
+
         document.getElementById('playerScreen').className = 'screen active state-rest';
         document.getElementById('phaseBanner').innerText = 'KLAARMAKEN STRETCH';
-        document.getElementById('roundDisplay').innerText = `STRETCH ${state.stretchIndex + 1} / ${STRETCH_STEPS.length}`;
+        document.getElementById('roundDisplay').innerText = `STRETCH ${state.stretchIndex + 1} / ${steps.length}`;
         document.getElementById('exStatusLine').innerText = `STRAKS: ${st.name}`;
         document.getElementById('timerUnit').innerText = 'SEC';
         document.getElementById('splitNote').innerText = st.splitSwitch ? `${st.duration}s LINKS + ${SIDE_SWITCH_TIME}s WISSEL + ${st.duration}s RECHTS` : `${st.duration} SEC RUSTIG AANHOUDEN`;
@@ -1272,18 +1217,20 @@
         const skipBtn = document.getElementById('skipBtn');
         skipBtn.innerText = 'START STRETCH NU ▶'; skipBtn.style.display = 'block';
 
-        loadExerciseJpg(document.getElementById('playerImg'), document.getElementById('playerImgFallback'), document.getElementById('playerImgPath'), document.getElementById('playerImgTip'), st, 'COOLING-DOWN STRETCH');
+        loadExerciseJpg(document.getElementById('playerImg'), document.getElementById('playerImgFallback'), document.getElementById('playerImgPath'), document.getElementById('playerImgTip'), st, cardTitle);
         preloadUpcomingStretch();
         startTimedPhase('stretch_prep', STRETCH_PREP_TIME);
     }
 
     function startStretchActive() {
-        const st = STRETCH_STEPS[state.stretchIndex];
-        document.getElementById('roundDisplay').innerText = `STRETCH ${state.stretchIndex + 1} / ${STRETCH_STEPS.length}`;
+        const steps = getActiveStretchSteps();
+        const st = steps[state.stretchIndex];
+        const cardTitle = state.stretchRoutineType === 'flex' ? 'SOEPELE BENEN' : 'COOLING-DOWN STRETCH';
+        document.getElementById('roundDisplay').innerText = `STRETCH ${state.stretchIndex + 1} / ${steps.length}`;
         document.getElementById('exStatusLine').innerText = st.name;
         document.getElementById('timerUnit').innerText = 'SEC';
         document.getElementById('actionBtn').style.display = 'none';
-        loadExerciseJpg(document.getElementById('playerImg'), document.getElementById('playerImgFallback'), document.getElementById('playerImgPath'), document.getElementById('playerImgTip'), st, 'COOLING-DOWN STRETCH');
+        loadExerciseJpg(document.getElementById('playerImg'), document.getElementById('playerImgFallback'), document.getElementById('playerImgPath'), document.getElementById('playerImgTip'), st, cardTitle);
         preloadUpcomingStretch();
 
         const skipBtn = document.getElementById('skipBtn');
@@ -1295,15 +1242,15 @@
             startTimedPhase('stretch_half1', st.duration);
         } else {
             document.getElementById('phaseBanner').innerText = 'HOUD RUSTIG AAN';
-            document.getElementById('splitNote').innerText = 'ONTSPAN JE SCHOUDERS & ADEM DIEP UIT';
-            skipBtn.innerText = state.stretchIndex < STRETCH_STEPS.length - 1 ? 'VOLGENDE STRETCH ⏭' : 'AFRONDEN ✓';
+            document.getElementById('splitNote').innerText = 'RUSTIG UITADEMEN • GEEN PIJN FORCEREN';
+            skipBtn.innerText = state.stretchIndex < steps.length - 1 ? 'VOLGENDE STRETCH ⏭' : 'AFRONDEN ✓';
             skipBtn.style.display = 'block';
             startTimedPhase('stretch_hold', st.duration);
         }
     }
 
     function startStretchSwitch() {
-        const st = STRETCH_STEPS[state.stretchIndex];
+        const st = getActiveStretchSteps()[state.stretchIndex];
         document.getElementById('playerScreen').className = 'screen active state-rest';
         document.getElementById('phaseBanner').innerText = 'WISSEL VAN KANT';
         document.getElementById('exStatusLine').innerText = `WISSEL • ${st.name}`;
@@ -1316,7 +1263,8 @@
     }
 
     function startStretchSecondHalf() {
-        const st = STRETCH_STEPS[state.stretchIndex];
+        const steps = getActiveStretchSteps();
+        const st = steps[state.stretchIndex];
         document.getElementById('playerScreen').className = 'screen active state-work';
         document.getElementById('phaseBanner').innerText = 'STRETCH RECHTS';
         document.getElementById('exStatusLine').innerText = st.name;
@@ -1324,24 +1272,42 @@
         document.getElementById('timerUnit').innerText = 'SEC';
         document.getElementById('actionBtn').style.display = 'none';
         const skipBtn = document.getElementById('skipBtn');
-        skipBtn.innerText = state.stretchIndex < STRETCH_STEPS.length - 1 ? 'VOLGENDE STRETCH ⏭' : 'AFRONDEN ✓';
+        skipBtn.innerText = state.stretchIndex < steps.length - 1 ? 'VOLGENDE STRETCH ⏭' : 'AFRONDEN ✓';
         skipBtn.style.display = 'block';
         startTimedPhase('stretch_half2', st.duration);
     }
 
     function nextStretchStep() {
-        if (state.stretchIndex < STRETCH_STEPS.length - 1) { state.stretchIndex++; startStretchPrep(); }
-        else { state.stretchIndex = STRETCH_STEPS.length; updateStretchBar(); concludeStretch(true); }
+        const steps = getActiveStretchSteps();
+        if (state.stretchIndex < steps.length - 1) { state.stretchIndex++; startStretchPrep(); }
+        else { state.stretchIndex = steps.length; updateStretchBar(); concludeStretch(true); }
     }
 
     function concludeStretch(isComplete) {
+        const dur = getCurrentSessionDurationSec();
+        const routineType = state.stretchRoutineType;
+        const totalCount = getActiveStretchSteps().length;
         state.isActive = false; state.isStretchMode = false; clearAllTimers(); releaseWakeLock(); resetEndButton();
+
         if (!isComplete) { playStopSound(); closeResultModalToDashboard(); return; }
+
+        // STRETCH LOGGEN VOOR HET DAGBOLLETJE (CLOUD SYNC)
+        state.history.push({
+            sessionId: generateSessionId(),
+            type: 'stretch',
+            stretchMode: routineType,
+            date: new Date().toISOString(),
+            duration: dur
+        });
+        saveActiveProfile();
+
         playSuccessSound(); modalSessionId = null;
         document.getElementById('resultModalBox').className = 'modal-box partial';
-        document.getElementById('modalTitle').innerText = 'COOLING-DOWN KLAAR!';
-        document.getElementById('modalSubBanner').innerText = '6 VAN 6 STRETCHES AFGEROND';
-        document.getElementById('modalText').innerText = 'Kuiten, hamstrings, heupbuigers, schouders en onderrug zijn weer lekker los. Goed voor je herstel!';
+        document.getElementById('modalTitle').innerText = routineType === 'flex' ? 'SOEPELE BENEN KLAAR!' : 'COOLING-DOWN KLAAR!';
+        document.getElementById('modalSubBanner').innerText = `${totalCount} VAN ${totalCount} STRETCHES • DAGBOLLETJE INGEKLEURD ✓`;
+        document.getElementById('modalText').innerText = routineType === 'flex'
+            ? 'Kuiten, bil, hamstrings, knieën en heupen zijn weer losgemaakt — weer een stap dichter bij de grond raken!'
+            : 'Kuiten, hamstrings, heupbuigers, schouders en onderrug zijn weer lekker los. Goed voor je herstel!';
         document.getElementById('ratingBox').style.display = 'none';
         document.getElementById('sessionNoteInput').style.display = 'none';
         document.getElementById('nextWeekBox').style.display = 'none';
@@ -1691,7 +1657,7 @@
         if (isComplete) {
             document.getElementById('modalTitle').innerText = 'TRAINING VOLTOOID!';
             document.getElementById('modalSubBanner').innerText = 'AUTOMATISCH OPGESLAGEN';
-            document.getElementById('modalText').innerText = `Week ${state.currentWeek}${state.coreOnly ? ' (Alleen Core)' : ''} afgerond in ${durStr}. Sluit direct af of pak het optionele stretch-blok mee.`;
+            document.getElementById('modalText').innerText = `Week ${state.currentWeek}${state.coreOnly ? ' (Alleen Core)' : ''} afgerond in ${durStr}. Sluit direct af of pak het stretch-blok mee voor je dagbolletje.`;
             document.getElementById('saveSessionBtn').innerText = 'SLA STRETCH OVER & SLUIT';
             document.getElementById('discardSessionBtn').style.display = 'none';
         } else {
@@ -1702,7 +1668,7 @@
             document.getElementById('discardSessionBtn').style.display = 'inline-block';
         }
 
-        const completeInWeek = state.history.filter(h => h.week === state.currentWeek && !h.partial).length;
+        const completeInWeek = getWorkoutHistory(state.history).filter(h => h.week === state.currentWeek && !h.partial).length;
         const nextWeekBox = document.getElementById('nextWeekBox');
         const advanceCb = document.getElementById('advanceWeekCheckbox');
         if (isComplete && completeInWeek >= 3 && state.currentWeek < 8) {
@@ -1795,7 +1761,7 @@
             return;
         }
         const removed = state.history.splice(historyIdx, 1)[0];
-        if (removed) {
+        if (removed && removed.type !== 'stretch') {
             const fallbackSteps = (removed.rounds || (weeklyProgression[removed.week] ? weeklyProgression[removed.week].rounds : 2)) * getProfileExercises(state.activeProfileId).length;
             state.totalExercisesDone = Math.max(0, state.totalExercisesDone - (typeof removed.stepsDone === 'number' ? removed.stepsDone : fallbackSteps));
         }
@@ -1812,8 +1778,8 @@
     }
 
     function computePersonalAnalytics(grandTotal) {
-        const valid = state.history
-            .filter(h => h && h.date && !isNaN(new Date(h.date).getTime()))
+        const valid = getWorkoutHistory(state.history)
+            .filter(h => h.date && !isNaN(new Date(h.date).getTime()))
             .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
         const daysAgo = getDaysSinceLastWorkout(valid);
@@ -1877,7 +1843,6 @@
         getAllExercises().forEach(ex => { if (ex.type === 'reps') totalReps += (grandTotal[ex.id] || 0); });
         const liftedKg = ((grandTotal.hammercurls || 0) + (grandTotal.tricepext || 0)) * 10;
 
-        // 8-WEKEN VENSTER VANAF STARTWEEK 28/12 VOORUIT (SCHUIFT NA WEEK 8 MEE)
         const weeksElapsed = Math.round((currentWeekMs - APP_START_WEEK_DATE.getTime()) / WEEK_MS);
         let firstWeekDate;
         if (weeksElapsed < 0) firstWeekDate = currentMonday;
@@ -1909,12 +1874,7 @@
     }
 
     function buildStatTile(label, value, sub, accentColor) {
-        return `
-            <div style="background:rgba(255,255,255,0.045); border:1px solid rgba(255,255,255,0.1); border-radius:13px; padding:11px 10px;">
-                <div style="font-size:0.62rem; font-weight:800; letter-spacing:0.6px; color:var(--text-mute); margin-bottom:4px;">${label}</div>
-                <div style="font-size:1.05rem; font-weight:900; color:${accentColor}; line-height:1.15;">${value}</div>
-                <div style="font-size:0.65rem; font-weight:700; color:var(--text-soft); margin-top:3px;">${sub}</div>
-            </div>`;
+        return `<div style="background:rgba(255,255,255,0.045); border:1px solid rgba(255,255,255,0.1); border-radius:13px; padding:11px 10px;"><div style="font-size:0.62rem; font-weight:800; letter-spacing:0.6px; color:var(--text-mute); margin-bottom:4px;">${label}</div><div style="font-size:1.05rem; font-weight:900; color:${accentColor}; line-height:1.15;">${value}</div><div style="font-size:0.65rem; font-weight:700; color:var(--text-soft); margin-top:3px;">${sub}</div></div>`;
     }
 
     function buildWeeklyChartSvg(weeks8) {
@@ -1954,11 +1914,7 @@
             const y = padT + chartH - bh;
             const d = new Date(h.date);
             const rating = Number(h.rating) || 0;
-            items += `
-                <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="${h.partial ? '#ff2e93' : '#00f0ff'}" opacity="0.82" />
-                <text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" fill="${rating > 0 ? '#ffc83d' : '#d6cef0'}" font-size="8.5" font-weight="800">${rating > 0 ? rating + '★' : m + 'm'}</text>
-                <text x="${x + barW / 2}" y="${padT + chartH - 3}" text-anchor="middle" fill="#0b0518" font-size="7.5" font-weight="900">${m}m</text>
-                <text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" fill="#a99bc4" font-size="8" font-weight="700">${d.getDate()}/${d.getMonth() + 1}</text>`;
+            items += `<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="${h.partial ? '#ff2e93' : '#00f0ff'}" opacity="0.82" /><text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" fill="${rating > 0 ? '#ffc83d' : '#d6cef0'}" font-size="8.5" font-weight="800">${rating > 0 ? rating + '★' : m + 'm'}</text><text x="${x + barW / 2}" y="${padT + chartH - 3}" text-anchor="middle" fill="#0b0518" font-size="7.5" font-weight="900">${m}m</text><text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" fill="#a99bc4" font-size="8" font-weight="700">${d.getDate()}/${d.getMonth() + 1}</text>`;
         });
         return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;"><line x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke="rgba(255,255,255,0.16)" stroke-width="1" />${items}</svg>`;
     }
@@ -1978,14 +1934,7 @@
             }).join('');
             rowsHtml += `<div style="display:grid; grid-template-columns:38px repeat(7, 1fr); gap:5px; align-items:center; margin-bottom:5px;"><div style="font-size:0.62rem; font-weight:800; color:${w.isCurrentWeek ? '#ffc83d' : 'var(--text-mute)'};">${w.label}</div>${cells}</div>`;
         });
-        return `
-            <div style="display:grid; grid-template-columns:38px repeat(7, 1fr); gap:5px; margin-bottom:6px;"><div></div>${headers}</div>
-            ${rowsHtml}
-            <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:10px; font-size:0.64rem; font-weight:700; color:var(--text-soft);">
-                <span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:#38e54d; vertical-align:middle; margin-right:4px;"></span>Voltooid</span>
-                <span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:rgba(0,240,255,0.65); vertical-align:middle; margin-right:4px;"></span>Gedeeltelijk</span>
-                <span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; border:2px solid #ffc83d; vertical-align:middle; margin-right:4px; box-sizing:border-box;"></span>Vandaag</span>
-            </div>`;
+        return `<div style="display:grid; grid-template-columns:38px repeat(7, 1fr); gap:5px; margin-bottom:6px;"><div></div>${headers}</div>${rowsHtml}<div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:10px; font-size:0.64rem; font-weight:700; color:var(--text-soft);"><span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:#38e54d; vertical-align:middle; margin-right:4px;"></span>Voltooid</span><span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:rgba(0,240,255,0.65); vertical-align:middle; margin-right:4px;"></span>Gedeeltelijk</span><span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; border:2px solid #ffc83d; vertical-align:middle; margin-right:4px; box-sizing:border-box;"></span>Vandaag</span></div>`;
     }
 
     function calculateStats() {
@@ -1993,13 +1942,14 @@
         const rankedUsers = getRankedProfiles();
         const allExList = getAllExercises();
         const profileExList = getProfileExercises(state.activeProfileId);
+        const workoutHistory = getWorkoutHistory(state.history);
 
         const grandTotal = {};
         allExList.forEach(ex => grandTotal[ex.id] = 0);
         let totalSecondsTrained = 0, weeksHtml = '';
 
         for (let w = 1; w <= 8; w++) {
-            const workouts = state.history.filter(h => h.week === w);
+            const workouts = workoutHistory.filter(h => h.week === w);
             if (workouts.length === 0) continue;
             const weekExTotals = {};
             allExList.forEach(ex => weekExTotals[ex.id] = 0);
@@ -2022,7 +1972,7 @@
         }
 
         const analytics = computePersonalAnalytics(grandTotal);
-        const totalCompleteSessions = state.history.filter(h => !h.partial).length;
+        const totalCompleteSessions = workoutHistory.filter(h => !h.partial).length;
         const totalPct = Math.min(100, (state.totalExercisesDone / getProgramTotalExercises(state.activeProfileId)) * 100);
         const consistencyPct = Math.min(100, (totalCompleteSessions / 24) * 100);
 
@@ -2035,7 +1985,7 @@
 
             const tilesHtml = `
                 <div class="panel-card panel-cyan">
-                    <div class="panel-header-row"><h3>JOUW CIJFERS</h3><span class="tap-hint">${state.history.length} SESSIES</span></div>
+                    <div class="panel-header-row"><h3>JOUW CIJFERS</h3><span class="tap-hint">${workoutHistory.length} SESSIES • ${getStretchHistory(state.history).length} STRETCHES</span></div>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
                         ${buildStatTile('LAATSTE TRAINING', formatDaysAgoLabel(analytics.daysAgo), analytics.valid.length > 0 ? formatDateShort(analytics.valid[analytics.valid.length - 1].date) : 'Start Week 1', '#38e54d')}
                         ${buildStatTile('JOUW RITME', analytics.rhythmText, 'Gem. tijd tussen sessies', '#00f0ff')}
@@ -2055,20 +2005,7 @@
             rankedUsers.forEach((item, i) => {
                 const { meta, metrics, info } = item;
                 const isMe = meta.id === state.activeProfileId;
-                rankRows += `
-                    <div class="rank-row ${isMe ? 'is-me' : ''}">
-                        <div class="rank-left">
-                            <div class="rank-pos">${i === 0 && metrics.exercisesDone > 0 ? '👑' : '#' + (i + 1)}</div>
-                            <div>
-                                <div class="rank-name" style="color:${meta.color};">${meta.name}${isMe ? ' (JIJ)' : ''}</div>
-                                <div class="rank-sub-row">${metrics.thisWeekCount}/3 DEZE WEEK • ${formatDurationShort(metrics.totalSeconds)} TOTAAL</div>
-                            </div>
-                        </div>
-                        <div class="rank-right">
-                            <div class="stats-val-gold">LVL ${info.level}</div>
-                            <div class="rank-right-sub">${metrics.totalSessions} SESSIES</div>
-                        </div>
-                    </div>`;
+                rankRows += `<div class="rank-row ${isMe ? 'is-me' : ''}"><div class="rank-left"><div class="rank-pos">${i === 0 && metrics.exercisesDone > 0 ? '👑' : '#' + (i + 1)}</div><div><div class="rank-name" style="color:${meta.color};">${meta.name}${isMe ? ' (JIJ)' : ''}</div><div class="rank-sub-row">${metrics.thisWeekCount}/3 DEZE WEEK • ${formatDurationShort(metrics.totalSeconds)} TOTAAL</div></div></div><div class="rank-right"><div class="stats-val-gold">LVL ${info.level}</div><div class="rank-right-sub">${metrics.totalSessions} SESSIES</div></div></div>`;
             });
             const compactGroupHtml = `<div class="panel-card" style="opacity:0.9;"><div class="panel-header-row"><h3 style="color:var(--text-soft);">GROEPSOVERZICHT</h3><span class="tap-hint">DEZE WEEK</span></div>${rankRows}</div>`;
 
@@ -2076,12 +2013,16 @@
             return;
         }
 
-        if (state.history.length === 0) {
+        if (workoutHistory.length === 0) {
             container.innerHTML = '<div class="panel-card" style="text-align:center; padding:26px; color:var(--text-mute);">Nog geen trainingen opgeslagen. Start Week 1 om je geschiedenis op te bouwen!</div>';
             return;
         }
 
-        const indexedLogs = state.history.map((h, idx) => ({ h, idx })).sort((a, b) => new Date(b.h.date || 0) - new Date(a.h.date || 0));
+        const indexedLogs = state.history
+            .map((h, idx) => ({ h, idx }))
+            .filter(({ h }) => h && h.type !== 'stretch')
+            .sort((a, b) => new Date(b.h.date || 0) - new Date(a.h.date || 0));
+
         let logCards = '';
         indexedLogs.forEach(({ h, idx }) => {
             const hDiff = normalizeDifficulty(h.difficulty);
@@ -2093,19 +2034,9 @@
             const rating = Number(h.rating) || 0;
             const starsRow = rating > 0 ? `<div class="log-stars">${'★'.repeat(rating)}<span style="opacity:0.22;">${'★'.repeat(5 - rating)}</span></div>` : '';
             const noteRow = h.note ? `<div class="log-note">${escapeHtml(h.note)}</div>` : '';
-            logCards += `
-                <div class="log-card">
-                    <div class="log-top">
-                        <div>
-                            <div class="log-main"><span>Week ${h.week} • ${formatDurationShort(h.duration)}</span>${statusBadge}${coreBadge}</div>
-                            <div class="log-sub">${formatDateShort(h.date)} • ${h.rounds || weeklyProgression[h.week].rounds} rondes${diffTxt}</div>
-                        </div>
-                        <button class="btn-del-log" onclick="handleDeleteSession(${idx}, this)" title="Verwijder training">🗑️</button>
-                    </div>
-                    ${starsRow}${noteRow}
-                </div>`;
+            logCards += `<div class="log-card"><div class="log-top"><div><div class="log-main"><span>Week ${h.week} • ${formatDurationShort(h.duration)}</span>${statusBadge}${coreBadge}</div><div class="log-sub">${formatDateShort(h.date)} • ${h.rounds || weeklyProgression[h.week].rounds} rondes${diffTxt}</div></div><button class="btn-del-log" onclick="handleDeleteSession(${idx}, this)" title="Verwijder training">🗑️</button></div>${starsRow}${noteRow}</div>`;
         });
-        const logsHtml = `<div class="panel-card"><div class="panel-header-row"><h3 style="color:var(--accent-pink);">TRAININGSGESCHIEDENIS</h3><span class="tap-hint">${state.history.length} SESSIES</span></div>${logCards}</div>`;
+        const logsHtml = `<div class="panel-card"><div class="panel-header-row"><h3 style="color:var(--accent-pink);">TRAININGSGESCHIEDENIS</h3><span class="tap-hint">${workoutHistory.length} SESSIES</span></div>${logCards}</div>`;
 
         const grandList = [...profileExList];
         allExList.forEach(ex => { if (grandTotal[ex.id] > 0 && !grandList.some(item => item.id === ex.id)) grandList.push(ex); });
