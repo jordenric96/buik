@@ -254,13 +254,14 @@
                 <span id="nextWeekText">Weekdoel (3/3) bereikt! Door naar Week 2</span>
             </label>
 
+            <button type="button" class="modal-btn" id="openSummaryCardBtn" onclick="openCurrentSessionSummaryCard()" style="background:linear-gradient(90deg, #ff2e93, #ffc83d); color:#140926; margin-bottom:10px;">📸 OVERZICHT OPSLAAN ALS FOTO</button>
             <button type="button" class="modal-btn" id="startStretchAfterBtn" onclick="startStretchFromModal()" style="background:linear-gradient(90deg, #00b8ff, var(--accent-cyan)); color:#081822; margin-bottom:10px;">🧘 NOG EVEN STRETCHEN (± 5 MIN)</button>
             <button class="modal-btn" id="saveSessionBtn" onclick="confirmResultModal()">KLAAR &amp; SLUITEN</button>
             <button type="button" class="discard-link" id="discardSessionBtn" onclick="discardCurrentSession()">Toch niet opslaan (weggooien)</button>
         </div>
     </div>
 
-    <!-- PREVIEW MODAL -->
+    <!-- PREVIEW MODAL (OEFENINGKAART) -->
     <div id="previewModal" class="modal-overlay" onclick="if(event.target===this) closePreviewModal()">
         <div class="modal-box preview-box">
             <div class="photo-frame" style="margin-bottom:14px; max-height:58vh;">
@@ -275,18 +276,28 @@
         </div>
     </div>
 
+    <!-- TRAINING OVERZICHT FOTO MODAL -->
+    <div id="summaryCardModal" class="modal-overlay" style="z-index:1100;" onclick="if(event.target===this) closeSummaryCardModal()">
+        <div class="modal-box preview-box" style="max-width:420px; padding:16px;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:1.55rem; letter-spacing:1.2px; color:#fff; margin-bottom:10px;">JOUW TRAININGSOVERZICHT</div>
+            <div style="border-radius:14px; overflow:hidden; border:1.5px solid rgba(0,240,255,0.4); background:#0b0518; margin-bottom:12px;">
+                <img id="summaryCardImg" alt="Trainingsoverzicht foto" style="width:100%; max-height:60vh; object-fit:contain; display:block;">
+            </div>
+            <div style="font-size:0.68rem; font-weight:700; color:var(--text-soft); margin-bottom:10px; line-height:1.35;">
+                Tip: tik hieronder om op te slaan/delen, of houd op iPhone je vinger op de foto → "Bewaar in Foto's".
+            </div>
+            <button type="button" class="modal-btn" id="shareSummaryBtn" onclick="shareOrDownloadSummaryCard()" style="background:linear-gradient(90deg, #00f0ff, #38e54d); color:#081822; margin-bottom:8px;">💾 OPSLAAN / DELEN ALS FOTO</button>
+            <button type="button" class="modal-btn" onclick="closeSummaryCardModal()" style="background:rgba(255,255,255,0.1); color:#fff;">SLUITEN</button>
+        </div>
+    </div>
+
 <script>
     const SUPABASE_URL = 'https://tyuxecjgfizyfulqhcdq.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_8thYUaWdr70m3IE_b1HYYA_GF8ql-28';
     const TABLE_NAME = 'vice_core_profiles';
 
     const LOCAL_CACHE_KEY = 'vice_core_profiles_cache_v3';
-    const PREP_TIME = 15;
-    const STRETCH_PREP_TIME = 8;
-    const SIDE_SWITCH_TIME = 5;
-    const ROUND_REST = 90;
-
-    // STARTWEEK VAN DE APP (MAANDAG 28 DECEMBER 2026)
+    const PREP_TIME = 15, STRETCH_PREP_TIME = 8, SIDE_SWITCH_TIME = 5, ROUND_REST = 90;
     const APP_START_WEEK_DATE = new Date(2026, 11, 28, 0, 0, 0, 0);
 
     const TIMED_PHASES = [
@@ -306,18 +317,15 @@
     ];
 
     const DIFF_LABELS = { 0.8: 'LICHT', 1: 'NORMAAL', 1.25: 'ZWAAR' };
-
     const RATING_LABELS = {
         0: 'TIK OP EEN STER (OPTIONEEL)', 1: '1/5 • HEEL ZWAAR', 2: '2/5 • PITTIG',
         3: '3/5 • GOED GEVOEL', 4: '4/5 • STERK GETRAIND', 5: '5/5 • TOPVORM!'
     };
-
     const RANKS = [
         { min: 1, name: 'STARTER' }, { min: 10, name: 'BEGINNER' }, { min: 20, name: 'DOORZETTER' },
         { min: 35, name: 'GEVORDERDE' }, { min: 50, name: 'ATLEET' }, { min: 65, name: 'KRACHTPATSER' },
         { min: 80, name: 'EXPERT' }, { min: 95, name: 'TOPATLEET' }
     ];
-
     const WEEK_TITLES = {
         1: 'BASIS OPBOUWEN', 2: 'RITME VINDEN', 3: 'NAAR 3 RONDES', 4: 'STERKE CORE',
         5: 'UITHOUDING VERHOGEN', 6: 'KRACHT OPBOUWEN', 7: 'LAATSTE LOODJES', 8: 'TOPCONDITIE'
@@ -330,7 +338,6 @@
         { name: 'Lichte squats & enkelrollen', icon: '🦵', duration: 30, tip: 'Zak rustig half door je knieën (niet te diep) en draai je enkels even soepel los.' }
     ];
 
-    // COOLING-DOWN STRETCHES (NA WORKOUT — ± 5 MIN)
     const STRETCH_STEPS = [
         { id: 'stretch_kuit_hoog',  name: 'Hoge kuitstretch (muur)',       duration: 30, splitSwitch: true,  tip: 'Handen tegen de muur op schouderhoogte, achterste been volledig gestrekt en hiel stevig plat op de grond.' },
         { id: 'stretch_kuit_diep',  name: 'Diepe kuitstretch (muur)',      duration: 30, splitSwitch: true,  tip: 'Iets kortere pas tegen de muur, achterste knie bewust licht buigen terwijl de hiel plat op de grond blijft.' },
@@ -340,14 +347,13 @@
         { id: 'stretch_childspose', name: "Child's Pose (rug & schouders)", duration: 40, splitSwitch: false, tip: 'Billen richting hielen, voorhoofd ontspannen op de mat en armen ver naar voren strekken. Diep doorademen.' }
     ];
 
-    // RUSTDAG ROUTINE: SOEPELE BENEN & GROND RAKEN (± 7 MIN)
     const FLEX_STRETCH_STEPS = [
-        { id: 'flex_kuit_enkel',      name: 'Kuit- & Enkelmobiliteit (muur)',      duration: 30, splitSwitch: true,  tip: 'Voet dicht bij de muur, hiel blijft stevig plat op de grond. Duw je knie rustig richting de muur (lichte, aangename rek — niet forceren bij gevoelige kuit).' },
-        { id: 'flex_figure4',         name: 'Liggende Bil-stretch (Figure-4)',     duration: 35, splitSwitch: true,  tip: 'Lig op je rug, leg je enkel over je andere knie en trek je bovenbeen rustig naar je borst. Ontspant diepe bilspieren en de zone onder je bil.' },
-        { id: 'flex_hamstring_liggend', name: 'Liggende Hamstring (handdoek)',     duration: 35, splitSwitch: true,  tip: 'Lig op je rug met een handdoek of riem rond je voet. Houd je knie licht gebogen en trek zachtjes naar je toe tot milde rek in het midden van je hamstring (geen pijn onder de bil).' },
-        { id: 'flex_rockbacks',       name: 'Heup → Hamstring Rockbacks',          duration: 35, splitSwitch: true,  tip: 'Knielend op de mat: duw eerst 3 sec je heup rustig naar voren, schuif daarna je billen naar achter en strek je voorste been met tenen omhoog. Blijf traag afwisselen.' },
-        { id: 'flex_elephant',        name: 'Elephant Walks (richting grond)',     duration: 45, splitSwitch: false, tip: 'Zet je handen op een stoel, krukje of je schenen met licht gebogen knieën. Strek om de beurt één been rustig uit terwijl de andere knie buigt — top voor hamstrings, knieholtes en kuiten.' },
-        { id: 'flex_ragdoll',         name: 'Ontspannen Vooroverbuiging (Ragdoll)', duration: 40, splitSwitch: false, tip: 'Sta rechtop, buig je knieën bewust zodat je buik richting je bovenbenen zakt, en laat hoofd en armen zwaar hangen. Adem diep uit en strek elke week een millimeter verder.' }
+        { id: 'flex_kuit_enkel',        name: 'Kuit- & Enkelmobiliteit (muur)',      duration: 30, splitSwitch: true,  tip: 'Voet dicht bij de muur, hiel blijft stevig plat op de grond. Duw je knie rustig richting de muur (lichte, aangename rek — niet forceren bij gevoelige kuit).' },
+        { id: 'flex_figure4',           name: 'Liggende Bil-stretch (Figure-4)',     duration: 35, splitSwitch: true,  tip: 'Lig op je rug, leg je enkel over je andere knie en trek je bovenbeen rustig naar je borst. Ontspant diepe bilspieren en de zone onder je bil.' },
+        { id: 'flex_hamstring_liggend', name: 'Liggende Hamstring (handdoek)',       duration: 35, splitSwitch: true,  tip: 'Lig op je rug met een handdoek of riem rond je voet. Houd je knie licht gebogen en trek zachtjes naar je toe tot milde rek in het midden van je hamstring (geen pijn onder de bil).' },
+        { id: 'flex_rockbacks',         name: 'Heup → Hamstring Rockbacks',          duration: 35, splitSwitch: true,  tip: 'Knielend op de mat: duw eerst 3 sec je heup rustig naar voren, schuif daarna je billen naar achter en strek je voorste been met tenen omhoog. Blijf traag afwisselen.' },
+        { id: 'flex_elephant',          name: 'Elephant Walks (richting grond)',     duration: 45, splitSwitch: false, tip: 'Zet je handen op een stoel, krukje of je schenen met licht gebogen knieën. Strek om de beurt één been rustig uit terwijl de andere knie buigt — top voor hamstrings, knieholtes en kuiten.' },
+        { id: 'flex_ragdoll',           name: 'Ontspannen Vooroverbuiging (Ragdoll)', duration: 40, splitSwitch: false, tip: 'Sta rechtop, buig je knieën bewust zodat je buik richting je bovenbenen zakt, en laat hoofd en armen zwaar hangen. Adem diep uit en strek elke week een millimeter verder.' }
     ];
 
     const exercises = [
@@ -385,13 +391,10 @@
         8: { rounds: 3, plank: 65, abwheel: 14, lunges: 22, legraise: 16, glutebridge: 22, sideplank: 50, tibialis: 24, donkeykicks: 30, bicycle: 26, calfraises: 18, hammercurls: 24, sumosquats: 24, pushup: 16, pushup_handles: 16, superman: 16, leghold: 40, deadbugs: 20, tricepext: 18 }
     };
 
-    let profilesMap = {};
-    let cloudStatus = 'local';
-    let supabaseHasDifficultyCol = false;
+    let profilesMap = {}, cloudStatus = 'local', supabaseHasDifficultyCol = false;
     const preloadedSrcCache = {};
-    let pendingDeleteTimers = {};
-    let modalSessionId = null;
-    let activeStatsTab = 'overview';
+    let pendingDeleteTimers = {}, modalSessionId = null, activeStatsTab = 'overview';
+    let currentSummaryDataUrl = null, currentSummaryFilename = 'vice-core-overzicht.png';
 
     let state = {
         activeProfileId: null, activeSessionId: null, currentWeek: 1, difficulty: 1,
@@ -406,27 +409,11 @@
     /* ================= HULPFUNCTIES ================= */
     function generateSessionId() { return 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
     function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
-
-    function getWorkoutHistory(hist = state.history) {
-        return (Array.isArray(hist) ? hist : []).filter(h => h && h.type !== 'stretch');
-    }
-
-    function getStretchHistory(hist = state.history) {
-        return (Array.isArray(hist) ? hist : []).filter(h => h && h.type === 'stretch');
-    }
-
-    function getActiveStretchSteps() {
-        return state.stretchRoutineType === 'flex' ? FLEX_STRETCH_STEPS : STRETCH_STEPS;
-    }
-
-    function isKettlebellOptionalProfile(profileId = state.activeProfileId) {
-        const meta = PROFILE_META.find(m => m.id === profileId);
-        return !!(meta && meta.kbOptional);
-    }
-
-    function isKettlebellExercise(exId, profileId = state.activeProfileId) {
-        return isKettlebellOptionalProfile(profileId) && (exId === 'sumosquats' || exId === 'lunges');
-    }
+    function getWorkoutHistory(hist = state.history) { return (Array.isArray(hist) ? hist : []).filter(h => h && h.type !== 'stretch'); }
+    function getStretchHistory(hist = state.history) { return (Array.isArray(hist) ? hist : []).filter(h => h && h.type === 'stretch'); }
+    function getActiveStretchSteps() { return state.stretchRoutineType === 'flex' ? FLEX_STRETCH_STEPS : STRETCH_STEPS; }
+    function isKettlebellOptionalProfile(id = state.activeProfileId) { const m = PROFILE_META.find(x => x.id === id); return !!(m && m.kbOptional); }
+    function isKettlebellExercise(exId, id = state.activeProfileId) { return isKettlebellOptionalProfile(id) && (exId === 'sumosquats' || exId === 'lunges'); }
 
     function getExerciseSplitText(ex, targetVal, week) {
         if (isKettlebellOptionalProfile()) {
@@ -435,22 +422,16 @@
         }
         return ex.split ? ex.split(targetVal, week) : '';
     }
-
     function getExerciseTipText(ex) {
-        if (isKettlebellExercise(ex.id)) return `${ex.tip} Optioneel: indien je wil, mag je hiervoor de 4 kg kettlebell gebruiken.`;
-        return ex.tip;
+        return isKettlebellExercise(ex.id) ? `${ex.tip} Optioneel: indien je wil, mag je hiervoor de 4 kg kettlebell gebruiken.` : ex.tip;
     }
-
     function getExerciseById(exId) { return exercises.find(e => e.id === exId) || extraExercises[exId] || null; }
     function getAllExercises() { return [...exercises, ...Object.values(extraExercises)]; }
 
     function getProfileExercises(profileId = state.activeProfileId) {
         const meta = PROFILE_META.find(m => m.id === profileId);
         const overrides = (meta && meta.overrides) ? meta.overrides : {};
-        const list = exercises.map(ex => {
-            const rep = overrides[ex.id] ? getExerciseById(overrides[ex.id]) : null;
-            return rep || ex;
-        });
+        const list = exercises.map(ex => (overrides[ex.id] && getExerciseById(overrides[ex.id])) || ex);
         if (meta && Array.isArray(meta.extraIds)) {
             meta.extraIds.forEach(id => {
                 const extraEx = getExerciseById(id);
@@ -459,19 +440,15 @@
         }
         return list;
     }
-
     function getProgramTotalExercises(profileId = state.activeProfileId) {
         const count = getProfileExercises(profileId).length;
         return Object.values(weeklyProgression).reduce((sum, w) => sum + (w.rounds * 3 * count), 0);
     }
-
     function getActiveExercises(coreOnly = state.coreOnly, profileId = state.activeProfileId) {
         const list = getProfileExercises(profileId);
         return coreOnly ? list.filter(ex => ex.cat === 'CORE') : list;
     }
-
-    function normalizeDifficulty(val) { const num = Number(val); return (num === 0.8 || num === 1 || num === 1.25) ? num : 1; }
-
+    function normalizeDifficulty(val) { const n = Number(val); return (n === 0.8 || n === 1 || n === 1.25) ? n : 1; }
     function getTargetValue(week, ex, difficulty = state.difficulty) {
         const base = weeklyProgression[week][ex.id];
         const raw = base * normalizeDifficulty(difficulty);
@@ -479,43 +456,30 @@
         const minVal = ex.type === 'time' ? 10 : 4;
         return mustBeEven ? Math.max(minVal, Math.round(raw / 2) * 2) : Math.max(minVal, Math.round(raw));
     }
-
-    function getStartOfDayMs(dateObj) { return new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()).getTime(); }
-
-    function getMondayStartMs(dateObj) {
-        const day = dateObj.getDay();
-        const diffToMonday = day === 0 ? -6 : 1 - day;
-        return new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate() + diffToMonday, 0, 0, 0, 0).getTime();
+    function getStartOfDayMs(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
+    function getMondayStartMs(d) {
+        const day = d.getDay(), diff = day === 0 ? -6 : 1 - day;
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate() + diff, 0, 0, 0, 0).getTime();
     }
-
     function getDaysSinceLastWorkout(history = state.history) {
         const valid = getWorkoutHistory(history).filter(h => h.date && !isNaN(new Date(h.date).getTime()));
-        if (valid.length === 0) return null;
-        let maxTs = 0;
-        valid.forEach(h => { const ts = new Date(h.date).getTime(); if (ts > maxTs) maxTs = ts; });
+        if (!valid.length) return null;
+        const maxTs = Math.max(...valid.map(h => new Date(h.date).getTime()));
         return Math.max(0, Math.round((getStartOfDayMs(new Date()) - getStartOfDayMs(new Date(maxTs))) / 86400000));
     }
-
-    function formatDaysAgoLabel(days) {
-        if (days === null) return 'Nog niet';
-        if (days === 0) return 'Vandaag';
-        if (days === 1) return 'Gisteren';
-        return `${days}d geleden`;
-    }
+    function formatDaysAgoLabel(days) { return days === null ? 'Nog niet' : days === 0 ? 'Vandaag' : days === 1 ? 'Gisteren' : `${days}d geleden`; }
 
     /* ================= SUPABASE CLOUD SYNC ================= */
     function getBaseSupabaseUrl() { return SUPABASE_URL.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, ''); }
     function getSupabaseHeaders(extra = {}) {
-        const headers = { 'apikey': SUPABASE_ANON_KEY, ...extra };
-        if (SUPABASE_ANON_KEY.startsWith('eyJ')) headers['Authorization'] = `Bearer ${SUPABASE_ANON_KEY}`;
-        return headers;
+        const h = { 'apikey': SUPABASE_ANON_KEY, ...extra };
+        if (SUPABASE_ANON_KEY.startsWith('eyJ')) h['Authorization'] = `Bearer ${SUPABASE_ANON_KEY}`;
+        return h;
     }
     function isSupabaseConfigured() { return SUPABASE_URL.startsWith('http') && !SUPABASE_ANON_KEY.includes('PLAK_HIER'); }
-
-    function createDefaultProfile(meta) {
-        return { id: meta.id, name: meta.name, current_week: 1, difficulty: 1, total_exercises_done: 0, history: [], muted: false, updated_at: null, pendingSync: false };
+    function createDefaultProfile(m) {
+        return { id: m.id, name: m.name, current_week: 1, difficulty: 1, total_exercises_done: 0, history: [], muted: false, updated_at: null, pendingSync: false };
     }
-
     function loadLocalCache() {
         PROFILE_META.forEach(m => { profilesMap[m.id] = createDefaultProfile(m); });
         try {
@@ -528,50 +492,31 @@
             }
         } catch (e) {}
     }
-
     function writeLocalCache() { try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(profilesMap)); } catch (e) {} }
 
     function updateSyncIndicators(status, customText) {
         cloudStatus = status;
-        const badge = document.getElementById('syncStatusBadge');
-        const dashStatus = document.getElementById('dashCloudStatus');
-        if (status === 'synced') {
-            badge.className = 'sync-badge'; badge.innerText = customText || '☁️ CLOUD VERBONDEN';
-            dashStatus.style.color = 'var(--accent-cyan)'; dashStatus.innerText = '☁️ CLOUD SYNC ACTIEF';
-        } else if (status === 'local') {
-            badge.className = 'sync-badge local'; badge.innerText = customText || '💾 LOKALE MODUS';
-            dashStatus.style.color = 'var(--accent-gold)'; dashStatus.innerText = '💾 LOKALE MODUS';
-        } else {
-            badge.className = 'sync-badge error'; badge.innerText = customText || '⚠️ OFFLINE — LOKALE CACHE';
-            dashStatus.style.color = '#ff8b95'; dashStatus.innerText = '⚠️ OFFLINE CACHE';
-        }
+        const b = document.getElementById('syncStatusBadge'), d = document.getElementById('dashCloudStatus');
+        if (status === 'synced') { b.className = 'sync-badge'; b.innerText = customText || '☁️ CLOUD VERBONDEN'; d.style.color = 'var(--accent-cyan)'; d.innerText = '☁️ CLOUD SYNC ACTIEF'; }
+        else if (status === 'local') { b.className = 'sync-badge local'; b.innerText = customText || '💾 LOKALE MODUS'; d.style.color = 'var(--accent-gold)'; d.innerText = '💾 LOKALE MODUS'; }
+        else { b.className = 'sync-badge error'; b.innerText = customText || '⚠️ OFFLINE — LOKALE CACHE'; d.style.color = '#ff8b95'; d.innerText = '⚠️ OFFLINE CACHE'; }
     }
-
-    function buildCloudPayload(profile) {
-        const payload = {
-            id: profile.id, name: profile.name, current_week: profile.current_week,
-            total_exercises_done: profile.total_exercises_done, history: profile.history,
-            muted: profile.muted, updated_at: profile.updated_at || new Date().toISOString()
-        };
-        if (supabaseHasDifficultyCol) payload.difficulty = normalizeDifficulty(profile.difficulty);
-        return payload;
+    function buildCloudPayload(p) {
+        const pl = { id: p.id, name: p.name, current_week: p.current_week, total_exercises_done: p.total_exercises_done, history: p.history, muted: p.muted, updated_at: p.updated_at || new Date().toISOString() };
+        if (supabaseHasDifficultyCol) pl.difficulty = normalizeDifficulty(p.difficulty);
+        return pl;
     }
-
-    async function pushProfileRecordToCloud(profile) {
+    async function pushProfileRecordToCloud(p) {
         if (!isSupabaseConfigured()) return false;
         try {
             const res = await fetch(`${getBaseSupabaseUrl()}/rest/v1/${TABLE_NAME}`, {
-                method: 'POST',
-                headers: getSupabaseHeaders({ 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' }),
-                body: JSON.stringify(buildCloudPayload(profile))
+                method: 'POST', headers: getSupabaseHeaders({ 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' }),
+                body: JSON.stringify(buildCloudPayload(p))
             });
             if (!res.ok) throw new Error('HTTP ' + res.status);
-            profile.pendingSync = false; writeLocalCache(); return true;
-        } catch (err) {
-            profile.pendingSync = true; writeLocalCache(); return false;
-        }
+            p.pendingSync = false; writeLocalCache(); return true;
+        } catch (err) { p.pendingSync = true; writeLocalCache(); return false; }
     }
-
     async function refreshProfilesFromCloud() {
         if (!isSupabaseConfigured()) { updateSyncIndicators('local'); renderProfileGrid(); return; }
         updateSyncIndicators('synced', '⏳ SYNCHRONISEREN...');
@@ -580,143 +525,111 @@
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const rows = await res.json();
             if (rows.length > 0 && Object.prototype.hasOwnProperty.call(rows[0], 'difficulty')) supabaseHasDifficultyCol = true;
-
             const toPushUp = [];
             rows.forEach(row => {
                 if (!profilesMap[row.id]) return;
                 const local = profilesMap[row.id];
-                const localTs = local.updated_at ? new Date(local.updated_at).getTime() : 0;
-                const cloudTs = row.updated_at ? new Date(row.updated_at).getTime() : 0;
-                if (local.pendingSync && localTs > cloudTs) toPushUp.push(local);
+                const lTs = local.updated_at ? new Date(local.updated_at).getTime() : 0;
+                const cTs = row.updated_at ? new Date(row.updated_at).getTime() : 0;
+                if (local.pendingSync && lTs > cTs) toPushUp.push(local);
                 else profilesMap[row.id] = {
                     id: row.id, name: local.name, current_week: row.current_week || 1,
                     difficulty: supabaseHasDifficultyCol ? normalizeDifficulty(row.difficulty) : normalizeDifficulty(local.difficulty),
-                    total_exercises_done: row.total_exercises_done || 0,
-                    history: Array.isArray(row.history) ? row.history : [],
+                    total_exercises_done: row.total_exercises_done || 0, history: Array.isArray(row.history) ? row.history : [],
                     muted: !!row.muted, updated_at: row.updated_at || null, pendingSync: false
                 };
             });
-            for (const pendingProfile of toPushUp) await pushProfileRecordToCloud(pendingProfile);
+            for (const p of toPushUp) await pushProfileRecordToCloud(p);
             writeLocalCache(); updateSyncIndicators('synced');
         } catch (err) { updateSyncIndicators('error'); }
         renderProfileGrid();
         if (state.activeProfileId && !state.isActive && !modalSessionId) syncActiveStateFromMap();
     }
-
     async function saveActiveProfile() {
         if (!state.activeProfileId) return;
         const meta = PROFILE_META.find(m => m.id === state.activeProfileId);
-        const record = {
+        const rec = {
             id: state.activeProfileId, name: meta ? meta.name : state.activeProfileId,
             current_week: state.currentWeek, difficulty: normalizeDifficulty(state.difficulty),
             total_exercises_done: state.totalExercisesDone, history: state.history,
             muted: state.muted, updated_at: new Date().toISOString(), pendingSync: true
         };
-        profilesMap[state.activeProfileId] = record;
-        writeLocalCache();
+        profilesMap[state.activeProfileId] = rec; writeLocalCache();
         if (!isSupabaseConfigured()) return;
-        const ok = await pushProfileRecordToCloud(record);
-        updateSyncIndicators(ok ? 'synced' : 'error');
+        updateSyncIndicators((await pushProfileRecordToCloud(rec)) ? 'synced' : 'error');
     }
-
     function syncActiveStateFromMap() {
         const p = profilesMap[state.activeProfileId];
         if (!p) return;
-        state.currentWeek = p.current_week || 1;
-        state.difficulty = normalizeDifficulty(p.difficulty);
+        state.currentWeek = p.current_week || 1; state.difficulty = normalizeDifficulty(p.difficulty);
         state.history = Array.isArray(p.history) ? p.history : [];
-        state.totalExercisesDone = p.total_exercises_done || 0;
-        state.muted = !!p.muted;
+        state.totalExercisesDone = p.total_exercises_done || 0; state.muted = !!p.muted;
         updateMuteButtons(); updateLevelUI(); renderDashboard();
     }
 
     /* ================= LIVE SESSIE-OPSLAG ================= */
     function upsertCurrentSessionInHistory(isComplete) {
         if (!state.activeSessionId) state.activeSessionId = generateSessionId();
-        const activeList = getActiveExercises();
-        const totalSteps = state.totalRounds * activeList.length;
+        const totalSteps = state.totalRounds * getActiveExercises().length;
         const dur = getCurrentSessionDurationSec();
         state.sessionDuration = dur;
-
-        const existingIdx = state.history.findIndex(h => h.sessionId && h.sessionId === state.activeSessionId);
-        const existing = existingIdx >= 0 ? state.history[existingIdx] : null;
-        const record = {
-            sessionId: state.activeSessionId,
-            date: existing ? existing.date : new Date().toISOString(),
+        const idx = state.history.findIndex(h => h.sessionId && h.sessionId === state.activeSessionId);
+        const ex = idx >= 0 ? state.history[idx] : null;
+        const rec = {
+            sessionId: state.activeSessionId, date: ex ? ex.date : new Date().toISOString(),
             week: state.currentWeek, rounds: state.totalRounds, difficulty: state.difficulty,
             duration: dur, partial: !isComplete, coreOnly: state.coreOnly,
             stepsDone: state.sessionStepsDone, totalSteps, completedIds: [...state.sessionCompletedIds],
-            rating: existing ? (Number(existing.rating) || 0) : 0,
-            note: existing ? (existing.note || '') : ''
+            rating: ex ? (Number(ex.rating) || 0) : 0, note: ex ? (ex.note || '') : ''
         };
-        if (existingIdx >= 0) state.history[existingIdx] = record;
-        else state.history.push(record);
-        return record;
+        if (idx >= 0) state.history[idx] = rec; else state.history.push(rec);
+        return rec;
     }
-
-    function findSessionById(sessionId) {
-        if (!sessionId) return null;
-        return state.history.find(h => h.sessionId && h.sessionId === sessionId) || null;
-    }
+    function findSessionById(id) { return id ? (state.history.find(h => h.sessionId === id) || null) : null; }
 
     /* ================= METRICS & FORMATTING ================= */
     function getStartOfCurrentWeekMs() { return getMondayStartMs(new Date()); }
-
-    function formatDurationShort(totalSeconds) {
-        if (!totalSeconds || totalSeconds <= 0) return '0m';
-        if (totalSeconds < 60) return '<1m';
-        const hrs = Math.floor(totalSeconds / 3600);
-        const mins = Math.floor((totalSeconds % 3600) / 60);
-        return hrs > 0 ? `${hrs}u ${mins}m` : `${mins}m`;
+    function formatDurationShort(sec) {
+        if (!sec || sec <= 0) return '0m';
+        if (sec < 60) return '<1m';
+        const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
+        return h > 0 ? `${h}u ${m}m` : `${m}m`;
     }
-
-    function formatRelativeTime(isoDate) {
-        if (!isoDate) return '';
-        const diffSec = Math.max(0, Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000));
-        if (diffSec < 60) return 'zojuist';
-        const mins = Math.floor(diffSec / 60);
-        if (mins < 60) return `${mins}m geleden`;
-        const hrs = Math.floor(mins / 60);
-        if (hrs < 24) return `${hrs}u geleden`;
-        const days = Math.floor(hrs / 24);
-        return days === 1 ? 'gisteren' : `${days}d geleden`;
+    function formatDurationExact(sec) {
+        const s = Math.max(0, Math.round(Number(sec) || 0));
+        if (s < 60) return `${s}s`;
+        const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+        if (h > 0) return `${h}u ${m}m`;
+        return r > 0 ? `${m}m ${r}s` : `${m}m`;
     }
-
-    function formatDateShort(isoDate) {
-        if (!isoDate) return 'Onbekend';
-        const d = new Date(isoDate);
-        if (isNaN(d.getTime())) return 'Onbekend';
-        return d.toLocaleDateString('nl-BE', { day: '2-digit', month: '2-digit' }) + ' ' +
-               d.toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' });
+    function formatRelativeTime(iso) {
+        if (!iso) return '';
+        const diff = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+        if (diff < 60) return 'zojuist';
+        const m = Math.floor(diff / 60); if (m < 60) return `${m}m geleden`;
+        const h = Math.floor(m / 60); if (h < 24) return `${h}u geleden`;
+        const d = Math.floor(h / 24); return d === 1 ? 'gisteren' : `${d}d geleden`;
     }
-
+    function formatDateShort(iso) {
+        if (!iso) return 'Onbekend';
+        const d = new Date(iso); if (isNaN(d.getTime())) return 'Onbekend';
+        return d.toLocaleDateString('nl-BE', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' });
+    }
     function getProfileMetrics(p) {
-        const history = getWorkoutHistory(p.history);
-        const weekStart = getStartOfCurrentWeekMs();
+        const history = getWorkoutHistory(p.history), weekStart = getStartOfCurrentWeekMs();
         let thisWeekCompleteCount = 0, thisWeekSeconds = 0, totalSeconds = 0, totalCompleteSessions = 0;
         history.forEach(h => {
-            const dur = Number(h.duration) || 0;
-            totalSeconds += dur;
+            const dur = Number(h.duration) || 0; totalSeconds += dur;
             if (!h.partial) totalCompleteSessions++;
-            if (h.date) {
-                const ts = new Date(h.date).getTime();
-                if (!isNaN(ts) && ts >= weekStart) {
-                    thisWeekSeconds += dur;
-                    if (!h.partial) thisWeekCompleteCount++;
-                }
-            }
+            if (h.date) { const ts = new Date(h.date).getTime(); if (!isNaN(ts) && ts >= weekStart) { thisWeekSeconds += dur; if (!h.partial) thisWeekCompleteCount++; } }
         });
         return { thisWeekCount: thisWeekCompleteCount, thisWeekSeconds, totalSeconds, totalSessions: history.length, totalCompleteSessions, exercisesDone: p.total_exercises_done || 0 };
     }
-
-    function getLevelInfoFor(totalExercisesDone, profileId = state.activeProfileId) {
-        const programTotal = getProgramTotalExercises(profileId);
-        const rawLevel = (totalExercisesDone / programTotal) * 100;
-        const level = Math.min(100, Math.floor(rawLevel) + 1);
-        const progress = level === 100 ? 100 : (rawLevel % 1) * 100;
-        const overallPct = Math.min(100, Math.round((totalExercisesDone / programTotal) * 100));
-        let rankName = RANKS[0].name;
-        for (const r of RANKS) { if (level >= r.min) rankName = r.name; }
+    function getLevelInfoFor(done, id = state.activeProfileId) {
+        const tot = getProgramTotalExercises(id), raw = (done / tot) * 100;
+        const level = Math.min(100, Math.floor(raw) + 1), progress = level === 100 ? 100 : (raw % 1) * 100;
+        const overallPct = Math.min(100, Math.round((done / tot) * 100));
+        let rankName = RANKS[0].name; for (const r of RANKS) if (level >= r.min) rankName = r.name;
         return { level, progress, overallPct, rankName };
     }
 
@@ -724,209 +637,116 @@
     function getRankedProfiles() {
         return PROFILE_META.map((meta, origIndex) => {
             const p = profilesMap[meta.id] || createDefaultProfile(meta);
-            const metrics = getProfileMetrics(p);
-            const info = getLevelInfoFor(metrics.exercisesDone, meta.id);
+            const metrics = getProfileMetrics(p), info = getLevelInfoFor(metrics.exercisesDone, meta.id);
             return { meta, p, metrics, info, origIndex };
-        }).sort((a, b) => {
-            if (b.info.overallPct !== a.info.overallPct) return b.info.overallPct - a.info.overallPct;
-            if (b.metrics.exercisesDone !== a.metrics.exercisesDone) return b.metrics.exercisesDone - a.metrics.exercisesDone;
-            if (b.metrics.thisWeekCount !== a.metrics.thisWeekCount) return b.metrics.thisWeekCount - a.metrics.thisWeekCount;
-            if (b.metrics.totalSeconds !== a.metrics.totalSeconds) return b.metrics.totalSeconds - a.metrics.totalSeconds;
-            return a.origIndex - b.origIndex;
-        });
+        }).sort((a, b) => (b.info.overallPct - a.info.overallPct) || (b.metrics.exercisesDone - a.metrics.exercisesDone) || (b.metrics.thisWeekCount - a.metrics.thisWeekCount) || (b.metrics.totalSeconds - a.metrics.totalSeconds) || (a.origIndex - b.origIndex));
     }
-
     function renderActivityFeed() {
         const events = [];
         PROFILE_META.forEach(meta => {
-            const p = profilesMap[meta.id];
-            if (!p) return;
+            const p = profilesMap[meta.id]; if (!p) return;
             getWorkoutHistory(p.history).forEach(h => {
-                if (!h.date) return;
-                events.push({
-                    name: meta.name, color: meta.color, week: h.week || 1,
-                    duration: Number(h.duration) || 0, partial: !!h.partial, coreOnly: !!h.coreOnly,
-                    rating: Number(h.rating) || 0, ts: new Date(h.date).getTime(), date: h.date
-                });
+                if (h.date) events.push({ name: meta.name, color: meta.color, week: h.week || 1, duration: Number(h.duration) || 0, partial: !!h.partial, coreOnly: !!h.coreOnly, rating: Number(h.rating) || 0, ts: new Date(h.date).getTime(), date: h.date });
             });
         });
-        const card = document.getElementById('activityFeedCard');
-        const list = document.getElementById('activityFeedList');
-        if (events.length === 0) { card.style.display = 'none'; return; }
-
+        const card = document.getElementById('activityFeedCard'), list = document.getElementById('activityFeedList');
+        if (!events.length) { card.style.display = 'none'; return; }
         events.sort((a, b) => b.ts - a.ts);
-        list.innerHTML = events.slice(0, 3).map(ev => {
-            const verb = ev.partial ? 'trainde' : 'voltooide';
-            const coreTxt = ev.coreOnly ? ' • Core' : '';
-            const starsHtml = ev.rating > 0 ? `<span class="feed-stars">${'★'.repeat(ev.rating)}</span>` : '';
-            return `<div class="feed-item"><div class="feed-text"><span style="color:${ev.color}; font-weight:900;">${ev.name}</span> ${verb} Week ${ev.week} (${formatDurationShort(ev.duration)})${coreTxt}${starsHtml}</div><div class="feed-time">${formatRelativeTime(ev.date)}</div></div>`;
-        }).join('');
+        list.innerHTML = events.slice(0, 3).map(ev => `<div class="feed-item"><div class="feed-text"><span style="color:${ev.color}; font-weight:900;">${ev.name}</span> ${ev.partial ? 'trainde' : 'voltooide'} Week ${ev.week} (${formatDurationShort(ev.duration)})${ev.coreOnly ? ' • Core' : ''}${ev.rating > 0 ? `<span class="feed-stars">${'★'.repeat(ev.rating)}</span>` : ''}</div><div class="feed-time">${formatRelativeTime(ev.date)}</div></div>`).join('');
         card.style.display = 'block';
     }
-
     function renderProfileGrid() {
-        const ranked = getRankedProfiles();
-        const maxScore = Math.max(1, ...ranked.map(r => r.metrics.exercisesDone));
-        const hasAnyActivity = ranked.some(r => r.metrics.exercisesDone > 0 || r.metrics.totalSessions > 0);
-        const groupWeekSessions = ranked.reduce((s, r) => s + r.metrics.thisWeekCount, 0);
-        const groupTotalSeconds = ranked.reduce((s, r) => s + r.metrics.totalSeconds, 0);
-        const weekSorted = [...ranked].sort((a, b) => b.metrics.thisWeekCount - a.metrics.thisWeekCount || b.metrics.thisWeekSeconds - a.metrics.thisWeekSeconds);
-        const weekTop = weekSorted[0], weekSecond = weekSorted[1];
-        const titleEl = document.getElementById('challengeTitle');
-        const subEl = document.getElementById('challengeSub');
-
-        if (groupWeekSessions === 0) {
-            titleEl.innerText = '⚡ NOG NIEMAND DEZE WEEK — PAK DE LEIDING!';
-            subEl.innerText = groupTotalSeconds > 0
-                ? `SAMEN GETRAIND: ${formatDurationShort(groupTotalSeconds)} • WIE START EERST?`
-                : 'DOEL: 3 TRAININGEN PER WEEK • WIE ZET DE EERSTE SCORE NEER?';
-        } else if (weekTop.metrics.thisWeekCount === weekSecond.metrics.thisWeekCount) {
-            const tiedNames = weekSorted.filter(r => r.metrics.thisWeekCount === weekTop.metrics.thisWeekCount).map(r => r.meta.name.toUpperCase()).join(' & ');
-            titleEl.innerText = `🔥 GEDEELDE KOPPOSITIE: ${tiedNames} (${weekTop.metrics.thisWeekCount}x)`;
-            subEl.innerText = `DEZE WEEK SAMEN: ${groupWeekSessions} SESSIES • TOTAAL: ${formatDurationShort(groupTotalSeconds)}`;
+        const ranked = getRankedProfiles(), maxScore = Math.max(1, ...ranked.map(r => r.metrics.exercisesDone));
+        const hasAny = ranked.some(r => r.metrics.exercisesDone > 0 || r.metrics.totalSessions > 0);
+        const groupWeek = ranked.reduce((s, r) => s + r.metrics.thisWeekCount, 0);
+        const groupSec = ranked.reduce((s, r) => s + r.metrics.totalSeconds, 0);
+        const ws = [...ranked].sort((a, b) => b.metrics.thisWeekCount - a.metrics.thisWeekCount || b.metrics.thisWeekSeconds - a.metrics.thisWeekSeconds);
+        const tEl = document.getElementById('challengeTitle'), sEl = document.getElementById('challengeSub');
+        if (groupWeek === 0) {
+            tEl.innerText = '⚡ NOG NIEMAND DEZE WEEK — PAK DE LEIDING!';
+            sEl.innerText = groupSec > 0 ? `SAMEN GETRAIND: ${formatDurationShort(groupSec)} • WIE START EERST?` : 'DOEL: 3 TRAININGEN PER WEEK • WIE ZET DE EERSTE SCORE NEER?';
+        } else if (ws[0].metrics.thisWeekCount === ws[1].metrics.thisWeekCount) {
+            const tied = ws.filter(r => r.metrics.thisWeekCount === ws[0].metrics.thisWeekCount).map(r => r.meta.name.toUpperCase()).join(' & ');
+            tEl.innerText = `🔥 GEDEELDE KOPPOSITIE: ${tied} (${ws[0].metrics.thisWeekCount}x)`;
+            sEl.innerText = `DEZE WEEK SAMEN: ${groupWeek} SESSIES • TOTAAL: ${formatDurationShort(groupSec)}`;
         } else {
-            const leadDiff = weekTop.metrics.thisWeekCount - weekSecond.metrics.thisWeekCount;
-            titleEl.innerText = `👑 KOPLOPER DEZE WEEK: ${weekTop.meta.name.toUpperCase()} (${weekTop.metrics.thisWeekCount}/3)`;
-            subEl.innerText = `+${leadDiff} VOOR OP ${weekSecond.meta.name.toUpperCase()} • TOTAAL SAMEN: ${formatDurationShort(groupTotalSeconds)}`;
+            tEl.innerText = `👑 KOPLOPER DEZE WEEK: ${ws[0].meta.name.toUpperCase()} (${ws[0].metrics.thisWeekCount}/3)`;
+            sEl.innerText = `+${ws[0].metrics.thisWeekCount - ws[1].metrics.thisWeekCount} VOOR OP ${ws[1].meta.name.toUpperCase()} • TOTAAL SAMEN: ${formatDurationShort(groupSec)}`;
         }
-
-        const grid = document.getElementById('profileGrid');
-        grid.innerHTML = '';
+        const grid = document.getElementById('profileGrid'); grid.innerHTML = '';
         ranked.forEach((item, idx) => {
-            const { meta, p, metrics, info } = item;
-            const isLeader = hasAnyActivity && idx === 0;
-            const barPct = hasAnyActivity ? Math.max(metrics.exercisesDone > 0 ? 8 : 0, Math.round((metrics.exercisesDone / maxScore) * 100)) : 0;
-            const diff = normalizeDifficulty(p.difficulty);
-            const diffTag = diff !== 1 ? `<span class="char-diff-tag">${DIFF_LABELS[diff]}</span>` : '';
-            let weekBoxClass = 'metric-box';
-            if (metrics.thisWeekCount >= 3) weekBoxClass += ' week-hot';
-            else if (metrics.thisWeekCount > 0) weekBoxClass += ' week-active';
-
+            const { meta, p, metrics, info } = item, isLeader = hasAny && idx === 0;
+            const barPct = hasAny ? Math.max(metrics.exercisesDone > 0 ? 8 : 0, Math.round((metrics.exercisesDone / maxScore) * 100)) : 0;
+            const diff = normalizeDifficulty(p.difficulty), diffTag = diff !== 1 ? `<span class="char-diff-tag">${DIFF_LABELS[diff]}</span>` : '';
+            const wCls = 'metric-box' + (metrics.thisWeekCount >= 3 ? ' week-hot' : (metrics.thisWeekCount > 0 ? ' week-active' : ''));
             const card = document.createElement('div');
             card.className = `char-card ${isLeader ? 'is-leader' : ''}`;
             card.style.setProperty('--char-color', meta.color);
             card.onclick = () => selectProfile(meta.id);
-            card.innerHTML = `
-                <div>
-                    <div class="char-top-badges"><span class="char-pos-badge">${isLeader ? '👑 #1' : '#' + (idx + 1)}</span><span class="char-lvl-badge">LVL ${info.level} • W${p.current_week || 1}</span></div>
-                    <div class="char-avatar">${meta.letter}</div>
-                    <div class="char-name">${meta.name}</div>
-                    <div class="char-rank">${info.rankName}${diffTag}</div>
-                </div>
-                <div>
-                    <div class="char-metrics">
-                        <div class="${weekBoxClass}"><div class="metric-val">${metrics.thisWeekCount}/3</div><div class="metric-lbl">DEZE WEEK</div></div>
-                        <div class="metric-box"><div class="metric-val">${formatDurationShort(metrics.totalSeconds)}</div><div class="metric-lbl">TOTAAL TIJD</div></div>
-                    </div>
-                    <div class="char-compare-wrap">
-                        <div class="char-compare-meta"><span>${metrics.totalSessions} SESSIES</span><span>${info.overallPct}%</span></div>
-                        <div class="char-compare-track"><div class="char-compare-fill" style="width:${barPct}%;"></div></div>
-                    </div>
-                </div>`;
+            card.innerHTML = `<div><div class="char-top-badges"><span class="char-pos-badge">${isLeader ? '👑 #1' : '#' + (idx + 1)}</span><span class="char-lvl-badge">LVL ${info.level} • W${p.current_week || 1}</span></div><div class="char-avatar">${meta.letter}</div><div class="char-name">${meta.name}</div><div class="char-rank">${info.rankName}${diffTag}</div></div><div><div class="char-metrics"><div class="${wCls}"><div class="metric-val">${metrics.thisWeekCount}/3</div><div class="metric-lbl">DEZE WEEK</div></div><div class="metric-box"><div class="metric-val">${formatDurationShort(metrics.totalSeconds)}</div><div class="metric-lbl">TOTAAL TIJD</div></div></div><div class="char-compare-wrap"><div class="char-compare-meta"><span>${metrics.totalSessions} SESSIES</span><span>${info.overallPct}%</span></div><div class="char-compare-track"><div class="char-compare-fill" style="width:${barPct}%;"></div></div></div></div>`;
             grid.appendChild(card);
         });
         renderActivityFeed();
     }
-
     async function selectProfile(profileId) {
         state.activeProfileId = profileId;
         const meta = PROFILE_META.find(m => m.id === profileId);
-        const banner = document.getElementById('activeUserBanner');
-        banner.style.setProperty('--active-color', meta.color);
+        document.getElementById('activeUserBanner').style.setProperty('--active-color', meta.color);
         document.getElementById('activeUserAvatar').innerText = meta.letter;
         document.getElementById('activeUserName').innerText = meta.name.toUpperCase();
         document.getElementById('startWorkoutBtn').innerText = `START TRAINING • ${meta.name.toUpperCase()} ▶`;
-        const gameNameEl = document.getElementById('gamePlayerName');
-        gameNameEl.innerText = meta.name.toUpperCase();
-        gameNameEl.style.color = meta.color;
+        const g = document.getElementById('gamePlayerName'); g.innerText = meta.name.toUpperCase(); g.style.color = meta.color;
         document.getElementById('statsSubtitle').innerText = `${meta.name.toUpperCase()} • OVERZICHT & GRAFIEKEN`;
-
         syncActiveStateFromMap();
         document.getElementById('profileScreen').classList.remove('active');
         document.getElementById('dashboardScreen').classList.add('active');
         if (isSupabaseConfigured()) await refreshProfilesFromCloud();
     }
-
     function openProfileSelect() {
         document.getElementById('dashboardScreen').classList.remove('active');
         document.getElementById('statsScreen').classList.remove('active');
         document.getElementById('profileScreen').classList.add('active');
-        renderProfileGrid();
-        if (isSupabaseConfigured()) refreshProfilesFromCloud();
+        renderProfileGrid(); if (isSupabaseConfigured()) refreshProfilesFromCloud();
     }
 
     /* ================= JPG-LADER ================= */
-    function getActiveImgSuffix() {
-        const meta = PROFILE_META.find(m => m.id === state.activeProfileId);
-        return (meta && meta.imgSuffix) ? meta.imgSuffix : '';
-    }
-
+    function getActiveImgSuffix() { const m = PROFILE_META.find(x => x.id === state.activeProfileId); return (m && m.imgSuffix) ? m.imgSuffix : ''; }
     function getJpgCandidates(exId) {
-        const suffix = getActiveImgSuffix();
-        const cacheKey = `${exId}${suffix}`;
-        if (preloadedSrcCache[cacheKey]) return [preloadedSrcCache[cacheKey]];
+        const suf = getActiveImgSuffix(), key = `${exId}${suf}`;
+        if (preloadedSrcCache[key]) return [preloadedSrcCache[key]];
         const list = [];
-        if (suffix) list.push(`img/${exId}${suffix}.jpg`, `img/${exId}${suffix}.jpeg`, `img/${exId}${suffix}.JPG`, `${exId}${suffix}.jpg`);
+        if (suf) list.push(`img/${exId}${suf}.jpg`, `img/${exId}${suf}.jpeg`, `img/${exId}${suf}.JPG`, `${exId}${suf}.jpg`);
         else if (exId === 'sumosquats') list.push(`img/sumosquats_man.jpg`, `img/sumosquats_man.jpeg`, `img/sumosquats_man.JPG`, `sumosquats_man.jpg`);
         list.push(`img/${exId}.jpg`, `img/${exId}.jpeg`, `img/${exId}.JPG`, `${exId}.jpg`, `${exId}.jpeg`, `${exId}.JPG`);
         return list;
     }
-
     function preloadExerciseJpg(exId) {
-        const cacheKey = `${exId}${getActiveImgSuffix()}`;
-        if (preloadedSrcCache[cacheKey]) return;
-        const candidates = getJpgCandidates(exId);
-        let idx = 0;
-        const probe = new Image();
-        function tryNext() {
-            if (idx >= candidates.length) return;
-            const src = candidates[idx++];
-            probe.onload = () => { preloadedSrcCache[cacheKey] = src; };
-            probe.onerror = tryNext;
-            probe.src = src;
-        }
-        tryNext();
+        const key = `${exId}${getActiveImgSuffix()}`; if (preloadedSrcCache[key]) return;
+        const cands = getJpgCandidates(exId); let idx = 0; const probe = new Image();
+        function next() { if (idx >= cands.length) return; const s = cands[idx++]; probe.onload = () => { preloadedSrcCache[key] = s; }; probe.onerror = next; probe.src = s; }
+        next();
     }
-
-    function loadExerciseJpg(imgEl, fallbackEl, pathEl, tipEl, ex, customTitle = 'UITVOERINGSTIP') {
-        const cacheKey = `${ex.id}${getActiveImgSuffix()}`;
-        const candidates = getJpgCandidates(ex.id);
-        let idx = 0;
+    function loadExerciseJpg(imgEl, fbEl, pathEl, tipEl, ex, customTitle = 'UITVOERINGSTIP') {
+        const key = `${ex.id}${getActiveImgSuffix()}`, cands = getJpgCandidates(ex.id); let idx = 0;
         imgEl.onload = null; imgEl.onerror = null;
-
         if (imgEl.id === 'playerImg') {
-            const iconEl = document.getElementById('playerImgIcon');
-            const titleEl = document.getElementById('playerImgTitle');
-            if (iconEl) iconEl.style.display = 'none';
-            if (titleEl) titleEl.innerText = customTitle;
-            if (pathEl) pathEl.style.display = 'inline-block';
+            const ic = document.getElementById('playerImgIcon'), ti = document.getElementById('playerImgTitle');
+            if (ic) ic.style.display = 'none'; if (ti) ti.innerText = customTitle; if (pathEl) pathEl.style.display = 'inline-block';
         }
-        if (pathEl) pathEl.innerText = candidates[0];
+        if (pathEl) pathEl.innerText = cands[0];
         if (tipEl) tipEl.innerText = getExerciseTipText(ex);
-
-        function showLoaded(src) {
-            preloadedSrcCache[cacheKey] = src;
-            imgEl.style.display = 'block';
-            if (fallbackEl) fallbackEl.style.display = 'none';
+        function show(s) { preloadedSrcCache[key] = s; imgEl.style.display = 'block'; if (fbEl) fbEl.style.display = 'none'; }
+        if (!preloadedSrcCache[key]) { imgEl.style.display = 'none'; if (fbEl) fbEl.style.display = 'flex'; }
+        function next() {
+            if (idx >= cands.length) { imgEl.style.display = 'none'; if (fbEl) fbEl.style.display = 'flex'; return; }
+            const s = cands[idx++]; imgEl.onload = () => show(s); imgEl.onerror = next; imgEl.src = s;
+            if (imgEl.complete && imgEl.naturalWidth > 0) show(s);
         }
-        if (!preloadedSrcCache[cacheKey]) {
-            imgEl.style.display = 'none';
-            if (fallbackEl) fallbackEl.style.display = 'flex';
-        }
-        function tryNext() {
-            if (idx >= candidates.length) { imgEl.style.display = 'none'; if (fallbackEl) fallbackEl.style.display = 'flex'; return; }
-            const src = candidates[idx++];
-            imgEl.onload = () => showLoaded(src);
-            imgEl.onerror = tryNext;
-            imgEl.src = src;
-            if (imgEl.complete && imgEl.naturalWidth > 0) showLoaded(src);
-        }
-        tryNext();
+        next();
     }
-
     function showWarmupCard(step) {
-        const imgEl = document.getElementById('playerImg');
-        imgEl.onload = null; imgEl.onerror = null; imgEl.removeAttribute('src'); imgEl.style.display = 'none';
+        const img = document.getElementById('playerImg');
+        img.onload = null; img.onerror = null; img.removeAttribute('src'); img.style.display = 'none';
         document.getElementById('playerImgFallback').style.display = 'flex';
         document.getElementById('playerImgIcon').style.display = 'block';
         document.getElementById('playerImgIcon').innerText = step.icon;
@@ -937,102 +757,50 @@
 
     /* ================= AUDIO & WAKE LOCK ================= */
     let audioCtx = null;
-    function getAudioCtx() {
-        try {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-        } catch (e) {}
-        return audioCtx;
-    }
-
-    function playTone(freq, duration = 0.12, type = 'sine', delay = 0, vol = 0.18) {
+    function getAudioCtx() { try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {} return audioCtx; }
+    function playTone(freq, dur = 0.12, type = 'sine', delay = 0, vol = 0.18) {
         if (state.muted) return;
         try {
-            const ctx = getAudioCtx();
-            if (!ctx) return;
-            const now = ctx.currentTime + delay;
-            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            const ctx = getAudioCtx(); if (!ctx) return;
+            const now = ctx.currentTime + delay, osc = ctx.createOscillator(), g = ctx.createGain();
             osc.type = type; osc.frequency.setValueAtTime(freq, now);
-            gain.gain.setValueAtTime(vol, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-            osc.connect(gain); gain.connect(ctx.destination);
-            osc.start(now); osc.stop(now + duration + 0.02);
+            g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + dur + 0.02);
         } catch (e) {}
     }
-
-    function playSuccessSound() {
-        playTone(392, 0.16, 'triangle', 0, 0.22); playTone(493.88, 0.16, 'triangle', 0.14, 0.22);
-        playTone(587.33, 0.2, 'triangle', 0.28, 0.22); playTone(783.99, 0.55, 'triangle', 0.44, 0.24);
-        playTone(392, 0.55, 'sine', 0.44, 0.15);
-    }
+    function playSuccessSound() { playTone(392, 0.16, 'triangle', 0, 0.22); playTone(493.88, 0.16, 'triangle', 0.14, 0.22); playTone(587.33, 0.2, 'triangle', 0.28, 0.22); playTone(783.99, 0.55, 'triangle', 0.44, 0.24); playTone(392, 0.55, 'sine', 0.44, 0.15); }
     function playStopSound() { playTone(330, 0.16, 'triangle', 0, 0.16); playTone(260, 0.28, 'triangle', 0.16, 0.16); }
-
     function toggleMute() { state.muted = !state.muted; saveActiveProfile(); updateMuteButtons(); }
-    function updateMuteButtons() {
-        const icon = state.muted ? '🔇' : '🔊';
-        document.getElementById('muteBtn').innerText = icon;
-        document.getElementById('playerMuteBtn').innerText = icon;
-    }
+    function updateMuteButtons() { const ic = state.muted ? '🔇' : '🔊'; document.getElementById('muteBtn').innerText = ic; document.getElementById('playerMuteBtn').innerText = ic; }
 
     let wakeLock = null;
     async function requestWakeLock() { try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {} }
-    async function releaseWakeLock() { try { if (wakeLock !== null) { await wakeLock.release(); wakeLock = null; } } catch (e) { wakeLock = null; } }
-
+    async function releaseWakeLock() { try { if (wakeLock) { await wakeLock.release(); wakeLock = null; } } catch (e) { wakeLock = null; } }
     document.addEventListener('visibilitychange', () => {
         if (!state.isActive) return;
         if (document.visibilityState === 'visible') { requestWakeLock(); tickWorkout(); }
         else if (!state.isStretchMode && state.sessionStepsDone > 0) { upsertCurrentSessionInHistory(false); saveActiveProfile(); }
     });
 
-    /* ================= DASHBOARD UI & DAGELIJKSE STRETCH-BOLLETJES ================= */
+    /* ================= DASHBOARD UI & STRETCH-BOLLETJES ================= */
     function renderStretchTracker() {
-        const container = document.getElementById('stretchDayDots');
-        const countEl = document.getElementById('stretchWeekCount');
-        if (!container) return;
-
-        const todayMs = getStartOfDayMs(new Date());
-        const mondayMs = getMondayStartMs(new Date());
-        const mondayDate = new Date(mondayMs);
-        const stretchedDays = new Set();
-
-        getStretchHistory(state.history).forEach(s => {
-            if (s.date && !isNaN(new Date(s.date).getTime())) {
-                stretchedDays.add(getStartOfDayMs(new Date(s.date)));
-            }
-        });
-
-        const dayLabels = ['MA', 'DI', 'WO', 'DO', 'VR', 'ZA', 'ZO'];
-        let doneCount = 0;
-        let html = '';
-
+        const cont = document.getElementById('stretchDayDots'), cntEl = document.getElementById('stretchWeekCount');
+        if (!cont) return;
+        const todayMs = getStartOfDayMs(new Date()), mon = new Date(getMondayStartMs(new Date()));
+        const stretched = new Set();
+        getStretchHistory(state.history).forEach(s => { if (s.date && !isNaN(new Date(s.date).getTime())) stretched.add(getStartOfDayMs(new Date(s.date))); });
+        const labels = ['MA', 'DI', 'WO', 'DO', 'VR', 'ZA', 'ZO']; let done = 0, html = '';
         for (let i = 0; i < 7; i++) {
-            const dMs = new Date(mondayDate.getFullYear(), mondayDate.getMonth(), mondayDate.getDate() + i).getTime();
-            const isDone = stretchedDays.has(dMs);
-            const isToday = dMs === todayMs;
-            if (isDone) doneCount++;
-
-            const bg = isDone
-                ? 'linear-gradient(135deg, #00f0ff, #38e54d)'
-                : 'rgba(255,255,255,0.05)';
-            const border = isDone
-                ? '2px solid #38e54d'
-                : (isToday ? '2px solid #ffc83d' : '1.5px solid rgba(255,255,255,0.2)');
-            const shadow = isDone ? '0 0 10px rgba(56,229,77,0.45)' : 'none';
-            const lblColor = isToday ? '#ffc83d' : (isDone ? '#38e54d' : 'var(--text-mute)');
-
-            html += `
-                <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
-                    <div style="width:32px; height:32px; border-radius:50%; background:${bg}; border:${border}; box-shadow:${shadow}; display:flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:900; color:#091810;">
-                        ${isDone ? '✓' : ''}
-                    </div>
-                    <span style="font-size:0.62rem; font-weight:800; color:${lblColor};">${dayLabels[i]}</span>
-                </div>`;
+            const dMs = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i).getTime();
+            const ok = stretched.has(dMs), isToday = dMs === todayMs; if (ok) done++;
+            const bg = ok ? 'linear-gradient(135deg, #00f0ff, #38e54d)' : 'rgba(255,255,255,0.05)';
+            const bd = ok ? '2px solid #38e54d' : (isToday ? '2px solid #ffc83d' : '1.5px solid rgba(255,255,255,0.2)');
+            const sh = ok ? '0 0 10px rgba(56,229,77,0.45)' : 'none';
+            const lc = isToday ? '#ffc83d' : (ok ? '#38e54d' : 'var(--text-mute)');
+            html += `<div style="display:flex; flex-direction:column; align-items:center; gap:5px;"><div style="width:32px; height:32px; border-radius:50%; background:${bg}; border:${bd}; box-shadow:${sh}; display:flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:900; color:#091810;">${ok ? '✓' : ''}</div><span style="font-size:0.62rem; font-weight:800; color:${lc};">${labels[i]}</span></div>`;
         }
-
-        container.innerHTML = html;
-        if (countEl) countEl.innerText = `${doneCount} / 7 DAGEN`;
+        cont.innerHTML = html; if (cntEl) cntEl.innerText = `${done} / 7 DAGEN`;
     }
-
     function updateLevelUI() {
         const info = getLevelInfoFor(state.totalExercisesDone, state.activeProfileId);
         document.getElementById('dashRankTitle').innerText = info.rankName;
@@ -1043,94 +811,56 @@
         document.getElementById('gameRankShort').innerText = info.rankName;
         document.getElementById('gameXpBar').style.width = `${info.progress}%`;
     }
-
     function updateOptionButtons() {
-        const totalProfileEx = getProfileExercises().length;
-        const wBtn = document.getElementById('warmupToggleBtn');
-        wBtn.classList.toggle('active-cyan', state.warmupEnabled);
+        const tot = getProfileExercises().length;
+        document.getElementById('warmupToggleBtn').classList.toggle('active-cyan', state.warmupEnabled);
         document.getElementById('warmupToggleSub').innerText = state.warmupEnabled ? 'AAN (+2 MIN)' : 'UIT';
-        const cBtn = document.getElementById('coreOnlyToggleBtn');
-        cBtn.classList.toggle('active-green', state.coreOnly);
-        document.getElementById('coreOnlyToggleSub').innerText = state.coreOnly ? 'ACTIEF (5 OEF.)' : `VOLLEDIG (${totalProfileEx} OEF.)`;
+        document.getElementById('coreOnlyToggleBtn').classList.toggle('active-green', state.coreOnly);
+        document.getElementById('coreOnlyToggleSub').innerText = state.coreOnly ? 'ACTIEF (5 OEF.)' : `VOLLEDIG (${tot} OEF.)`;
     }
-
     function toggleWarmup() { state.warmupEnabled = !state.warmupEnabled; updateOptionButtons(); }
     function toggleCoreOnly() { state.coreOnly = !state.coreOnly; renderDashboard(); }
-
-    function updateDifficultyUI() {
-        document.querySelectorAll('#diffSelector .diff-btn').forEach(btn => {
-            btn.classList.toggle('active', Number(btn.dataset.diff) === state.difficulty);
-        });
-    }
+    function updateDifficultyUI() { document.querySelectorAll('#diffSelector .diff-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.diff) === state.difficulty)); }
     function setDifficulty(val) { state.difficulty = normalizeDifficulty(val); saveActiveProfile(); renderDashboard(); }
 
     function renderProgressStars(workoutsThisWeek) {
-        const totalComplete = getWorkoutHistory(state.history).filter(h => !h.partial).length;
-        let stars = Math.min(3, workoutsThisWeek);
-        if (totalComplete >= 8) stars = Math.min(5, stars + 1);
-        if (totalComplete >= 16) stars = Math.min(5, stars + 1);
-        let html = '';
-        for (let i = 1; i <= 5; i++) html += `<span class="star ${i <= stars ? 'lit' : ''}">★</span>`;
+        const tot = getWorkoutHistory(state.history).filter(h => !h.partial).length;
+        let st = Math.min(3, workoutsThisWeek); if (tot >= 8) st = Math.min(5, st + 1); if (tot >= 16) st = Math.min(5, st + 1);
+        let html = ''; for (let i = 1; i <= 5; i++) html += `<span class="star ${i <= st ? 'lit' : ''}">★</span>`;
         document.getElementById('progressStars').innerHTML = html;
     }
-
     function renderDashboard() {
-        const weekData = weeklyProgression[state.currentWeek];
-        const activeList = getActiveExercises();
-
+        const wd = weeklyProgression[state.currentWeek], activeList = getActiveExercises();
         renderStretchTracker();
-
         document.getElementById('weekDisplay').innerText = `WEEK ${state.currentWeek}`;
         document.getElementById('weekSubtitle').innerText = WEEK_TITLES[state.currentWeek];
-        document.getElementById('roundsBadge').innerText = weekData.rounds === 2 ? '2 RONDES • OPBOUWFASE' : '3 RONDES • VOLLEDIG CIRCUIT';
+        document.getElementById('roundsBadge').innerText = wd.rounds === 2 ? '2 RONDES • OPBOUWFASE' : '3 RONDES • VOLLEDIG CIRCUIT';
         document.getElementById('circuitTitle').innerText = state.coreOnly ? `ALLEEN CORE (${activeList.length} OEFENINGEN)` : `TRAININGSCIRCUIT (${activeList.length} OEFENINGEN)`;
         document.getElementById('kbOptionalNotice').style.display = (isKettlebellOptionalProfile() && !state.coreOnly) ? 'block' : 'none';
+        updateDifficultyUI(); updateOptionButtons();
 
-        updateDifficultyUI();
-        updateOptionButtons();
-
-        const list = document.getElementById('previewList');
-        list.innerHTML = '';
+        const list = document.getElementById('previewList'); list.innerHTML = '';
         activeList.forEach((ex, idx) => {
             const val = getTargetValue(state.currentWeek, ex, state.difficulty);
-            let subTag = '';
-            if (isKettlebellExercise(ex.id)) subTag = '<span class="preview-sub-tag">KB 4 KG OPT.</span>';
-            else if (ex.id === 'hammercurls' || ex.id === 'tricepext') subTag = '<span class="preview-sub-tag">HALTER 10 KG</span>';
-            else if (ex.id === 'abwheel') subTag = '<span class="preview-sub-tag">AB ROLLER</span>';
-            else if (ex.id === 'pushup_handles') subTag = '<span class="preview-sub-tag">STEUNEN</span>';
-
-            const row = document.createElement('div');
-            row.className = 'preview-item';
-            row.onclick = () => openPreviewModal(ex.id);
-            row.innerHTML = `
-                <div class="preview-thumb-wrap"><img id="thumb_${ex.id}" alt="${ex.name}"><span class="thumb-badge" id="thumbFallback_${ex.id}" style="color:var(--accent-cyan);">${idx + 1}</span></div>
-                <div class="preview-info"><div class="preview-name">${ex.name}</div><span class="cat-pill cat-${ex.cat}">${ex.cat}</span>${subTag}</div>
-                <span class="preview-val">${val} ${ex.unit}</span>`;
+            let tag = '';
+            if (isKettlebellExercise(ex.id)) tag = '<span class="preview-sub-tag">KB 4 KG OPT.</span>';
+            else if (ex.id === 'hammercurls' || ex.id === 'tricepext') tag = '<span class="preview-sub-tag">HALTER 10 KG</span>';
+            else if (ex.id === 'abwheel') tag = '<span class="preview-sub-tag">AB ROLLER</span>';
+            else if (ex.id === 'pushup_handles') tag = '<span class="preview-sub-tag">STEUNEN</span>';
+            const row = document.createElement('div'); row.className = 'preview-item'; row.onclick = () => openPreviewModal(ex.id);
+            row.innerHTML = `<div class="preview-thumb-wrap"><img id="thumb_${ex.id}" alt="${ex.name}"><span class="thumb-badge" id="thumbFallback_${ex.id}" style="color:var(--accent-cyan);">${idx + 1}</span></div><div class="preview-info"><div class="preview-name">${ex.name}</div><span class="cat-pill cat-${ex.cat}">${ex.cat}</span>${tag}</div><span class="preview-val">${val} ${ex.unit}</span>`;
             list.appendChild(row);
             loadExerciseJpg(document.getElementById(`thumb_${ex.id}`), document.getElementById(`thumbFallback_${ex.id}`), null, null, ex);
         });
 
-        const completeThisWeek = getWorkoutHistory(state.history).filter(h => h.week === state.currentWeek && !h.partial).length;
-        const tracker = document.getElementById('weekTracker');
-        tracker.innerHTML = '';
-        const slots = Math.max(3, completeThisWeek);
-        for (let i = 0; i < slots; i++) {
-            const done = i < completeThisWeek;
-            tracker.innerHTML += `<div class="session-slot ${done ? 'completed' : ''}">${done ? '✓' : (i + 1)}</div>`;
-        }
-        renderProgressStars(completeThisWeek);
+        const doneW = getWorkoutHistory(state.history).filter(h => h.week === state.currentWeek && !h.partial).length;
+        const tr = document.getElementById('weekTracker'); tr.innerHTML = '';
+        for (let i = 0; i < Math.max(3, doneW); i++) tr.innerHTML += `<div class="session-slot ${i < doneW ? 'completed' : ''}">${i < doneW ? '✓' : (i + 1)}</div>`;
+        renderProgressStars(doneW);
     }
-
-    function changeWeek(dir) {
-        const next = state.currentWeek + dir;
-        if (next < 1 || next > 8) return;
-        state.currentWeek = next;
-        saveActiveProfile(); renderDashboard();
-    }
-
+    function changeWeek(dir) { const n = state.currentWeek + dir; if (n < 1 || n > 8) return; state.currentWeek = n; saveActiveProfile(); renderDashboard(); }
     function openPreviewModal(exId) {
-        const ex = getExerciseById(exId);
-        if (!ex) return;
+        const ex = getExerciseById(exId); if (!ex) return;
         document.getElementById('previewFallbackTitle').innerText = ex.name;
         loadExerciseJpg(document.getElementById('previewImg'), document.getElementById('previewImgFallback'), document.getElementById('previewImgPath'), document.getElementById('previewImgTip'), ex);
         document.getElementById('previewModal').classList.add('show');
@@ -1146,67 +876,49 @@
         state.round = 1; state.totalRounds = weeklyProgression[state.currentWeek].rounds;
         state.exIndex = 0; state.sessionStepsDone = 0; state.sessionCompletedIds = [];
         state.sessionElapsedBeforeResumeMs = 0; state.sessionResumedAtMs = Date.now(); state.sessionDuration = 0;
-
         document.getElementById('gameSessionLabel').innerText = 'SESSIE';
         resetEndButton(); updatePauseButton(); updateLevelUI(); updateSessionBar(); updateSessionClockUI();
-        preloadExerciseJpg(activeList[0].id);
-        if (activeList[1]) preloadExerciseJpg(activeList[1].id);
-
+        preloadExerciseJpg(activeList[0].id); if (activeList[1]) preloadExerciseJpg(activeList[1].id);
         document.getElementById('dashboardScreen').classList.remove('active');
         document.getElementById('playerScreen').classList.add('active');
         state.timerInterval = setInterval(tickWorkout, 200);
         if (state.warmupEnabled) startWarmupStep(); else startPrep();
     }
-
     function startStretchFromModal() {
-        const record = findSessionById(modalSessionId);
-        if (record) {
-            record.note = document.getElementById('sessionNoteInput').value.trim();
-            const advanceCb = document.getElementById('advanceWeekCheckbox');
-            if (advanceCb && advanceCb.checked && !record.partial && state.currentWeek < 8) state.currentWeek++;
+        const rec = findSessionById(modalSessionId);
+        if (rec) {
+            rec.note = document.getElementById('sessionNoteInput').value.trim();
+            const cb = document.getElementById('advanceWeekCheckbox');
+            if (cb && cb.checked && !rec.partial && state.currentWeek < 8) state.currentWeek++;
             saveActiveProfile();
         }
         modalSessionId = null; state.activeSessionId = null;
         document.getElementById('resultModal').classList.remove('show');
         startStretchSession('cooldown');
     }
-
     function startStretchSession(routineType = 'cooldown') {
         getAudioCtx(); requestWakeLock(); clearAllTimers();
-        state.isActive = true; state.isStretchMode = true;
-        state.stretchRoutineType = routineType === 'flex' ? 'flex' : 'cooldown';
+        state.isActive = true; state.isStretchMode = true; state.stretchRoutineType = routineType === 'flex' ? 'flex' : 'cooldown';
         state.stretchIndex = 0; state.isPaused = false;
         state.sessionElapsedBeforeResumeMs = 0; state.sessionResumedAtMs = Date.now(); state.sessionDuration = 0;
-
         const steps = getActiveStretchSteps();
         document.getElementById('gameSessionLabel').innerText = state.stretchRoutineType === 'flex' ? 'LENIGHEID' : 'STRETCH';
         resetEndButton(); updatePauseButton(); updateLevelUI(); updateStretchBar(); updateSessionClockUI();
-        preloadExerciseJpg(steps[0].id);
-        if (steps[1]) preloadExerciseJpg(steps[1].id);
-
+        preloadExerciseJpg(steps[0].id); if (steps[1]) preloadExerciseJpg(steps[1].id);
         document.getElementById('dashboardScreen').classList.remove('active');
         document.getElementById('playerScreen').classList.add('active');
         state.timerInterval = setInterval(tickWorkout, 200);
         startStretchPrep();
     }
-
     function updateStretchBar() {
-        const total = getActiveStretchSteps().length;
-        document.getElementById('gameSessionBar').style.width = `${Math.min(100, (state.stretchIndex / total) * 100)}%`;
-        document.getElementById('gameSessionText').innerText = `${state.stretchIndex}/${total}`;
+        const tot = getActiveStretchSteps().length;
+        document.getElementById('gameSessionBar').style.width = `${Math.min(100, (state.stretchIndex / tot) * 100)}%`;
+        document.getElementById('gameSessionText').innerText = `${state.stretchIndex}/${tot}`;
     }
-
-    function preloadUpcomingStretch() {
-        const steps = getActiveStretchSteps();
-        if (state.stretchIndex < steps.length - 1) preloadExerciseJpg(steps[state.stretchIndex + 1].id);
-    }
-
+    function preloadUpcomingStretch() { const s = getActiveStretchSteps(); if (state.stretchIndex < s.length - 1) preloadExerciseJpg(s[state.stretchIndex + 1].id); }
     function startStretchPrep() {
-        const steps = getActiveStretchSteps();
-        const st = steps[state.stretchIndex];
-        const cardTitle = state.stretchRoutineType === 'flex' ? 'SOEPELE BENEN' : 'COOLING-DOWN STRETCH';
+        const steps = getActiveStretchSteps(), st = steps[state.stretchIndex];
         updateStretchBar();
-
         document.getElementById('playerScreen').className = 'screen active state-rest';
         document.getElementById('phaseBanner').innerText = 'KLAARMAKEN STRETCH';
         document.getElementById('roundDisplay').innerText = `STRETCH ${state.stretchIndex + 1} / ${steps.length}`;
@@ -1214,105 +926,70 @@
         document.getElementById('timerUnit').innerText = 'SEC';
         document.getElementById('splitNote').innerText = st.splitSwitch ? `${st.duration}s LINKS + ${SIDE_SWITCH_TIME}s WISSEL + ${st.duration}s RECHTS` : `${st.duration} SEC RUSTIG AANHOUDEN`;
         document.getElementById('actionBtn').style.display = 'none';
-        const skipBtn = document.getElementById('skipBtn');
-        skipBtn.innerText = 'START STRETCH NU ▶'; skipBtn.style.display = 'block';
-
-        loadExerciseJpg(document.getElementById('playerImg'), document.getElementById('playerImgFallback'), document.getElementById('playerImgPath'), document.getElementById('playerImgTip'), st, cardTitle);
-        preloadUpcomingStretch();
-        startTimedPhase('stretch_prep', STRETCH_PREP_TIME);
+        const sb = document.getElementById('skipBtn'); sb.innerText = 'START STRETCH NU ▶'; sb.style.display = 'block';
+        loadExerciseJpg(document.getElementById('playerImg'), document.getElementById('playerImgFallback'), document.getElementById('playerImgPath'), document.getElementById('playerImgTip'), st, state.stretchRoutineType === 'flex' ? 'SOEPELE BENEN' : 'COOLING-DOWN STRETCH');
+        preloadUpcomingStretch(); startTimedPhase('stretch_prep', STRETCH_PREP_TIME);
     }
-
     function startStretchActive() {
-        const steps = getActiveStretchSteps();
-        const st = steps[state.stretchIndex];
-        const cardTitle = state.stretchRoutineType === 'flex' ? 'SOEPELE BENEN' : 'COOLING-DOWN STRETCH';
+        const steps = getActiveStretchSteps(), st = steps[state.stretchIndex];
         document.getElementById('roundDisplay').innerText = `STRETCH ${state.stretchIndex + 1} / ${steps.length}`;
-        document.getElementById('exStatusLine').innerText = st.name;
-        document.getElementById('timerUnit').innerText = 'SEC';
+        document.getElementById('exStatusLine').innerText = st.name; document.getElementById('timerUnit').innerText = 'SEC';
         document.getElementById('actionBtn').style.display = 'none';
-        loadExerciseJpg(document.getElementById('playerImg'), document.getElementById('playerImgFallback'), document.getElementById('playerImgPath'), document.getElementById('playerImgTip'), st, cardTitle);
+        loadExerciseJpg(document.getElementById('playerImg'), document.getElementById('playerImgFallback'), document.getElementById('playerImgPath'), document.getElementById('playerImgTip'), st, state.stretchRoutineType === 'flex' ? 'SOEPELE BENEN' : 'COOLING-DOWN STRETCH');
         preloadUpcomingStretch();
-
-        const skipBtn = document.getElementById('skipBtn');
+        const sb = document.getElementById('skipBtn');
         document.getElementById('playerScreen').className = 'screen active state-work';
         if (st.splitSwitch) {
             document.getElementById('phaseBanner').innerText = 'STRETCH LINKS';
             document.getElementById('splitNote').innerText = `ADEM RUSTIG DOOR • DAARNA ${SIDE_SWITCH_TIME}s WISSEL`;
-            skipBtn.innerText = 'NAAR RECHTS ⏭'; skipBtn.style.display = 'block';
-            startTimedPhase('stretch_half1', st.duration);
+            sb.innerText = 'NAAR RECHTS ⏭'; sb.style.display = 'block'; startTimedPhase('stretch_half1', st.duration);
         } else {
             document.getElementById('phaseBanner').innerText = 'HOUD RUSTIG AAN';
             document.getElementById('splitNote').innerText = 'RUSTIG UITADEMEN • GEEN PIJN FORCEREN';
-            skipBtn.innerText = state.stretchIndex < steps.length - 1 ? 'VOLGENDE STRETCH ⏭' : 'AFRONDEN ✓';
-            skipBtn.style.display = 'block';
-            startTimedPhase('stretch_hold', st.duration);
+            sb.innerText = state.stretchIndex < steps.length - 1 ? 'VOLGENDE STRETCH ⏭' : 'AFRONDEN ✓';
+            sb.style.display = 'block'; startTimedPhase('stretch_hold', st.duration);
         }
     }
-
     function startStretchSwitch() {
         const st = getActiveStretchSteps()[state.stretchIndex];
         document.getElementById('playerScreen').className = 'screen active state-rest';
         document.getElementById('phaseBanner').innerText = 'WISSEL VAN KANT';
         document.getElementById('exStatusLine').innerText = `WISSEL • ${st.name}`;
         document.getElementById('splitNote').innerText = `STRAKS RECHTS • ${st.duration} SEC`;
-        document.getElementById('timerUnit').innerText = 'SEC';
-        document.getElementById('actionBtn').style.display = 'none';
-        const skipBtn = document.getElementById('skipBtn');
-        skipBtn.innerText = 'IK ZIT KLAAR ▶'; skipBtn.style.display = 'block';
+        document.getElementById('timerUnit').innerText = 'SEC'; document.getElementById('actionBtn').style.display = 'none';
+        const sb = document.getElementById('skipBtn'); sb.innerText = 'IK ZIT KLAAR ▶'; sb.style.display = 'block';
         startTimedPhase('stretch_switch', SIDE_SWITCH_TIME);
     }
-
     function startStretchSecondHalf() {
-        const steps = getActiveStretchSteps();
-        const st = steps[state.stretchIndex];
+        const steps = getActiveStretchSteps(), st = steps[state.stretchIndex];
         document.getElementById('playerScreen').className = 'screen active state-work';
         document.getElementById('phaseBanner').innerText = 'STRETCH RECHTS';
         document.getElementById('exStatusLine').innerText = st.name;
         document.getElementById('splitNote').innerText = 'ADEM RUSTIG DOOR • GEEN PIJN, WEL REK';
-        document.getElementById('timerUnit').innerText = 'SEC';
-        document.getElementById('actionBtn').style.display = 'none';
-        const skipBtn = document.getElementById('skipBtn');
-        skipBtn.innerText = state.stretchIndex < steps.length - 1 ? 'VOLGENDE STRETCH ⏭' : 'AFRONDEN ✓';
-        skipBtn.style.display = 'block';
+        document.getElementById('timerUnit').innerText = 'SEC'; document.getElementById('actionBtn').style.display = 'none';
+        const sb = document.getElementById('skipBtn'); sb.innerText = state.stretchIndex < steps.length - 1 ? 'VOLGENDE STRETCH ⏭' : 'AFRONDEN ✓'; sb.style.display = 'block';
         startTimedPhase('stretch_half2', st.duration);
     }
-
     function nextStretchStep() {
         const steps = getActiveStretchSteps();
         if (state.stretchIndex < steps.length - 1) { state.stretchIndex++; startStretchPrep(); }
         else { state.stretchIndex = steps.length; updateStretchBar(); concludeStretch(true); }
     }
-
     function concludeStretch(isComplete) {
-        const dur = getCurrentSessionDurationSec();
-        const routineType = state.stretchRoutineType;
-        const totalCount = getActiveStretchSteps().length;
+        const dur = getCurrentSessionDurationSec(), rt = state.stretchRoutineType, tot = getActiveStretchSteps().length;
         state.isActive = false; state.isStretchMode = false; clearAllTimers(); releaseWakeLock(); resetEndButton();
-
         if (!isComplete) { playStopSound(); closeResultModalToDashboard(); return; }
-
-        // STRETCH LOGGEN VOOR HET DAGBOLLETJE (CLOUD SYNC)
-        state.history.push({
-            sessionId: generateSessionId(),
-            type: 'stretch',
-            stretchMode: routineType,
-            date: new Date().toISOString(),
-            duration: dur
-        });
-        saveActiveProfile();
-
-        playSuccessSound(); modalSessionId = null;
+        state.history.push({ sessionId: generateSessionId(), type: 'stretch', stretchMode: rt, date: new Date().toISOString(), duration: dur });
+        saveActiveProfile(); playSuccessSound(); modalSessionId = null;
         document.getElementById('resultModalBox').className = 'modal-box partial';
-        document.getElementById('modalTitle').innerText = routineType === 'flex' ? 'SOEPELE BENEN KLAAR!' : 'COOLING-DOWN KLAAR!';
-        document.getElementById('modalSubBanner').innerText = `${totalCount} VAN ${totalCount} STRETCHES • DAGBOLLETJE INGEKLEURD ✓`;
-        document.getElementById('modalText').innerText = routineType === 'flex'
+        document.getElementById('modalTitle').innerText = rt === 'flex' ? 'SOEPELE BENEN KLAAR!' : 'COOLING-DOWN KLAAR!';
+        document.getElementById('modalSubBanner').innerText = `${tot} VAN ${tot} STRETCHES • DAGBOLLETJE INGEKLEURD ✓`;
+        document.getElementById('modalText').innerText = rt === 'flex'
             ? 'Kuiten, bil, hamstrings, knieën en heupen zijn weer losgemaakt — weer een stap dichter bij de grond raken!'
             : 'Kuiten, hamstrings, heupbuigers, schouders en onderrug zijn weer lekker los. Goed voor je herstel!';
-        document.getElementById('ratingBox').style.display = 'none';
-        document.getElementById('sessionNoteInput').style.display = 'none';
-        document.getElementById('nextWeekBox').style.display = 'none';
-        document.getElementById('startStretchAfterBtn').style.display = 'none';
-        document.getElementById('discardSessionBtn').style.display = 'none';
+        ['ratingBox', 'sessionNoteInput', 'nextWeekBox', 'openSummaryCardBtn', 'startStretchAfterBtn', 'discardSessionBtn'].forEach(id => {
+            document.getElementById(id).style.display = 'none';
+        });
         document.getElementById('saveSessionBtn').innerText = 'TERUG NAAR DASHBOARD';
         document.getElementById('resultModal').classList.add('show');
     }
@@ -1321,52 +998,36 @@
         if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
         if (state.stopConfirmTimeout) { clearTimeout(state.stopConfirmTimeout); state.stopConfirmTimeout = null; }
     }
-
     function getCurrentSessionDurationSec() {
         if (!state.isActive) return state.sessionDuration;
         const activeMs = state.isPaused ? 0 : Math.max(0, Date.now() - state.sessionResumedAtMs);
         return Math.floor((state.sessionElapsedBeforeResumeMs + activeMs) / 1000);
     }
-
     function updateSessionClockUI() {
         state.sessionDuration = getCurrentSessionDurationSec();
-        const m = Math.floor(state.sessionDuration / 60).toString().padStart(2, '0');
-        const s = (state.sessionDuration % 60).toString().padStart(2, '0');
-        document.getElementById('sessionTimerDisplay').innerText = `${m}:${s}`;
+        document.getElementById('sessionTimerDisplay').innerText = `${Math.floor(state.sessionDuration / 60).toString().padStart(2, '0')}:${(state.sessionDuration % 60).toString().padStart(2, '0')}`;
     }
-
     function updateSessionBar() {
-        const totalSteps = state.totalRounds * getActiveExercises().length;
-        document.getElementById('gameSessionBar').style.width = `${Math.min(100, (state.sessionStepsDone / totalSteps) * 100)}%`;
-        document.getElementById('gameSessionText').innerText = `${state.sessionStepsDone}/${totalSteps}`;
+        const tot = state.totalRounds * getActiveExercises().length;
+        document.getElementById('gameSessionBar').style.width = `${Math.min(100, (state.sessionStepsDone / tot) * 100)}%`;
+        document.getElementById('gameSessionText').innerText = `${state.sessionStepsDone}/${tot}`;
     }
-
     function updatePrevButtonState() {
         const btn = document.getElementById('prevBtn');
         if (state.isStretchMode) { btn.disabled = (state.stretchIndex === 0 && state.phase === 'stretch_prep'); return; }
-        const atVeryStartWarmup = state.phase === 'warmup' && state.warmupIndex === 0;
-        const atVeryStartWorkout = !state.warmupEnabled && state.round === 1 && state.exIndex === 0 && state.phase === 'prep';
-        btn.disabled = atVeryStartWarmup || atVeryStartWorkout;
+        btn.disabled = (state.phase === 'warmup' && state.warmupIndex === 0) || (!state.warmupEnabled && state.round === 1 && state.exIndex === 0 && state.phase === 'prep');
     }
-
-    function preloadUpcomingExercise() {
-        const activeList = getActiveExercises();
-        preloadExerciseJpg(activeList[state.exIndex < activeList.length - 1 ? state.exIndex + 1 : 0].id);
+    function preloadUpcomingExercise() { const a = getActiveExercises(); preloadExerciseJpg(a[state.exIndex < a.length - 1 ? state.exIndex + 1 : 0].id); }
+    function startTimedPhase(phaseName, sec) {
+        state.phase = phaseName; state.phaseTotalTime = sec; state.phaseEndTime = Date.now() + sec * 1000;
+        state.remainingMsOnPause = sec * 1000; state.lastAnnouncedSec = sec;
+        renderTimerProgress(sec * 1000); updatePrevButtonState();
     }
-
-    function startTimedPhase(phaseName, durationSec) {
-        state.phase = phaseName; state.phaseTotalTime = durationSec;
-        state.phaseEndTime = Date.now() + durationSec * 1000; state.remainingMsOnPause = durationSec * 1000;
-        state.lastAnnouncedSec = durationSec;
-        renderTimerProgress(durationSec * 1000); updatePrevButtonState();
-    }
-
     function renderTimerProgress(msLeft) {
         document.getElementById('timerDisplay').innerText = Math.max(0, Math.ceil(msLeft / 1000));
-        const totalMs = state.phaseTotalTime * 1000;
-        document.getElementById('timerBarFill').style.width = `${Math.max(0, Math.min(100, totalMs > 0 ? (msLeft / totalMs) * 100 : 0))}%`;
+        const t = state.phaseTotalTime * 1000;
+        document.getElementById('timerBarFill').style.width = `${Math.max(0, Math.min(100, t > 0 ? (msLeft / t) * 100 : 0))}%`;
     }
-
     function startWarmupStep() {
         const step = WARMUP_STEPS[state.warmupIndex];
         document.getElementById('playerScreen').className = 'screen active state-warmup';
@@ -1376,39 +1037,25 @@
         document.getElementById('timerUnit').innerText = 'SEC';
         document.getElementById('splitNote').innerText = 'RUSTIG LOSMAKEN VOOR DE START';
         document.getElementById('actionBtn').style.display = 'none';
-        const skipBtn = document.getElementById('skipBtn');
-        skipBtn.innerText = 'SLA STAP OVER ⏭'; skipBtn.style.display = 'block';
-        showWarmupCard(step);
-        startTimedPhase('warmup', step.duration);
+        const sb = document.getElementById('skipBtn'); sb.innerText = 'SLA STAP OVER ⏭'; sb.style.display = 'block';
+        showWarmupCard(step); startTimedPhase('warmup', step.duration);
     }
-
     function tickWorkout() {
         if (!state.isActive || state.isPaused) return;
         updateSessionClockUI();
         if (!TIMED_PHASES.includes(state.phase)) return;
-
-        const msLeft = Math.max(0, state.phaseEndTime - Date.now());
-        const secLeft = Math.ceil(msLeft / 1000);
+        const msLeft = Math.max(0, state.phaseEndTime - Date.now()), secLeft = Math.ceil(msLeft / 1000);
         renderTimerProgress(msLeft);
-
         if (secLeft !== state.lastAnnouncedSec) {
             state.lastAnnouncedSec = secLeft;
-            if (state.phase === 'prep' || state.phase === 'side_switch' || state.phase === 'stretch_prep' || state.phase === 'stretch_switch') {
-                if (secLeft > 0 && secLeft <= 3) playTone(600, 0.08);
-            } else if (state.phase === 'round_rest') {
-                if (secLeft > 0 && secLeft <= 5) playTone(600, 0.08);
-            } else if (state.phase === 'stretch_half1' || state.phase === 'stretch_half2' || state.phase === 'stretch_hold') {
-                if (secLeft > 0 && secLeft <= 3) playTone(740, 0.08);
-            } else if (state.phase === 'warmup' || state.phase === 'work' || state.phase === 'work_half1' || state.phase === 'work_half2') {
-                if (secLeft > 0 && secLeft <= 3) playTone(880, 0.09);
-            }
+            if (['prep', 'side_switch', 'stretch_prep', 'stretch_switch'].includes(state.phase) && secLeft > 0 && secLeft <= 3) playTone(600, 0.08);
+            else if (state.phase === 'round_rest' && secLeft > 0 && secLeft <= 5) playTone(600, 0.08);
+            else if (['stretch_half1', 'stretch_half2', 'stretch_hold'].includes(state.phase) && secLeft > 0 && secLeft <= 3) playTone(740, 0.08);
+            else if (['warmup', 'work', 'work_half1', 'work_half2'].includes(state.phase) && secLeft > 0 && secLeft <= 3) playTone(880, 0.09);
         }
-
         if (msLeft <= 0) {
-            if (state.phase === 'warmup') {
-                playTone(880, 0.14, 'triangle');
-                if (state.warmupIndex < WARMUP_STEPS.length - 1) { state.warmupIndex++; startWarmupStep(); } else startPrep();
-            } else if (state.phase === 'prep') { playTone(920, 0.18, 'triangle'); startExercise(); }
+            if (state.phase === 'warmup') { playTone(880, 0.14, 'triangle'); if (state.warmupIndex < WARMUP_STEPS.length - 1) { state.warmupIndex++; startWarmupStep(); } else startPrep(); }
+            else if (state.phase === 'prep') { playTone(920, 0.18, 'triangle'); startExercise(); }
             else if (state.phase === 'work_half1') { playTone(1046, 0.15, 'triangle', 0); playTone(1318, 0.2, 'triangle', 0.14); triggerSwitchAlert(); startSideSwitch(); }
             else if (state.phase === 'side_switch') { playTone(920, 0.18, 'triangle'); startSideSecondHalf(); }
             else if (state.phase === 'work' || state.phase === 'work_half2') { playTone(1200, 0.25, 'triangle'); completeStep(); }
@@ -1419,172 +1066,113 @@
             else if (state.phase === 'stretch_half2' || state.phase === 'stretch_hold') { playTone(1046, 0.2, 'triangle'); nextStretchStep(); }
         }
     }
-
     function startPrep() {
-        const activeList = getActiveExercises();
-        const ex = activeList[state.exIndex];
-        const target = getTargetValue(state.currentWeek, ex, state.difficulty);
-        const splitText = getExerciseSplitText(ex, target, state.currentWeek);
-
+        const a = getActiveExercises(), ex = a[state.exIndex], t = getTargetValue(state.currentWeek, ex, state.difficulty);
         document.getElementById('playerScreen').className = 'screen active state-rest';
         document.getElementById('phaseBanner').innerText = 'KLAARMAKEN';
-        document.getElementById('roundDisplay').innerText = `R${state.round}/${state.totalRounds} • ${state.exIndex + 1}/${activeList.length}`;
-        document.getElementById('exStatusLine').innerText = `STRAKS: ${ex.name} (${target} ${ex.unit})`;
+        document.getElementById('roundDisplay').innerText = `R${state.round}/${state.totalRounds} • ${state.exIndex + 1}/${a.length}`;
+        document.getElementById('exStatusLine').innerText = `STRAKS: ${ex.name} (${t} ${ex.unit})`;
         document.getElementById('timerUnit').innerText = 'SEC';
-        document.getElementById('splitNote').innerText = splitText || 'NEEM JE POSITIE IN';
+        document.getElementById('splitNote').innerText = getExerciseSplitText(ex, t, state.currentWeek) || 'NEEM JE POSITIE IN';
         document.getElementById('actionBtn').style.display = 'none';
-        const skipBtn = document.getElementById('skipBtn');
-        skipBtn.innerText = 'SLA RUST OVER ⏭'; skipBtn.style.display = 'block';
-
+        const sb = document.getElementById('skipBtn'); sb.innerText = 'SLA RUST OVER ⏭'; sb.style.display = 'block';
         loadExerciseJpg(document.getElementById('playerImg'), document.getElementById('playerImgFallback'), document.getElementById('playerImgPath'), document.getElementById('playerImgTip'), ex);
-        preloadUpcomingExercise();
-        startTimedPhase('prep', PREP_TIME);
+        preloadUpcomingExercise(); startTimedPhase('prep', PREP_TIME);
     }
-
     function startExercise() {
-        const activeList = getActiveExercises();
-        const ex = activeList[state.exIndex];
-        const targetVal = getTargetValue(state.currentWeek, ex, state.difficulty);
-        const splitText = getExerciseSplitText(ex, targetVal, state.currentWeek);
-
-        document.getElementById('roundDisplay').innerText = `R${state.round}/${state.totalRounds} • ${state.exIndex + 1}/${activeList.length}`;
-        document.getElementById('exStatusLine').innerText = ex.name;
-        document.getElementById('skipBtn').style.display = 'none';
+        const a = getActiveExercises(), ex = a[state.exIndex], tv = getTargetValue(state.currentWeek, ex, state.difficulty);
+        const st = getExerciseSplitText(ex, tv, state.currentWeek);
+        document.getElementById('roundDisplay').innerText = `R${state.round}/${state.totalRounds} • ${state.exIndex + 1}/${a.length}`;
+        document.getElementById('exStatusLine').innerText = ex.name; document.getElementById('skipBtn').style.display = 'none';
         loadExerciseJpg(document.getElementById('playerImg'), document.getElementById('playerImgFallback'), document.getElementById('playerImgPath'), document.getElementById('playerImgTip'), ex);
         preloadUpcomingExercise();
-
         if (ex.type === 'time' && ex.splitSwitch) {
-            const halfVal = Math.max(5, Math.round(targetVal / 2));
             document.getElementById('playerScreen').className = 'screen active state-work';
             document.getElementById('phaseBanner').innerText = 'ZIJDE 1 (LINKS)';
             document.getElementById('splitNote').innerText = `DEEL 1 VAN 2 • DAARNA ${SIDE_SWITCH_TIME}s WISSELPAUZE`;
-            document.getElementById('timerUnit').innerText = 'SEC';
-            document.getElementById('actionBtn').style.display = 'none';
-            startTimedPhase('work_half1', halfVal);
+            document.getElementById('timerUnit').innerText = 'SEC'; document.getElementById('actionBtn').style.display = 'none';
+            startTimedPhase('work_half1', Math.max(5, Math.round(tv / 2)));
         } else if (ex.type === 'time') {
             document.getElementById('playerScreen').className = 'screen active state-work';
-            document.getElementById('phaseBanner').innerText = 'HOU VOL!';
-            document.getElementById('splitNote').innerText = splitText;
-            document.getElementById('timerUnit').innerText = 'SEC';
-            document.getElementById('actionBtn').style.display = 'none';
-            startTimedPhase('work', targetVal);
+            document.getElementById('phaseBanner').innerText = 'HOU VOL!'; document.getElementById('splitNote').innerText = st;
+            document.getElementById('timerUnit').innerText = 'SEC'; document.getElementById('actionBtn').style.display = 'none';
+            startTimedPhase('work', tv);
         } else {
             state.phase = 'manual';
             document.getElementById('playerScreen').className = 'screen active state-manual';
-            document.getElementById('phaseBanner').innerText = 'HERHALINGEN';
-            document.getElementById('splitNote').innerText = splitText;
-            document.getElementById('timerDisplay').innerText = targetVal;
-            document.getElementById('timerUnit').innerText = 'KEER';
-            document.getElementById('timerBarFill').style.width = '100%';
-            document.getElementById('actionBtn').style.display = 'block';
+            document.getElementById('phaseBanner').innerText = 'HERHALINGEN'; document.getElementById('splitNote').innerText = st;
+            document.getElementById('timerDisplay').innerText = tv; document.getElementById('timerUnit').innerText = 'KEER';
+            document.getElementById('timerBarFill').style.width = '100%'; document.getElementById('actionBtn').style.display = 'block';
             updatePrevButtonState();
         }
     }
-
     function startSideSwitch() {
-        const ex = getActiveExercises()[state.exIndex];
-        const halfVal = Math.max(5, Math.round(getTargetValue(state.currentWeek, ex, state.difficulty) / 2));
+        const ex = getActiveExercises()[state.exIndex], hv = Math.max(5, Math.round(getTargetValue(state.currentWeek, ex, state.difficulty) / 2));
         document.getElementById('playerScreen').className = 'screen active state-rest';
-        document.getElementById('phaseBanner').innerText = 'WISSEL VAN KANT';
-        document.getElementById('exStatusLine').innerText = `DRAAI OM • ${ex.name}`;
-        document.getElementById('splitNote').innerText = `STRAKS ZIJDE 2 (RECHTS) • ${halfVal} SEC`;
-        document.getElementById('timerUnit').innerText = 'SEC';
+        document.getElementById('phaseBanner').innerText = 'WISSEL VAN KANT'; document.getElementById('exStatusLine').innerText = `DRAAI OM • ${ex.name}`;
+        document.getElementById('splitNote').innerText = `STRAKS ZIJDE 2 (RECHTS) • ${hv} SEC`; document.getElementById('timerUnit').innerText = 'SEC';
         document.getElementById('actionBtn').style.display = 'none';
-        const skipBtn = document.getElementById('skipBtn');
-        skipBtn.innerText = 'IK LIG KLAAR ▶'; skipBtn.style.display = 'block';
+        const sb = document.getElementById('skipBtn'); sb.innerText = 'IK LIG KLAAR ▶'; sb.style.display = 'block';
         startTimedPhase('side_switch', SIDE_SWITCH_TIME);
     }
-
     function startSideSecondHalf() {
-        const ex = getActiveExercises()[state.exIndex];
-        const halfVal = Math.max(5, Math.round(getTargetValue(state.currentWeek, ex, state.difficulty) / 2));
+        const ex = getActiveExercises()[state.exIndex], hv = Math.max(5, Math.round(getTargetValue(state.currentWeek, ex, state.difficulty) / 2));
         document.getElementById('playerScreen').className = 'screen active state-work';
-        document.getElementById('phaseBanner').innerText = 'ZIJDE 2 (RECHTS)';
-        document.getElementById('exStatusLine').innerText = ex.name;
-        document.getElementById('splitNote').innerText = 'LAATSTE HELFT • HOU VOL!';
-        document.getElementById('timerUnit').innerText = 'SEC';
-        document.getElementById('skipBtn').style.display = 'none';
-        document.getElementById('actionBtn').style.display = 'none';
-        startTimedPhase('work_half2', halfVal);
+        document.getElementById('phaseBanner').innerText = 'ZIJDE 2 (RECHTS)'; document.getElementById('exStatusLine').innerText = ex.name;
+        document.getElementById('splitNote').innerText = 'LAATSTE HELFT • HOU VOL!'; document.getElementById('timerUnit').innerText = 'SEC';
+        document.getElementById('skipBtn').style.display = 'none'; document.getElementById('actionBtn').style.display = 'none';
+        startTimedPhase('work_half2', hv);
     }
-
-    function triggerSwitchAlert() {
-        const el = document.getElementById('switchAlert');
-        el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
-    }
-
-    function handleAction() {
-        if (state.phase !== 'manual' || state.isPaused) return;
-        state.phase = 'transition'; playTone(980, 0.12, 'triangle'); completeStep();
-    }
-
+    function triggerSwitchAlert() { const el = document.getElementById('switchAlert'); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+    function handleAction() { if (state.phase !== 'manual' || state.isPaused) return; state.phase = 'transition'; playTone(980, 0.12, 'triangle'); completeStep(); }
     function skipCurrentTimed() {
         if (state.isPaused) return;
-        if (state.phase === 'warmup') {
-            playTone(750, 0.1);
-            if (state.warmupIndex < WARMUP_STEPS.length - 1) { state.warmupIndex++; startWarmupStep(); } else startPrep();
-        } else if (state.phase === 'prep' || state.phase === 'round_rest') { playTone(750, 0.1); startExercise(); }
+        if (state.phase === 'warmup') { playTone(750, 0.1); if (state.warmupIndex < WARMUP_STEPS.length - 1) { state.warmupIndex++; startWarmupStep(); } else startPrep(); }
+        else if (state.phase === 'prep' || state.phase === 'round_rest') { playTone(750, 0.1); startExercise(); }
         else if (state.phase === 'side_switch') { playTone(920, 0.14, 'triangle'); startSideSecondHalf(); }
         else if (state.phase === 'stretch_prep') { playTone(820, 0.1); startStretchActive(); }
         else if (state.phase === 'stretch_half1') { playTone(820, 0.1); startStretchSwitch(); }
         else if (state.phase === 'stretch_switch') { playTone(880, 0.12, 'triangle'); startStretchSecondHalf(); }
         else if (state.phase === 'stretch_half2' || state.phase === 'stretch_hold') { playTone(880, 0.12, 'triangle'); nextStretchStep(); }
     }
-
     function goPrevStep() {
         if (!state.isActive) return;
         if (state.isStretchMode) {
             if (state.phase === 'stretch_switch' || state.phase === 'stretch_half2') startStretchActive();
-            else if (state.stretchIndex > 0) { state.stretchIndex--; startStretchPrep(); }
-            else startStretchPrep();
+            else { if (state.stretchIndex > 0) state.stretchIndex--; startStretchPrep(); }
             return;
         }
-        const activeList = getActiveExercises();
+        const a = getActiveExercises();
         if (state.phase === 'warmup') { if (state.warmupIndex > 0) { state.warmupIndex--; startWarmupStep(); } return; }
         if (state.phase === 'side_switch' || state.phase === 'work_half2') { startExercise(); return; }
-        if (state.phase === 'round_rest') {
-            if (state.round > 1) { state.round--; state.exIndex = activeList.length - 1; rollbackLastCompletedStep(); startExercise(); }
-            return;
-        }
+        if (state.phase === 'round_rest') { if (state.round > 1) { state.round--; state.exIndex = a.length - 1; rollbackLastCompletedStep(); startExercise(); } return; }
         if (state.exIndex > 0) { state.exIndex--; rollbackLastCompletedStep(); startExercise(); }
-        else if (state.round > 1) { state.round--; state.exIndex = activeList.length - 1; rollbackLastCompletedStep(); startExercise(); }
+        else if (state.round > 1) { state.round--; state.exIndex = a.length - 1; rollbackLastCompletedStep(); startExercise(); }
         else if (state.warmupEnabled) { state.warmupIndex = WARMUP_STEPS.length - 1; startWarmupStep(); }
         else startPrep();
     }
-
     function rollbackLastCompletedStep() {
         if (state.sessionStepsDone > 0) {
-            state.sessionStepsDone--; state.sessionCompletedIds.pop();
-            state.totalExercisesDone = Math.max(0, state.totalExercisesDone - 1);
-            if (state.sessionStepsDone === 0) {
-                const idx = state.history.findIndex(h => h.sessionId && h.sessionId === state.activeSessionId);
-                if (idx >= 0) state.history.splice(idx, 1);
-            } else upsertCurrentSessionInHistory(false);
+            state.sessionStepsDone--; state.sessionCompletedIds.pop(); state.totalExercisesDone = Math.max(0, state.totalExercisesDone - 1);
+            if (state.sessionStepsDone === 0) { const idx = state.history.findIndex(h => h.sessionId === state.activeSessionId); if (idx >= 0) state.history.splice(idx, 1); }
+            else upsertCurrentSessionInHistory(false);
             saveActiveProfile(); updateLevelUI(); updateSessionBar();
         }
     }
-
     function completeStep() {
-        const activeList = getActiveExercises();
-        const doneEx = activeList[state.exIndex];
-        const isLastStep = (state.exIndex === activeList.length - 1) && (state.round === state.totalRounds);
+        const a = getActiveExercises(), doneEx = a[state.exIndex], isLast = (state.exIndex === a.length - 1) && (state.round === state.totalRounds);
         state.phase = 'transition'; state.totalExercisesDone++; state.sessionStepsDone++;
         if (doneEx) state.sessionCompletedIds.push(doneEx.id);
-
-        upsertCurrentSessionInHistory(isLastStep);
-        saveActiveProfile(); updateLevelUI(); updateSessionBar();
-        const floatEl = document.getElementById('xpFloat');
-        floatEl.classList.remove('animate'); void floatEl.offsetWidth; floatEl.classList.add('animate');
+        upsertCurrentSessionInHistory(isLast); saveActiveProfile(); updateLevelUI(); updateSessionBar();
+        const fl = document.getElementById('xpFloat'); fl.classList.remove('animate'); void fl.offsetWidth; fl.classList.add('animate');
         nextStep();
     }
-
     function nextStep() {
-        const activeList = getActiveExercises();
-        if (state.exIndex < activeList.length - 1) { state.exIndex++; startPrep(); }
+        const a = getActiveExercises();
+        if (state.exIndex < a.length - 1) { state.exIndex++; startPrep(); }
         else if (state.round < state.totalRounds) { state.round++; state.exIndex = 0; startRoundRest(); }
         else concludeWorkout(true);
     }
-
     function startRoundRest() {
         const firstEx = getActiveExercises()[0];
         document.getElementById('playerScreen').className = 'screen active state-rest';
@@ -1592,132 +1180,103 @@
         document.getElementById('roundDisplay').innerText = `STRAKS RONDE ${state.round}/${state.totalRounds}`;
         document.getElementById('exStatusLine').innerText = `OP ADEM KOMEN • STRAKS: ${firstEx.name}`;
         document.getElementById('splitNote').innerText = 'DRINK WATER & SCHUD JE BENEN LOS';
-        document.getElementById('timerUnit').innerText = 'SEC';
-        document.getElementById('actionBtn').style.display = 'none';
-        const skipBtn = document.getElementById('skipBtn');
-        skipBtn.innerText = 'SLA RUST OVER ⏭'; skipBtn.style.display = 'block';
+        document.getElementById('timerUnit').innerText = 'SEC'; document.getElementById('actionBtn').style.display = 'none';
+        const sb = document.getElementById('skipBtn'); sb.innerText = 'SLA RUST OVER ⏭'; sb.style.display = 'block';
         loadExerciseJpg(document.getElementById('playerImg'), document.getElementById('playerImgFallback'), document.getElementById('playerImgPath'), document.getElementById('playerImgTip'), firstEx);
         startTimedPhase('round_rest', ROUND_REST);
     }
-
     function togglePause() {
         if (!state.isActive) return;
         if (!state.isPaused) {
-            state.isPaused = true;
-            state.sessionElapsedBeforeResumeMs += Math.max(0, Date.now() - state.sessionResumedAtMs);
+            state.isPaused = true; state.sessionElapsedBeforeResumeMs += Math.max(0, Date.now() - state.sessionResumedAtMs);
             if (TIMED_PHASES.includes(state.phase)) state.remainingMsOnPause = Math.max(0, state.phaseEndTime - Date.now());
         } else {
-            state.isPaused = false;
-            state.sessionResumedAtMs = Date.now();
+            state.isPaused = false; state.sessionResumedAtMs = Date.now();
             if (TIMED_PHASES.includes(state.phase)) state.phaseEndTime = Date.now() + state.remainingMsOnPause;
         }
         updatePauseButton();
     }
-
     function updatePauseButton() {
         const btn = document.getElementById('pauseBtn');
-        btn.innerText = state.isPaused ? '▶ HERVAT' : '⏸ PAUZE';
-        btn.classList.toggle('paused', state.isPaused);
+        btn.innerText = state.isPaused ? '▶ HERVAT' : '⏸ PAUZE'; btn.classList.toggle('paused', state.isPaused);
     }
-
     function handleEndClick() {
         const btn = document.getElementById('stopBtn');
         if (!btn.classList.contains('confirm-stop')) {
             btn.classList.add('confirm-stop'); btn.innerText = 'ZEKER STOPPEN?';
             if (state.stopConfirmTimeout) clearTimeout(state.stopConfirmTimeout);
             state.stopConfirmTimeout = setTimeout(resetEndButton, 4000);
-        } else if (state.isStretchMode) concludeStretch(false);
-        else concludeWorkout(false);
+        } else if (state.isStretchMode) concludeStretch(false); else concludeWorkout(false);
     }
-
-    function resetEndButton() {
-        const btn = document.getElementById('stopBtn');
-        btn.classList.remove('confirm-stop'); btn.innerText = '■ BEËINDIG';
-    }
+    function resetEndButton() { const b = document.getElementById('stopBtn'); b.classList.remove('confirm-stop'); b.innerText = '■ BEËINDIG'; }
 
     /* ================= AFRONDEN ================= */
     function concludeWorkout(isComplete) {
         state.sessionDuration = getCurrentSessionDurationSec();
-        state.isActive = false; state.isStretchMode = false;
-        clearAllTimers(); releaseWakeLock(); resetEndButton();
-
-        const savedRecord = upsertCurrentSessionInHistory(isComplete);
-        modalSessionId = savedRecord.sessionId;
-        saveActiveProfile();
+        state.isActive = false; state.isStretchMode = false; clearAllTimers(); releaseWakeLock(); resetEndButton();
+        const saved = upsertCurrentSessionInHistory(isComplete);
+        modalSessionId = saved.sessionId; saveActiveProfile();
         if (isComplete) playSuccessSound(); else playStopSound();
 
         document.getElementById('resultModalBox').className = isComplete ? 'modal-box' : 'modal-box partial';
-        document.getElementById('ratingBox').style.display = 'block';
-        document.getElementById('sessionNoteInput').style.display = 'block';
-        document.getElementById('startStretchAfterBtn').style.display = 'block';
+        ['ratingBox', 'sessionNoteInput', 'openSummaryCardBtn', 'startStretchAfterBtn'].forEach(id => {
+            document.getElementById(id).style.display = 'block';
+        });
 
-        const m = Math.floor(state.sessionDuration / 60), s = state.sessionDuration % 60;
-        const durStr = m > 0 ? `${m}m ${s}s` : `${s}s`;
-
+        const durStr = formatDurationExact(state.sessionDuration);
         if (isComplete) {
             document.getElementById('modalTitle').innerText = 'TRAINING VOLTOOID!';
             document.getElementById('modalSubBanner').innerText = 'AUTOMATISCH OPGESLAGEN';
-            document.getElementById('modalText').innerText = `Week ${state.currentWeek}${state.coreOnly ? ' (Alleen Core)' : ''} afgerond in ${durStr}. Sluit direct af of pak het stretch-blok mee voor je dagbolletje.`;
+            document.getElementById('modalText').innerText = `Week ${state.currentWeek}${state.coreOnly ? ' (Alleen Core)' : ''} afgerond in ${durStr}. Sla je overzicht op als foto of pak het stretch-blok mee.`;
             document.getElementById('saveSessionBtn').innerText = 'SLA STRETCH OVER & SLUIT';
             document.getElementById('discardSessionBtn').style.display = 'none';
         } else {
             document.getElementById('modalTitle').innerText = 'TRAINING BEËINDIGD';
             document.getElementById('modalSubBanner').innerText = `${durStr} OPGESLAGEN`;
-            document.getElementById('modalText').innerText = `${savedRecord.stepsDone} van ${savedRecord.totalSteps} oefeningen afgerond. Je getrainde tijd staat al opgeslagen (telt niet voor het 3/3 weekdoel).`;
+            document.getElementById('modalText').innerText = `${saved.stepsDone} van ${saved.totalSteps} oefeningen afgerond. Je getrainde tijd staat al opgeslagen (telt niet voor het 3/3 weekdoel).`;
             document.getElementById('saveSessionBtn').innerText = 'BEWAREN & SLUITEN';
             document.getElementById('discardSessionBtn').style.display = 'inline-block';
         }
 
-        const completeInWeek = getWorkoutHistory(state.history).filter(h => h.week === state.currentWeek && !h.partial).length;
-        const nextWeekBox = document.getElementById('nextWeekBox');
-        const advanceCb = document.getElementById('advanceWeekCheckbox');
-        if (isComplete && completeInWeek >= 3 && state.currentWeek < 8) {
+        const doneW = getWorkoutHistory(state.history).filter(h => h.week === state.currentWeek && !h.partial).length;
+        const nwb = document.getElementById('nextWeekBox'), cb = document.getElementById('advanceWeekCheckbox');
+        if (isComplete && doneW >= 3 && state.currentWeek < 8) {
             document.getElementById('nextWeekText').innerText = `Week ${state.currentWeek} doel (3/3) bereikt! Door naar Week ${state.currentWeek + 1}`;
-            advanceCb.checked = true; nextWeekBox.style.display = 'flex';
-        } else {
-            advanceCb.checked = false; nextWeekBox.style.display = 'none';
-        }
+            cb.checked = true; nwb.style.display = 'flex';
+        } else { cb.checked = false; nwb.style.display = 'none'; }
 
-        document.getElementById('sessionNoteInput').value = savedRecord.note || '';
-        renderStarSelection(savedRecord.rating || 0);
+        document.getElementById('sessionNoteInput').value = saved.note || '';
+        renderStarSelection(saved.rating || 0);
         document.getElementById('resultModal').classList.add('show');
     }
-
     function renderStarSelection(val) {
-        document.querySelectorAll('#starPicker .star-btn').forEach(btn => btn.classList.toggle('selected', Number(btn.dataset.val) <= val));
+        document.querySelectorAll('#starPicker .star-btn').forEach(b => b.classList.toggle('selected', Number(b.dataset.val) <= val));
         document.getElementById('ratingLabel').innerText = RATING_LABELS[val];
     }
-
     function setSessionRating(val) {
-        const record = findSessionById(modalSessionId);
-        if (!record) return;
-        record.rating = (record.rating === val && val !== 0) ? 0 : val;
-        renderStarSelection(record.rating); saveActiveProfile();
+        const rec = findSessionById(modalSessionId); if (!rec) return;
+        rec.rating = (rec.rating === val && val !== 0) ? 0 : val;
+        renderStarSelection(rec.rating); saveActiveProfile();
     }
-
     function confirmResultModal() {
-        const record = findSessionById(modalSessionId);
-        if (record) {
-            record.note = document.getElementById('sessionNoteInput').value.trim();
-            const advanceCb = document.getElementById('advanceWeekCheckbox');
-            if (advanceCb && advanceCb.checked && !record.partial && state.currentWeek < 8) state.currentWeek++;
+        const rec = findSessionById(modalSessionId);
+        if (rec) {
+            rec.note = document.getElementById('sessionNoteInput').value.trim();
+            const cb = document.getElementById('advanceWeekCheckbox');
+            if (cb && cb.checked && !rec.partial && state.currentWeek < 8) state.currentWeek++;
             saveActiveProfile();
         }
-        modalSessionId = null; state.activeSessionId = null;
-        closeResultModalToDashboard();
+        modalSessionId = null; state.activeSessionId = null; closeResultModalToDashboard();
     }
-
     function discardCurrentSession() {
-        const idx = state.history.findIndex(h => h.sessionId && h.sessionId === modalSessionId);
+        const idx = state.history.findIndex(h => h.sessionId === modalSessionId);
         if (idx >= 0) {
-            const removed = state.history.splice(idx, 1)[0];
-            state.totalExercisesDone = Math.max(0, state.totalExercisesDone - (typeof removed.stepsDone === 'number' ? removed.stepsDone : 0));
+            const rem = state.history.splice(idx, 1)[0];
+            state.totalExercisesDone = Math.max(0, state.totalExercisesDone - (typeof rem.stepsDone === 'number' ? rem.stepsDone : 0));
             saveActiveProfile();
         }
-        modalSessionId = null; state.activeSessionId = null;
-        closeResultModalToDashboard();
+        modalSessionId = null; state.activeSessionId = null; closeResultModalToDashboard();
     }
-
     function closeResultModalToDashboard() {
         document.getElementById('resultModal').classList.remove('show');
         document.getElementById('playerScreen').classList.remove('active');
@@ -1725,334 +1284,528 @@
         updateLevelUI(); renderDashboard();
     }
 
-    /* ================= STATISTIEKEN & GRAFIEKEN ================= */
-    function updateStatsTabButtons() {
-        const ovBtn = document.getElementById('tabBtnOverview');
-        const hiBtn = document.getElementById('tabBtnHistory');
-        if (activeStatsTab === 'overview') {
-            ovBtn.style.border = '1.5px solid var(--accent-cyan)'; ovBtn.style.background = 'rgba(0,240,255,0.18)'; ovBtn.style.color = '#fff';
-            hiBtn.style.border = '1.5px solid rgba(255,255,255,0.15)'; hiBtn.style.background = 'rgba(255,255,255,0.05)'; hiBtn.style.color = 'var(--text-mute)';
-        } else {
-            hiBtn.style.border = '1.5px solid var(--accent-pink)'; hiBtn.style.background = 'rgba(255,46,147,0.18)'; hiBtn.style.color = '#fff';
-            ovBtn.style.border = '1.5px solid rgba(255,255,255,0.15)'; ovBtn.style.background = 'rgba(255,255,255,0.05)'; ovBtn.style.color = 'var(--text-mute)';
-        }
+    /* ================= OVERZICHTSFOTO GENERATOR (ZONDER STERREN) ================= */
+    function canvasRoundRect(ctx, x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
     }
 
-    function switchStatsTab(tab) { activeStatsTab = tab; updateStatsTabButtons(); calculateStats(); }
+    function wrapCanvasLines(ctx, text, maxW, maxLines = 2) {
+        const words = String(text || '').trim().split(/\s+/);
+        const lines = []; let cur = '';
+        for (const w of words) {
+            const test = cur ? cur + ' ' + w : w;
+            if (ctx.measureText(test).width <= maxW) cur = test;
+            else {
+                if (cur) lines.push(cur);
+                cur = w;
+                if (lines.length === maxLines - 1) break;
+            }
+        }
+        if (cur && lines.length < maxLines) lines.push(cur);
+        if (lines.length === maxLines && words.join(' ').length > lines.join(' ').length) {
+            lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…';
+        }
+        return lines;
+    }
 
+    function getSessionBreakdown(record) {
+        const w = record.week || 1;
+        const diff = normalizeDifficulty(record.difficulty);
+        const order = [], map = {};
+
+        if (Array.isArray(record.completedIds) && record.completedIds.length > 0) {
+            record.completedIds.forEach(exId => {
+                const exObj = getExerciseById(exId);
+                if (!exObj) return;
+                const val = getTargetValue(w, exObj, diff);
+                if (!map[exId]) { map[exId] = { ex: exObj, sets: 0, perSet: val, total: 0 }; order.push(exId); }
+                map[exId].sets += 1;
+                map[exId].total += val;
+            });
+        } else {
+            const rCount = record.rounds || (weeklyProgression[w] ? weeklyProgression[w].rounds : 2);
+            const list = getActiveExercises(!!record.coreOnly, state.activeProfileId);
+            list.forEach(exObj => {
+                const val = getTargetValue(w, exObj, diff);
+                map[exObj.id] = { ex: exObj, sets: rCount, perSet: val, total: val * rCount };
+                order.push(exObj.id);
+            });
+        }
+
+        const items = order.map(id => map[id]);
+        let totalReps = 0, totalHoldSec = 0, liftedKg = 0;
+        items.forEach(it => {
+            if (it.ex.type === 'reps') totalReps += it.total;
+            else totalHoldSec += it.total;
+            if (it.ex.id === 'hammercurls' || it.ex.id === 'tricepext') liftedKg += it.total * 10;
+        });
+        return { items, totalReps, totalHoldSec, liftedKg };
+    }
+
+    async function renderSummaryCardDataUrl(record) {
+        if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
+
+        const W = 1080, H = 1350;
+        const canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        const meta = PROFILE_META.find(m => m.id === state.activeProfileId) || { name: 'Atleet', color: '#00f0ff' };
+        const info = getLevelInfoFor(state.totalExercisesDone, state.activeProfileId);
+        const breakdown = getSessionBreakdown(record);
+        const w = record.week || 1;
+        const rounds = record.rounds || (weeklyProgression[w] ? weeklyProgression[w].rounds : 2);
+        const diff = normalizeDifficulty(record.difficulty);
+        const dObj = record.date ? new Date(record.date) : new Date();
+        const dateStr = isNaN(dObj.getTime()) ? '' : dObj.toLocaleDateString('nl-BE', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+        const timeStr = isNaN(dObj.getTime()) ? '' : dObj.toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' });
+
+        // 1. ACHTERGROND + NEON GLOW
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#0c051c');
+        bgGrad.addColorStop(0.5, '#190a34');
+        bgGrad.addColorStop(1, '#0d0620');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        const glowPink = ctx.createRadialGradient(140, 140, 20, 140, 140, 480);
+        glowPink.addColorStop(0, 'rgba(255, 46, 147, 0.28)');
+        glowPink.addColorStop(1, 'rgba(255, 46, 147, 0)');
+        ctx.fillStyle = glowPink; ctx.fillRect(0, 0, W, H);
+
+        const glowCyan = ctx.createRadialGradient(W - 140, H - 220, 20, W - 140, H - 220, 520);
+        glowCyan.addColorStop(0, 'rgba(0, 240, 255, 0.22)');
+        glowCyan.addColorStop(1, 'rgba(0, 240, 255, 0)');
+        ctx.fillStyle = glowCyan; ctx.fillRect(0, 0, W, H);
+
+        // BUITENKADER
+        const borderGrad = ctx.createLinearGradient(34, 34, W - 34, H - 34);
+        borderGrad.addColorStop(0, '#ff2e93');
+        borderGrad.addColorStop(0.5, '#00f0ff');
+        borderGrad.addColorStop(1, '#38e54d');
+        canvasRoundRect(ctx, 34, 34, W - 68, H - 68, 36);
+        ctx.lineWidth = 4; ctx.strokeStyle = borderGrad; ctx.stroke();
+
+        // 2. HEADER (LOGO + PROFIELBADGE)
+        ctx.textBaseline = 'top';
+        ctx.font = '400 84px "Bebas Neue", Impact, sans-serif';
+        const logoGrad = ctx.createLinearGradient(72, 68, 380, 150);
+        logoGrad.addColorStop(0, '#00f0ff');
+        logoGrad.addColorStop(1, '#ff2e93');
+        ctx.fillStyle = logoGrad;
+        ctx.fillText('VICE CORE', 72, 68);
+
+        ctx.font = '800 22px "Montserrat", sans-serif';
+        ctx.fillStyle = record.partial ? '#ffc83d' : '#38e54d';
+        const statusTxt = (record.partial ? '● GEDEELTELIJKE TRAINING' : '✓ TRAINING VOLTOOID') + (record.coreOnly ? ' • ALLEEN CORE' : '');
+        ctx.fillText(statusTxt, 74, 156);
+
+        // RECHTSBOVEN: NAAM, LEVEL & DATUM
+        ctx.textAlign = 'right';
+        ctx.font = '900 34px "Montserrat", sans-serif';
+        ctx.fillStyle = meta.color;
+        ctx.fillText(meta.name.toUpperCase(), W - 74, 76);
+
+        ctx.font = '800 20px "Montserrat", sans-serif';
+        ctx.fillStyle = '#e5def7';
+        ctx.fillText(`LVL ${info.level} • ${info.rankName}`, W - 74, 120);
+
+        ctx.font = '700 18px "Montserrat", sans-serif';
+        ctx.fillStyle = '#a99bc4';
+        ctx.fillText(`${dateStr}  •  ${timeStr}`, W - 74, 152);
+        ctx.textAlign = 'left';
+
+        // WEEK-BANNER
+        const subY = 208;
+        canvasRoundRect(ctx, 72, subY, W - 144, 68, 18);
+        ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(0,240,255,0.35)'; ctx.stroke();
+
+        ctx.font = '800 23px "Montserrat", sans-serif';
+        ctx.fillStyle = '#ffffff';
+        const weekLine = `WEEK ${w} — ${WEEK_TITLES[w] || ''}`;
+        ctx.fillText(weekLine, 98, subY + 21);
+
+        ctx.textAlign = 'right';
+        ctx.font = '800 20px "Montserrat", sans-serif';
+        ctx.fillStyle = '#00f0ff';
+        const metaRight = `${rounds} RONDES` + (diff !== 1 ? ` • ${DIFF_LABELS[diff]}` : '');
+        ctx.fillText(metaRight, W - 98, subY + 22);
+        ctx.textAlign = 'left';
+
+        // 3. VIER KERNCIJFERS (KPI TEGELS)
+        const kpiY = 300, kpiGap = 18, kpiW = (W - 144 - kpiGap * 3) / 4, kpiH = 128;
+        const stepsDone = typeof record.stepsDone === 'number' ? record.stepsDone : breakdown.items.reduce((s, it) => s + it.sets, 0);
+        const totalSteps = typeof record.totalSteps === 'number' ? record.totalSteps : stepsDone;
+        const fourthTile = breakdown.liftedKg > 0
+            ? { lbl: 'GELIFT (10 KG)', val: `${breakdown.liftedKg} kg`, col: '#ff2e93' }
+            : { lbl: 'PLANK / HOLD', val: formatDurationExact(breakdown.totalHoldSec), col: '#ff2e93' };
+
+        const kpis = [
+            { lbl: 'DUUR', val: formatDurationExact(record.duration), col: '#00f0ff' },
+            { lbl: 'OEFENINGEN', val: `${stepsDone}/${totalSteps}`, col: '#38e54d' },
+            { lbl: 'HERHALINGEN', val: `${breakdown.totalReps} x`, col: '#ffc83d' },
+            fourthTile
+        ];
+
+        kpis.forEach((k, i) => {
+            const x = 72 + i * (kpiW + kpiGap);
+            canvasRoundRect(ctx, x, kpiY, kpiW, kpiH, 20);
+            ctx.fillStyle = 'rgba(255,255,255,0.055)'; ctx.fill();
+            ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.stroke();
+
+            ctx.font = '800 16px "Montserrat", sans-serif';
+            ctx.fillStyle = '#a99bc4';
+            ctx.fillText(k.lbl, x + 20, kpiY + 22);
+
+            ctx.font = '900 34px "Montserrat", sans-serif';
+            ctx.fillStyle = k.col;
+            ctx.fillText(k.val, x + 20, kpiY + 60);
+        });
+
+        // 4. UITGEVOERDE OEFENINGEN
+        const secY = 462;
+        ctx.font = '400 36px "Bebas Neue", Impact, sans-serif';
+        ctx.fillStyle = '#00f0ff';
+        ctx.fillText(`UITGEVOERDE OEFENINGEN (${breakdown.items.length})`, 74, secY);
+
+        const listTop = secY + 52;
+        const hasNote = !!(record.note && record.note.trim());
+        const footerTop = hasNote ? H - 208 : H - 112;
+        const availH = footerTop - listTop - 16;
+
+        const useTwoCols = breakdown.items.length > 6;
+        const cols = useTwoCols ? 2 : 1;
+        const rows = Math.max(1, Math.ceil(breakdown.items.length / cols));
+        const colGap = 18, rowGap = 14;
+        const cellW = (W - 144 - (cols - 1) * colGap) / cols;
+        const cellH = Math.min(104, Math.floor((availH - (rows - 1) * rowGap) / rows));
+
+        const catColors = { CORE: '#38e54d', BENEN: '#00f0ff', BOVEN: '#ffc83d' };
+
+        breakdown.items.forEach((it, idx) => {
+            const col = useTwoCols ? (idx % 2) : 0;
+            const row = useTwoCols ? Math.floor(idx / 2) : idx;
+            const x = 72 + col * (cellW + colGap);
+            const y = listTop + row * (cellH + rowGap);
+
+            canvasRoundRect(ctx, x, y, cellW, cellH, 16);
+            ctx.fillStyle = 'rgba(20, 10, 40, 0.82)'; ctx.fill();
+            ctx.lineWidth = 1.8; ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.stroke();
+
+            // Categorie-accentstreepje links
+            const cCol = catColors[it.ex.cat] || '#00f0ff';
+            canvasRoundRect(ctx, x + 12, y + 14, 6, cellH - 28, 3);
+            ctx.fillStyle = cCol; ctx.fill();
+
+            // Naam (ingekort indien heel lang in 2-koloms weergave)
+            const nameFontSize = cellH < 86 ? 19 : 21;
+            ctx.font = `800 ${nameFontSize}px "Montserrat", sans-serif`;
+            ctx.fillStyle = '#ffffff';
+            const maxNameW = cellW - 145;
+            let dispName = it.ex.name;
+            while (ctx.measureText(dispName).width > maxNameW && dispName.length > 6) {
+                dispName = dispName.slice(0, -2) + '…';
+            }
+            ctx.fillText(dispName, x + 30, y + Math.round(cellH * 0.22));
+
+            // Subregel: categorie + sets × doel
+            ctx.font = '700 15px "Montserrat", sans-serif';
+            ctx.fillStyle = '#a99bc4';
+            ctx.fillText(`${it.ex.cat}  •  ${it.sets} × ${it.perSet} ${it.ex.unit}`, x + 30, y + Math.round(cellH * 0.58));
+
+            // Rechts: totaal
+            ctx.textAlign = 'right';
+            ctx.font = '900 25px "Montserrat", sans-serif';
+            ctx.fillStyle = cCol;
+            ctx.fillText(`${it.total} ${it.ex.unit}`, x + cellW - 20, y + Math.round((cellH - 26) / 2));
+            ctx.textAlign = 'left';
+        });
+
+        // 5. OPTIONELE NOTITIE (ZONDER STERREN)
+        if (hasNote) {
+            const noteY = H - 204;
+            canvasRoundRect(ctx, 72, noteY, W - 144, 88, 18);
+            ctx.fillStyle = 'rgba(255, 46, 147, 0.1)'; ctx.fill();
+            ctx.lineWidth = 1.8; ctx.strokeStyle = 'rgba(255, 46, 147, 0.35)'; ctx.stroke();
+
+            ctx.font = '700 19px "Montserrat", sans-serif';
+            ctx.fillStyle = '#f5e9ff';
+            const lines = wrapCanvasLines(ctx, `"${record.note.trim()}"`, W - 196, 2);
+            const startY = lines.length === 1 ? noteY + 33 : noteY + 20;
+            lines.forEach((ln, i) => ctx.fillText(ln, 98, startY + i * 28));
+        }
+
+        // 6. FOOTER
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(72, H - 100); ctx.lineTo(W - 72, H - 100); ctx.stroke();
+
+        ctx.font = '800 18px "Montserrat", sans-serif';
+        ctx.fillStyle = '#a99bc4';
+        ctx.fillText(`VICE CORE  •  ${meta.name.toUpperCase()}  •  WEEK ${w}/8`, 74, H - 78);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#00f0ff';
+        ctx.fillText('ALLROUND HOME WORKOUT', W - 74, H - 78);
+        ctx.textAlign = 'left';
+
+        return canvas.toDataURL('image/png');
+    }
+
+    async function openSummaryCardForRecord(record) {
+        if (!record) return;
+        const dataUrl = await renderSummaryCardDataUrl(record);
+        currentSummaryDataUrl = dataUrl;
+        const d = record.date ? new Date(record.date) : new Date();
+        const stamp = isNaN(d.getTime()) ? 'sessie' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const pName = (state.activeProfileId || 'vicecore').toLowerCase();
+        currentSummaryFilename = `vice-core-${pName}-w${record.week || 1}-${stamp}.png`;
+        document.getElementById('summaryCardImg').src = dataUrl;
+        document.getElementById('summaryCardModal').classList.add('show');
+    }
+
+    function openCurrentSessionSummaryCard() {
+        const rec = findSessionById(modalSessionId);
+        if (!rec) return;
+        rec.note = document.getElementById('sessionNoteInput').value.trim();
+        saveActiveProfile();
+        openSummaryCardForRecord(rec);
+    }
+
+    function openHistorySummaryCard(historyIdx) {
+        const rec = state.history[historyIdx];
+        if (!rec) return;
+        openSummaryCardForRecord(rec);
+    }
+
+    function closeSummaryCardModal() {
+        document.getElementById('summaryCardModal').classList.remove('show');
+    }
+
+    async function shareOrDownloadSummaryCard() {
+        if (!currentSummaryDataUrl) return;
+        try {
+            const blob = await (await fetch(currentSummaryDataUrl)).blob();
+            const file = new File([blob], currentSummaryFilename, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({ files: [file], title: 'Vice Core Trainingsoverzicht' });
+                return;
+            }
+        } catch (err) {
+            if (err && err.name === 'AbortError') return;
+        }
+        const a = document.createElement('a');
+        a.href = currentSummaryDataUrl;
+        a.download = currentSummaryFilename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+    }
+
+    /* ================= STATISTIEKEN & GRAFIEKEN ================= */
+    function updateStatsTabButtons() {
+        const ov = document.getElementById('tabBtnOverview'), hi = document.getElementById('tabBtnHistory');
+        if (activeStatsTab === 'overview') {
+            ov.style.border = '1.5px solid var(--accent-cyan)'; ov.style.background = 'rgba(0,240,255,0.18)'; ov.style.color = '#fff';
+            hi.style.border = '1.5px solid rgba(255,255,255,0.15)'; hi.style.background = 'rgba(255,255,255,0.05)'; hi.style.color = 'var(--text-mute)';
+        } else {
+            hi.style.border = '1.5px solid var(--accent-pink)'; hi.style.background = 'rgba(255,46,147,0.18)'; hi.style.color = '#fff';
+            ov.style.border = '1.5px solid rgba(255,255,255,0.15)'; ov.style.background = 'rgba(255,255,255,0.05)'; ov.style.color = 'var(--text-mute)';
+        }
+    }
+    function switchStatsTab(tab) { activeStatsTab = tab; updateStatsTabButtons(); calculateStats(); }
     async function showStats() {
         document.getElementById('dashboardScreen').classList.remove('active');
         document.getElementById('statsScreen').classList.add('active');
         updateStatsTabButtons(); calculateStats();
         if (isSupabaseConfigured()) { await refreshProfilesFromCloud(); calculateStats(); }
     }
-
     function closeStats() {
         document.getElementById('statsScreen').classList.remove('active');
         document.getElementById('dashboardScreen').classList.add('active');
         updateLevelUI(); renderDashboard();
     }
-
-    function handleDeleteSession(historyIdx, btnEl) {
+    function handleDeleteSession(idx, btnEl) {
         if (!btnEl.classList.contains('confirm')) {
             btnEl.classList.add('confirm'); btnEl.innerText = 'ZEKER?';
-            if (pendingDeleteTimers[historyIdx]) clearTimeout(pendingDeleteTimers[historyIdx]);
-            pendingDeleteTimers[historyIdx] = setTimeout(() => { btnEl.classList.remove('confirm'); btnEl.innerText = '🗑️'; }, 4000);
+            if (pendingDeleteTimers[idx]) clearTimeout(pendingDeleteTimers[idx]);
+            pendingDeleteTimers[idx] = setTimeout(() => { btnEl.classList.remove('confirm'); btnEl.innerText = '🗑️'; }, 4000);
             return;
         }
-        const removed = state.history.splice(historyIdx, 1)[0];
-        if (removed && removed.type !== 'stretch') {
-            const fallbackSteps = (removed.rounds || (weeklyProgression[removed.week] ? weeklyProgression[removed.week].rounds : 2)) * getProfileExercises(state.activeProfileId).length;
-            state.totalExercisesDone = Math.max(0, state.totalExercisesDone - (typeof removed.stepsDone === 'number' ? removed.stepsDone : fallbackSteps));
+        const rem = state.history.splice(idx, 1)[0];
+        if (rem && rem.type !== 'stretch') {
+            const fb = (rem.rounds || (weeklyProgression[rem.week] ? weeklyProgression[rem.week].rounds : 2)) * getProfileExercises(state.activeProfileId).length;
+            state.totalExercisesDone = Math.max(0, state.totalExercisesDone - (typeof rem.stepsDone === 'number' ? rem.stepsDone : fb));
         }
         saveActiveProfile(); updateLevelUI(); renderDashboard(); calculateStats();
     }
-
-    function buildSkillBar(label, pct, color) {
+    function buildSkillBar(lbl, pct, col) {
         let segs = '';
-        for (let i = 0; i < 5; i++) {
-            const segFill = Math.max(0, Math.min(100, (pct - i * 20) * 5));
-            segs += `<div class="skill-seg"><div class="skill-seg-fill" style="width:${segFill}%; background:${color};"></div></div>`;
-        }
-        return `<div class="skill-row"><div class="skill-header"><span>${label}</span><span style="color:${color}">${Math.round(pct)}%</span></div><div class="skill-segments">${segs}</div></div>`;
+        for (let i = 0; i < 5; i++) segs += `<div class="skill-seg"><div class="skill-seg-fill" style="width:${Math.max(0, Math.min(100, (pct - i * 20) * 5))}%; background:${col};"></div></div>`;
+        return `<div class="skill-row"><div class="skill-header"><span>${lbl}</span><span style="color:${col}">${Math.round(pct)}%</span></div><div class="skill-segments">${segs}</div></div>`;
     }
 
     function computePersonalAnalytics(grandTotal) {
-        const valid = getWorkoutHistory(state.history)
-            .filter(h => h.date && !isNaN(new Date(h.date).getTime()))
-            .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-
-        const daysAgo = getDaysSinceLastWorkout(valid);
-        const uniqueDays = [];
-        valid.forEach(h => {
-            const dMs = getStartOfDayMs(new Date(h.date));
-            if (uniqueDays.length === 0 || uniqueDays[uniqueDays.length - 1] !== dMs) uniqueDays.push(dMs);
-        });
+        const valid = getWorkoutHistory(state.history).filter(h => h.date && !isNaN(new Date(h.date).getTime())).sort((a, b) => new Date(a.date) - new Date(b.date));
+        const daysAgo = getDaysSinceLastWorkout(valid), uDays = [];
+        valid.forEach(h => { const d = getStartOfDayMs(new Date(h.date)); if (!uDays.length || uDays[uDays.length - 1] !== d) uDays.push(d); });
         let rhythmText = '—';
-        if (uniqueDays.length >= 2) {
-            const avgGap = (uniqueDays[uniqueDays.length - 1] - uniqueDays[0]) / (86400000 * (uniqueDays.length - 1));
-            rhythmText = `Om de ${avgGap.toFixed(1).replace('.', ',')} d`;
-        } else if (uniqueDays.length === 1) rhythmText = '1e sessie!';
+        if (uDays.length >= 2) rhythmText = `Om de ${((uDays[uDays.length - 1] - uDays[0]) / (86400000 * (uDays.length - 1))).toFixed(1).replace('.', ',')} d`;
+        else if (uDays.length === 1) rhythmText = '1e sessie!';
 
-        const weekCounts = {};
-        valid.forEach(h => { const wStart = getMondayStartMs(new Date(h.date)); weekCounts[wStart] = (weekCounts[wStart] || 0) + 1; });
+        const wCounts = {}; valid.forEach(h => { const ws = getMondayStartMs(new Date(h.date)); wCounts[ws] = (wCounts[ws] || 0) + 1; });
+        const todayMs = getStartOfDayMs(new Date()), curWMs = getMondayStartMs(new Date()), curMon = new Date(curWMs), WMS = 7 * 86400000;
 
-        const todayStartMs = getStartOfDayMs(new Date());
-        const currentWeekMs = getMondayStartMs(new Date());
-        const currentMonday = new Date(currentWeekMs);
-        const WEEK_MS = 7 * 86400000;
-
-        let currentStreak = 0;
-        let checkDate = new Date(currentMonday.getFullYear(), currentMonday.getMonth(), currentMonday.getDate() - ((weekCounts[currentWeekMs] || 0) >= 2 ? 0 : 7));
-        while ((weekCounts[checkDate.getTime()] || 0) >= 2) {
-            currentStreak++;
-            checkDate = new Date(checkDate.getFullYear(), checkDate.getMonth(), checkDate.getDate() - 7);
-        }
-
-        const sortedWeekKeys = Object.keys(weekCounts).map(Number).sort((a, b) => a - b);
-        let bestStreak = 0, running = 0, prevKey = null;
-        sortedWeekKeys.forEach(k => {
-            if (weekCounts[k] >= 2) {
-                running = (prevKey !== null && Math.round((k - prevKey) / WEEK_MS) === 1) ? running + 1 : 1;
-                if (running > bestStreak) bestStreak = running;
-                prevKey = k;
-            } else { running = 0; prevKey = null; }
+        let curStreak = 0, chk = new Date(curMon.getFullYear(), curMon.getMonth(), curMon.getDate() - ((wCounts[curWMs] || 0) >= 2 ? 0 : 7));
+        while ((wCounts[chk.getTime()] || 0) >= 2) { curStreak++; chk = new Date(chk.getFullYear(), chk.getMonth(), chk.getDate() - 7); }
+        let bestStreak = 0, run = 0, prevK = null;
+        Object.keys(wCounts).map(Number).sort((a, b) => a - b).forEach(k => {
+            if (wCounts[k] >= 2) { run = (prevK !== null && Math.round((k - prevK) / WMS) === 1) ? run + 1 : 1; if (run > bestStreak) bestStreak = run; prevK = k; }
+            else { run = 0; prevK = null; }
         });
 
-        const durSessions = valid.filter(h => (Number(h.duration) || 0) > 0);
-        const avgDurSec = durSessions.length > 0 ? Math.round(durSessions.reduce((s, h) => s + Number(h.duration), 0) / durSessions.length) : 0;
+        const durS = valid.filter(h => (Number(h.duration) || 0) > 0);
+        const avgDurSec = durS.length ? Math.round(durS.reduce((s, h) => s + Number(h.duration), 0) / durS.length) : 0;
         const rated = valid.filter(h => (Number(h.rating) || 0) > 0);
-        const avgRating = rated.length > 0 ? (rated.reduce((s, h) => s + Number(h.rating), 0) / rated.length).toFixed(1).replace('.', ',') : null;
+        const avgRating = rated.length ? (rated.reduce((s, h) => s + Number(h.rating), 0) / rated.length).toFixed(1).replace('.', ',') : null;
 
-        const dayNames = ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'];
-        const dayHits = [0, 0, 0, 0, 0, 0, 0];
-        const partHits = { ochtend: 0, middag: 0, avond: 0 };
-        valid.forEach(h => {
-            const d = new Date(h.date); dayHits[d.getDay()]++;
-            const hr = d.getHours();
-            if (hr < 12) partHits.ochtend++; else if (hr < 18) partHits.middag++; else partHits.avond++;
-        });
-        let favDay = '—', favPart = '';
-        if (valid.length > 0) {
-            favDay = dayNames[dayHits.indexOf(Math.max(...dayHits))];
-            favPart = Object.entries(partHits).sort((a, b) => b[1] - a[1])[0][0];
-        }
+        const dNames = ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'];
+        const dHits = [0, 0, 0, 0, 0, 0, 0], pHits = { ochtend: 0, middag: 0, avond: 0 };
+        valid.forEach(h => { const d = new Date(h.date); dHits[d.getDay()]++; const hr = d.getHours(); if (hr < 12) pHits.ochtend++; else if (hr < 18) pHits.middag++; else pHits.avond++; });
+        const favDay = valid.length ? dNames[dHits.indexOf(Math.max(...dHits))] : '—';
+        const favPart = valid.length ? Object.entries(pHits).sort((a, b) => b[1] - a[1])[0][0] : '';
 
         const plankSec = (grandTotal.plank || 0) + (grandTotal.sideplank || 0) + (grandTotal.leghold || 0);
-        let totalReps = 0;
-        getAllExercises().forEach(ex => { if (ex.type === 'reps') totalReps += (grandTotal[ex.id] || 0); });
+        let totalReps = 0; getAllExercises().forEach(ex => { if (ex.type === 'reps') totalReps += (grandTotal[ex.id] || 0); });
         const liftedKg = ((grandTotal.hammercurls || 0) + (grandTotal.tricepext || 0)) * 10;
 
-        const weeksElapsed = Math.round((currentWeekMs - APP_START_WEEK_DATE.getTime()) / WEEK_MS);
-        let firstWeekDate;
-        if (weeksElapsed < 0) firstWeekDate = currentMonday;
-        else if (weeksElapsed < 8) firstWeekDate = APP_START_WEEK_DATE;
-        else firstWeekDate = new Date(APP_START_WEEK_DATE.getFullYear(), APP_START_WEEK_DATE.getMonth(), APP_START_WEEK_DATE.getDate() + (weeksElapsed - 7) * 7);
-
+        const elap = Math.round((curWMs - APP_START_WEEK_DATE.getTime()) / WMS);
+        const firstW = elap < 0 ? curMon : (elap < 8 ? APP_START_WEEK_DATE : new Date(APP_START_WEEK_DATE.getFullYear(), APP_START_WEEK_DATE.getMonth(), APP_START_WEEK_DATE.getDate() + (elap - 7) * 7));
         const weeks8 = [];
         for (let i = 0; i < 8; i++) {
-            const wDate = new Date(firstWeekDate.getFullYear(), firstWeekDate.getMonth(), firstWeekDate.getDate() + i * 7);
-            const wStart = wDate.getTime();
-            const isCurrentWeek = wStart === currentWeekMs;
-            const isFutureWeek = wStart > currentWeekMs;
-            const label = isCurrentWeek ? 'Nu' : `${wDate.getDate()}/${wDate.getMonth() + 1}`;
-            let completeCount = 0, totalCount = 0;
-            const days = [];
-            for (let dOff = 0; dOff < 7; dOff++) {
-                const dayMs = new Date(wDate.getFullYear(), wDate.getMonth(), wDate.getDate() + dOff).getTime();
-                const daySessions = valid.filter(h => getStartOfDayMs(new Date(h.date)) === dayMs);
-                const hasComplete = daySessions.some(h => !h.partial);
-                const hasAny = daySessions.length > 0;
-                if (hasAny) totalCount += daySessions.length;
-                if (hasComplete) completeCount += daySessions.filter(h => !h.partial).length;
-                days.push({ ms: dayMs, count: daySessions.length, hasComplete, hasAny, isToday: dayMs === todayStartMs, isFuture: dayMs > todayStartMs });
+            const wd = new Date(firstW.getFullYear(), firstW.getMonth(), firstW.getDate() + i * 7), ws = wd.getTime();
+            const isCur = ws === curWMs, isFut = ws > curWMs, label = isCur ? 'Nu' : `${wd.getDate()}/${wd.getMonth() + 1}`;
+            let completeCount = 0, totalCount = 0; const days = [];
+            for (let off = 0; off < 7; off++) {
+                const dm = new Date(wd.getFullYear(), wd.getMonth(), wd.getDate() + off).getTime();
+                const ds = valid.filter(h => getStartOfDayMs(new Date(h.date)) === dm);
+                const hasC = ds.some(h => !h.partial), hasA = ds.length > 0;
+                if (hasA) totalCount += ds.length; if (hasC) completeCount += ds.filter(h => !h.partial).length;
+                days.push({ ms: dm, count: ds.length, hasComplete: hasC, hasAny: hasA, isToday: dm === todayMs, isFuture: dm > todayMs });
             }
-            weeks8.push({ wStart, label, isCurrentWeek, isFutureWeek, completeCount, totalCount, days });
+            weeks8.push({ wStart: ws, label, isCurrentWeek: isCur, isFutureWeek: isFut, completeCount, totalCount, days });
         }
-
-        return { valid, daysAgo, rhythmText, currentStreak, bestStreak, avgDurSec, avgRating, favDay, favPart, plankSec, totalReps, liftedKg, weeks8 };
+        return { valid, daysAgo, rhythmText, currentStreak: curStreak, bestStreak, avgDurSec, avgRating, favDay, favPart, plankSec, totalReps, liftedKg, weeks8 };
     }
-
-    function buildStatTile(label, value, sub, accentColor) {
-        return `<div style="background:rgba(255,255,255,0.045); border:1px solid rgba(255,255,255,0.1); border-radius:13px; padding:11px 10px;"><div style="font-size:0.62rem; font-weight:800; letter-spacing:0.6px; color:var(--text-mute); margin-bottom:4px;">${label}</div><div style="font-size:1.05rem; font-weight:900; color:${accentColor}; line-height:1.15;">${value}</div><div style="font-size:0.65rem; font-weight:700; color:var(--text-soft); margin-top:3px;">${sub}</div></div>`;
+    function buildStatTile(lbl, val, sub, col) {
+        return `<div style="background:rgba(255,255,255,0.045); border:1px solid rgba(255,255,255,0.1); border-radius:13px; padding:11px 10px;"><div style="font-size:0.62rem; font-weight:800; letter-spacing:0.6px; color:var(--text-mute); margin-bottom:4px;">${lbl}</div><div style="font-size:1.05rem; font-weight:900; color:${col}; line-height:1.15;">${val}</div><div style="font-size:0.65rem; font-weight:700; color:var(--text-soft); margin-top:3px;">${sub}</div></div>`;
     }
-
     function buildWeeklyChartSvg(weeks8) {
-        const maxVal = Math.max(4, ...weeks8.map(w => w.totalCount));
-        const W = 320, H = 132, padL = 22, padR = 10, padT = 18, padB = 26;
-        const chartW = W - padL - padR, chartH = H - padT - padB;
-        const goalY = padT + chartH - (3 / maxVal) * chartH;
-        const slotW = chartW / weeks8.length, barW = Math.min(24, slotW * 0.58);
-
-        let barsSvg = '';
-        weeks8.forEach((w, idx) => {
-            const x = padL + idx * slotW + (slotW - barW) / 2;
-            const h = w.totalCount > 0 ? Math.max(6, (w.totalCount / maxVal) * chartH) : 3;
-            const y = padT + chartH - h;
+        const maxV = Math.max(4, ...weeks8.map(w => w.totalCount)), W = 320, H = 132, pL = 22, pR = 10, pT = 18, pB = 26;
+        const cW = W - pL - pR, cH = H - pT - pB, gY = pT + cH - (3 / maxV) * cH, sW = cW / weeks8.length, bW = Math.min(24, sW * 0.58);
+        let bars = '';
+        weeks8.forEach((w, i) => {
+            const x = pL + i * sW + (sW - bW) / 2, h = w.totalCount > 0 ? Math.max(6, (w.totalCount / maxV) * cH) : 3, y = pT + cH - h;
             const fill = w.completeCount >= 3 ? '#38e54d' : (w.totalCount > 0 ? '#00f0ff' : 'rgba(255,255,255,0.12)');
-            const opacity = w.totalCount > 0 ? '0.92' : (w.isFutureWeek ? '0.24' : '0.45');
-            const valLabel = w.totalCount > 0 ? `<text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">${w.totalCount}</text>` : '';
-            barsSvg += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${fill}" opacity="${opacity}" />${valLabel}<text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" fill="${w.isCurrentWeek ? '#ffc83d' : '#a99bc4'}" font-size="8.5" font-weight="700">${w.label}</text>`;
+            const op = w.totalCount > 0 ? '0.92' : (w.isFutureWeek ? '0.24' : '0.45');
+            bars += `<rect x="${x}" y="${y}" width="${bW}" height="${h}" rx="4" fill="${fill}" opacity="${op}" />${w.totalCount > 0 ? `<text x="${x + bW / 2}" y="${y - 5}" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">${w.totalCount}</text>` : ''}<text x="${x + bW / 2}" y="${H - 8}" text-anchor="middle" fill="${w.isCurrentWeek ? '#ffc83d' : '#a99bc4'}" font-size="8.5" font-weight="700">${w.label}</text>`;
         });
-        return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;"><line x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke="rgba(255,255,255,0.16)" stroke-width="1" /><line x1="${padL}" y1="${goalY}" x2="${W - padR}" y2="${goalY}" stroke="#ffc83d" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85" /><text x="${padL - 4}" y="${goalY + 3}" text-anchor="end" fill="#ffc83d" font-size="8.5" font-weight="800">3</text>${barsSvg}</svg>`;
+        return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;"><line x1="${pL}" y1="${pT + cH}" x2="${W - pR}" y2="${pT + cH}" stroke="rgba(255,255,255,0.16)" stroke-width="1" /><line x1="${pL}" y1="${gY}" x2="${W - pR}" y2="${gY}" stroke="#ffc83d" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85" /><text x="${pL - 4}" y="${gY + 3}" text-anchor="end" fill="#ffc83d" font-size="8.5" font-weight="800">3</text>${bars}</svg>`;
     }
-
-    function buildRecentTrendSvg(validSessions) {
-        const recent = validSessions.slice(-10);
-        if (recent.length === 0) return '';
-        const minsList = recent.map(h => Math.max(1, Math.round((Number(h.duration) || 0) / 60)));
-        const maxMins = Math.max(20, ...minsList);
-        const W = 320, H = 128, padL = 10, padR = 10, padT = 22, padB = 26;
-        const chartW = W - padL - padR, chartH = H - padT - padB;
-        const slotW = chartW / recent.length, barW = Math.min(22, slotW * 0.58);
-
+    function buildRecentTrendSvg(valid) {
+        const rec = valid.slice(-10); if (!rec.length) return '';
+        const mins = rec.map(h => Math.max(1, Math.round((Number(h.duration) || 0) / 60))), maxM = Math.max(20, ...mins);
+        const W = 320, H = 128, pL = 10, pR = 10, pT = 22, pB = 26, cW = W - pL - pR, cH = H - pT - pB, sW = cW / rec.length, bW = Math.min(22, sW * 0.58);
         let items = '';
-        recent.forEach((h, idx) => {
-            const m = minsList[idx];
-            const x = padL + idx * slotW + (slotW - barW) / 2;
-            const bh = Math.max(8, (m / maxMins) * chartH);
-            const y = padT + chartH - bh;
-            const d = new Date(h.date);
-            const rating = Number(h.rating) || 0;
-            items += `<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="${h.partial ? '#ff2e93' : '#00f0ff'}" opacity="0.82" /><text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" fill="${rating > 0 ? '#ffc83d' : '#d6cef0'}" font-size="8.5" font-weight="800">${rating > 0 ? rating + '★' : m + 'm'}</text><text x="${x + barW / 2}" y="${padT + chartH - 3}" text-anchor="middle" fill="#0b0518" font-size="7.5" font-weight="900">${m}m</text><text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" fill="#a99bc4" font-size="8" font-weight="700">${d.getDate()}/${d.getMonth() + 1}</text>`;
+        rec.forEach((h, i) => {
+            const m = mins[i], x = pL + i * sW + (sW - bW) / 2, bh = Math.max(8, (m / maxM) * cH), y = pT + cH - bh, d = new Date(h.date), r = Number(h.rating) || 0;
+            items += `<rect x="${x}" y="${y}" width="${bW}" height="${bh}" rx="4" fill="${h.partial ? '#ff2e93' : '#00f0ff'}" opacity="0.82" /><text x="${x + bW / 2}" y="${y - 5}" text-anchor="middle" fill="${r > 0 ? '#ffc83d' : '#d6cef0'}" font-size="8.5" font-weight="800">${r > 0 ? r + '★' : m + 'm'}</text><text x="${x + bW / 2}" y="${pT + cH - 3}" text-anchor="middle" fill="#0b0518" font-size="7.5" font-weight="900">${m}m</text><text x="${x + bW / 2}" y="${H - 8}" text-anchor="middle" fill="#a99bc4" font-size="8" font-weight="700">${d.getDate()}/${d.getMonth() + 1}</text>`;
         });
-        return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;"><line x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke="rgba(255,255,255,0.16)" stroke-width="1" />${items}</svg>`;
+        return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;"><line x1="${pL}" y1="${pT + cH}" x2="${W - pR}" y2="${pT + cH}" stroke="rgba(255,255,255,0.16)" stroke-width="1" />${items}</svg>`;
     }
-
     function buildHeatmapHtml(weeks8) {
-        const headers = ['MA', 'DI', 'WO', 'DO', 'VR', 'ZA', 'ZO'].map(d => `<div style="text-align:center; font-size:0.6rem; font-weight:800; color:var(--text-mute);">${d}</div>`).join('');
-        let rowsHtml = '';
+        const hdr = ['MA', 'DI', 'WO', 'DO', 'VR', 'ZA', 'ZO'].map(d => `<div style="text-align:center; font-size:0.6rem; font-weight:800; color:var(--text-mute);">${d}</div>`).join('');
+        let rows = '';
         weeks8.forEach(w => {
             const cells = w.days.map(day => {
-                let bg = 'rgba(255,255,255,0.06)', border = '1px solid rgba(255,255,255,0.06)';
-                if (day.hasComplete) { bg = 'linear-gradient(135deg, #2bd94c, #38e54d)'; border = '1px solid rgba(56,229,77,0.8)'; }
-                else if (day.hasAny) { bg = 'rgba(0,240,255,0.55)'; border = '1px solid rgba(0,240,255,0.85)'; }
-                else if (day.isFuture) { bg = 'rgba(255,255,255,0.02)'; border = '1px dashed rgba(255,255,255,0.06)'; }
-                if (day.isToday) border = '2px solid #ffc83d';
-                const tip = `${new Date(day.ms).toLocaleDateString('nl-BE')}: ${day.count} sessie(s)`;
-                return `<div title="${tip}" style="height:22px; border-radius:6px; background:${bg}; border:${border}; display:flex; align-items:center; justify-content:center; font-size:0.62rem; font-weight:900; color:#091810;">${day.count > 1 ? day.count : ''}</div>`;
+                let bg = 'rgba(255,255,255,0.06)', bd = '1px solid rgba(255,255,255,0.06)';
+                if (day.hasComplete) { bg = 'linear-gradient(135deg, #2bd94c, #38e54d)'; bd = '1px solid rgba(56,229,77,0.8)'; }
+                else if (day.hasAny) { bg = 'rgba(0,240,255,0.55)'; bd = '1px solid rgba(0,240,255,0.85)'; }
+                else if (day.isFuture) { bg = 'rgba(255,255,255,0.02)'; bd = '1px dashed rgba(255,255,255,0.06)'; }
+                if (day.isToday) bd = '2px solid #ffc83d';
+                return `<div title="${new Date(day.ms).toLocaleDateString('nl-BE')}: ${day.count} sessie(s)" style="height:22px; border-radius:6px; background:${bg}; border:${bd}; display:flex; align-items:center; justify-content:center; font-size:0.62rem; font-weight:900; color:#091810;">${day.count > 1 ? day.count : ''}</div>`;
             }).join('');
-            rowsHtml += `<div style="display:grid; grid-template-columns:38px repeat(7, 1fr); gap:5px; align-items:center; margin-bottom:5px;"><div style="font-size:0.62rem; font-weight:800; color:${w.isCurrentWeek ? '#ffc83d' : 'var(--text-mute)'};">${w.label}</div>${cells}</div>`;
+            rows += `<div style="display:grid; grid-template-columns:38px repeat(7, 1fr); gap:5px; align-items:center; margin-bottom:5px;"><div style="font-size:0.62rem; font-weight:800; color:${w.isCurrentWeek ? '#ffc83d' : 'var(--text-mute)'};">${w.label}</div>${cells}</div>`;
         });
-        return `<div style="display:grid; grid-template-columns:38px repeat(7, 1fr); gap:5px; margin-bottom:6px;"><div></div>${headers}</div>${rowsHtml}<div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:10px; font-size:0.64rem; font-weight:700; color:var(--text-soft);"><span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:#38e54d; vertical-align:middle; margin-right:4px;"></span>Voltooid</span><span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:rgba(0,240,255,0.65); vertical-align:middle; margin-right:4px;"></span>Gedeeltelijk</span><span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; border:2px solid #ffc83d; vertical-align:middle; margin-right:4px; box-sizing:border-box;"></span>Vandaag</span></div>`;
+        return `<div style="display:grid; grid-template-columns:38px repeat(7, 1fr); gap:5px; margin-bottom:6px;"><div></div>${hdr}</div>${rows}<div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:10px; font-size:0.64rem; font-weight:700; color:var(--text-soft);"><span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:#38e54d; vertical-align:middle; margin-right:4px;"></span>Voltooid</span><span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:rgba(0,240,255,0.65); vertical-align:middle; margin-right:4px;"></span>Gedeeltelijk</span><span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; border:2px solid #ffc83d; vertical-align:middle; margin-right:4px; box-sizing:border-box;"></span>Vandaag</span></div>`;
     }
 
     function calculateStats() {
-        const container = document.getElementById('statsContent');
-        const rankedUsers = getRankedProfiles();
-        const allExList = getAllExercises();
-        const profileExList = getProfileExercises(state.activeProfileId);
-        const workoutHistory = getWorkoutHistory(state.history);
-
-        const grandTotal = {};
-        allExList.forEach(ex => grandTotal[ex.id] = 0);
-        let totalSecondsTrained = 0, weeksHtml = '';
-
+        const cont = document.getElementById('statsContent'), rankedUsers = getRankedProfiles();
+        const allEx = getAllExercises(), profEx = getProfileExercises(state.activeProfileId), wHist = getWorkoutHistory(state.history);
+        const grand = {}; allEx.forEach(ex => grand[ex.id] = 0);
+        let totSec = 0, weeksHtml = '';
         for (let w = 1; w <= 8; w++) {
-            const workouts = workoutHistory.filter(h => h.week === w);
-            if (workouts.length === 0) continue;
-            const weekExTotals = {};
-            allExList.forEach(ex => weekExTotals[ex.id] = 0);
-            workouts.forEach(h => {
-                totalSecondsTrained += Number(h.duration) || 0;
-                const hDiff = normalizeDifficulty(h.difficulty);
-                if (Array.isArray(h.completedIds)) {
-                    h.completedIds.forEach(exId => {
-                        const exObj = getExerciseById(exId);
-                        if (exObj) { const val = getTargetValue(w, exObj, hDiff); weekExTotals[exId] += val; grandTotal[exId] += val; }
-                    });
-                } else {
-                    const rCount = h.rounds || weeklyProgression[w].rounds;
-                    profileExList.forEach(ex => { const val = getTargetValue(w, ex, hDiff) * rCount; weekExTotals[ex.id] += val; grandTotal[ex.id] += val; });
-                }
+            const ws = wHist.filter(h => h.week === w); if (!ws.length) continue;
+            const wTot = {}; allEx.forEach(ex => wTot[ex.id] = 0);
+            ws.forEach(h => {
+                totSec += Number(h.duration) || 0; const hd = normalizeDifficulty(h.difficulty);
+                if (Array.isArray(h.completedIds)) h.completedIds.forEach(id => { const o = getExerciseById(id); if (o) { const v = getTargetValue(w, o, hd); wTot[id] += v; grand[id] += v; } });
+                else { const rc = h.rounds || weeklyProgression[w].rounds; profEx.forEach(ex => { const v = getTargetValue(w, ex, hd) * rc; wTot[ex.id] += v; grand[ex.id] += v; }); }
             });
-            let rows = '';
-            allExList.forEach(ex => { if (weekExTotals[ex.id] > 0) rows += `<div class="stats-detail-row"><span>${ex.name}</span><span>${weekExTotals[ex.id]} ${ex.unit}</span></div>`; });
-            if (rows) weeksHtml += `<div class="panel-card panel-cyan"><div class="panel-header-row"><h3>WEEK ${w} — ${WEEK_TITLES[w]}</h3><span class="tap-hint">${workouts.length} SESSIE${workouts.length === 1 ? '' : 'S'}</span></div>${rows}</div>`;
+            let rows = ''; allEx.forEach(ex => { if (wTot[ex.id] > 0) rows += `<div class="stats-detail-row"><span>${ex.name}</span><span>${wTot[ex.id]} ${ex.unit}</span></div>`; });
+            if (rows) weeksHtml += `<div class="panel-card panel-cyan"><div class="panel-header-row"><h3>WEEK ${w} — ${WEEK_TITLES[w]}</h3><span class="tap-hint">${ws.length} SESSIE${ws.length === 1 ? '' : 'S'}</span></div>${rows}</div>`;
         }
-
-        const analytics = computePersonalAnalytics(grandTotal);
-        const totalCompleteSessions = workoutHistory.filter(h => !h.partial).length;
-        const totalPct = Math.min(100, (state.totalExercisesDone / getProgramTotalExercises(state.activeProfileId)) * 100);
-        const consistencyPct = Math.min(100, (totalCompleteSessions / 24) * 100);
+        const an = computePersonalAnalytics(grand), totComp = wHist.filter(h => !h.partial).length;
+        const totPct = Math.min(100, (state.totalExercisesDone / getProgramTotalExercises(state.activeProfileId)) * 100);
+        const consPct = Math.min(100, (totComp / 24) * 100);
 
         if (activeStatsTab === 'overview') {
-            const durRatingVal = analytics.avgDurSec > 0 ? formatDurationShort(analytics.avgDurSec) : '—';
-            const durRatingSub = analytics.avgRating ? `Gem. gevoel: ${analytics.avgRating} ★` : 'Gemiddelde sessieduur';
-            const extraFunVal = analytics.liftedKg > 0 ? `${analytics.liftedKg.toLocaleString('nl-BE')} kg` : formatDurationShort(analytics.plankSec);
-            const extraFunSub = analytics.liftedKg > 0 ? `10 kg halter • ${formatDurationShort(analytics.plankSec)} plank` : `In plankhouding • ${analytics.totalReps.toLocaleString('nl-BE')} herh.`;
-            const extraFunLbl = analytics.liftedKg > 0 ? 'TOTAAL GELIFT' : 'TOTALE PLANKTIJD';
-
-            const tilesHtml = `
-                <div class="panel-card panel-cyan">
-                    <div class="panel-header-row"><h3>JOUW CIJFERS</h3><span class="tap-hint">${workoutHistory.length} SESSIES • ${getStretchHistory(state.history).length} STRETCHES</span></div>
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                        ${buildStatTile('LAATSTE TRAINING', formatDaysAgoLabel(analytics.daysAgo), analytics.valid.length > 0 ? formatDateShort(analytics.valid[analytics.valid.length - 1].date) : 'Start Week 1', '#38e54d')}
-                        ${buildStatTile('JOUW RITME', analytics.rhythmText, 'Gem. tijd tussen sessies', '#00f0ff')}
-                        ${buildStatTile('WEEKREEKS (2+/WK)', `${analytics.currentStreak} wk`, `Persoonlijk record: ${analytics.bestStreak} wk`, '#ff2e93')}
-                        ${buildStatTile('GEM. DUUR & GEVOEL', durRatingVal, durRatingSub, '#ffc83d')}
-                        ${buildStatTile('FAVORIETE MOMENT', analytics.favDay, analytics.favPart ? `Meestal in de ${analytics.favPart}` : 'Nog te bepalen', '#00f0ff')}
-                        ${buildStatTile(extraFunLbl, extraFunVal, extraFunSub, '#38e54d')}
-                    </div>
-                </div>`;
-
-            const heatmapCardHtml = `<div class="panel-card"><div class="panel-header-row"><h3 style="color:var(--accent-green);">TRAININGSKALENDER (8 WEKEN)</h3><span class="tap-hint">RITME</span></div>${buildHeatmapHtml(analytics.weeks8)}</div>`;
-            const weeklyChartHtml = `<div class="panel-card panel-cyan"><div class="panel-header-row"><h3>TRAININGEN PER WEEK</h3><span class="tap-hint">DOEL: 3 / WEEK</span></div>${buildWeeklyChartSvg(analytics.weeks8)}</div>`;
-            const trendCardHtml = analytics.valid.length > 0 ? `<div class="panel-card"><div class="panel-header-row"><h3 style="color:var(--accent-pink);">LAATSTE ${Math.min(10, analytics.valid.length)} TRAININGEN</h3><span class="tap-hint">DUUR &amp; ★</span></div>${buildRecentTrendSvg(analytics.valid)}</div>` : '';
-            const skillsHtml = `<div class="panel-card panel-gold"><div class="panel-header-row"><h3 style="color:var(--accent-gold);">PROGRAMMA-VOORTGANG</h3><span class="tap-hint">${totalCompleteSessions} / 24 VOLTOOID</span></div>${buildSkillBar('BUIK & CORE', totalPct, 'var(--accent-green)')}${buildSkillBar('BENEN & STABILITEIT', totalPct, 'var(--accent-cyan)')}${buildSkillBar('BOVENLICHAAM & RUG', totalPct, 'var(--accent-gold)')}${buildSkillBar('CONSISTENTIE', consistencyPct, 'var(--accent-pink)')}</div>`;
-
-            let rankRows = '';
-            rankedUsers.forEach((item, i) => {
-                const { meta, metrics, info } = item;
-                const isMe = meta.id === state.activeProfileId;
-                rankRows += `<div class="rank-row ${isMe ? 'is-me' : ''}"><div class="rank-left"><div class="rank-pos">${i === 0 && metrics.exercisesDone > 0 ? '👑' : '#' + (i + 1)}</div><div><div class="rank-name" style="color:${meta.color};">${meta.name}${isMe ? ' (JIJ)' : ''}</div><div class="rank-sub-row">${metrics.thisWeekCount}/3 DEZE WEEK • ${formatDurationShort(metrics.totalSeconds)} TOTAAL</div></div></div><div class="rank-right"><div class="stats-val-gold">LVL ${info.level}</div><div class="rank-right-sub">${metrics.totalSessions} SESSIES</div></div></div>`;
+            const dv = an.avgDurSec > 0 ? formatDurationShort(an.avgDurSec) : '—', ds = an.avgRating ? `Gem. gevoel: ${an.avgRating} ★` : 'Gemiddelde sessieduur';
+            const fv = an.liftedKg > 0 ? `${an.liftedKg.toLocaleString('nl-BE')} kg` : formatDurationShort(an.plankSec);
+            const fs = an.liftedKg > 0 ? `10 kg halter • ${formatDurationShort(an.plankSec)} plank` : `In plankhouding • ${an.totalReps.toLocaleString('nl-BE')} herh.`;
+            const tiles = `<div class="panel-card panel-cyan"><div class="panel-header-row"><h3>JOUW CIJFERS</h3><span class="tap-hint">${wHist.length} SESSIES • ${getStretchHistory(state.history).length} STRETCHES</span></div><div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">${buildStatTile('LAATSTE TRAINING', formatDaysAgoLabel(an.daysAgo), an.valid.length ? formatDateShort(an.valid[an.valid.length - 1].date) : 'Start Week 1', '#38e54d')}${buildStatTile('JOUW RITME', an.rhythmText, 'Gem. tijd tussen sessies', '#00f0ff')}${buildStatTile('WEEKREEKS (2+/WK)', `${an.currentStreak} wk`, `Persoonlijk record: ${an.bestStreak} wk`, '#ff2e93')}${buildStatTile('GEM. DUUR & GEVOEL', dv, ds, '#ffc83d')}${buildStatTile('FAVORIETE MOMENT', an.favDay, an.favPart ? `Meestal in de ${an.favPart}` : 'Nog te bepalen', '#00f0ff')}${buildStatTile(an.liftedKg > 0 ? 'TOTAAL GELIFT' : 'TOTALE PLANKTIJD', fv, fs, '#38e54d')}</div></div>`;
+            const hm = `<div class="panel-card"><div class="panel-header-row"><h3 style="color:var(--accent-green);">TRAININGSKALENDER (8 WEKEN)</h3><span class="tap-hint">RITME</span></div>${buildHeatmapHtml(an.weeks8)}</div>`;
+            const wc = `<div class="panel-card panel-cyan"><div class="panel-header-row"><h3>TRAININGEN PER WEEK</h3><span class="tap-hint">DOEL: 3 / WEEK</span></div>${buildWeeklyChartSvg(an.weeks8)}</div>`;
+            const tr = an.valid.length ? `<div class="panel-card"><div class="panel-header-row"><h3 style="color:var(--accent-pink);">LAATSTE ${Math.min(10, an.valid.length)} TRAININGEN</h3><span class="tap-hint">DUUR &amp; ★</span></div>${buildRecentTrendSvg(an.valid)}</div>` : '';
+            const sk = `<div class="panel-card panel-gold"><div class="panel-header-row"><h3 style="color:var(--accent-gold);">PROGRAMMA-VOORTGANG</h3><span class="tap-hint">${totComp} / 24 VOLTOOID</span></div>${buildSkillBar('BUIK & CORE', totPct, 'var(--accent-green)')}${buildSkillBar('BENEN & STABILITEIT', totPct, 'var(--accent-cyan)')}${buildSkillBar('BOVENLICHAAM & RUG', totPct, 'var(--accent-gold)')}${buildSkillBar('CONSISTENTIE', consPct, 'var(--accent-pink)')}</div>`;
+            let rRows = '';
+            rankedUsers.forEach((it, i) => {
+                const { meta, metrics, info } = it, isMe = meta.id === state.activeProfileId;
+                rRows += `<div class="rank-row ${isMe ? 'is-me' : ''}"><div class="rank-left"><div class="rank-pos">${i === 0 && metrics.exercisesDone > 0 ? '👑' : '#' + (i + 1)}</div><div><div class="rank-name" style="color:${meta.color};">${meta.name}${isMe ? ' (JIJ)' : ''}</div><div class="rank-sub-row">${metrics.thisWeekCount}/3 DEZE WEEK • ${formatDurationShort(metrics.totalSeconds)} TOTAAL</div></div></div><div class="rank-right"><div class="stats-val-gold">LVL ${info.level}</div><div class="rank-right-sub">${metrics.totalSessions} SESSIES</div></div></div>`;
             });
-            const compactGroupHtml = `<div class="panel-card" style="opacity:0.9;"><div class="panel-header-row"><h3 style="color:var(--text-soft);">GROEPSOVERZICHT</h3><span class="tap-hint">DEZE WEEK</span></div>${rankRows}</div>`;
-
-            container.innerHTML = tilesHtml + heatmapCardHtml + weeklyChartHtml + trendCardHtml + skillsHtml + compactGroupHtml;
+            cont.innerHTML = tiles + hm + wc + tr + sk + `<div class="panel-card" style="opacity:0.9;"><div class="panel-header-row"><h3 style="color:var(--text-soft);">GROEPSOVERZICHT</h3><span class="tap-hint">DEZE WEEK</span></div>${rRows}</div>`;
             return;
         }
 
-        if (workoutHistory.length === 0) {
-            container.innerHTML = '<div class="panel-card" style="text-align:center; padding:26px; color:var(--text-mute);">Nog geen trainingen opgeslagen. Start Week 1 om je geschiedenis op te bouwen!</div>';
-            return;
-        }
+        if (!wHist.length) { cont.innerHTML = '<div class="panel-card" style="text-align:center; padding:26px; color:var(--text-mute);">Nog geen trainingen opgeslagen. Start Week 1 om je geschiedenis op te bouwen!</div>'; return; }
 
-        const indexedLogs = state.history
-            .map((h, idx) => ({ h, idx }))
-            .filter(({ h }) => h && h.type !== 'stretch')
-            .sort((a, b) => new Date(b.h.date || 0) - new Date(a.h.date || 0));
-
+        const logs = state.history.map((h, idx) => ({ h, idx })).filter(({ h }) => h && h.type !== 'stretch').sort((a, b) => new Date(b.h.date || 0) - new Date(a.h.date || 0));
         let logCards = '';
-        indexedLogs.forEach(({ h, idx }) => {
-            const hDiff = normalizeDifficulty(h.difficulty);
-            const diffTxt = hDiff !== 1 ? ` • ${DIFF_LABELS[hDiff]}` : '';
-            const statusBadge = h.partial
-                ? `<span class="log-badge partial">Gedeeltelijk${typeof h.stepsDone === 'number' && h.totalSteps ? ' ' + h.stepsDone + '/' + h.totalSteps : ''}</span>`
-                : `<span class="log-badge done">Voltooid</span>`;
-            const coreBadge = h.coreOnly ? `<span class="log-badge core">Alleen Core</span>` : '';
-            const rating = Number(h.rating) || 0;
-            const starsRow = rating > 0 ? `<div class="log-stars">${'★'.repeat(rating)}<span style="opacity:0.22;">${'★'.repeat(5 - rating)}</span></div>` : '';
-            const noteRow = h.note ? `<div class="log-note">${escapeHtml(h.note)}</div>` : '';
-            logCards += `<div class="log-card"><div class="log-top"><div><div class="log-main"><span>Week ${h.week} • ${formatDurationShort(h.duration)}</span>${statusBadge}${coreBadge}</div><div class="log-sub">${formatDateShort(h.date)} • ${h.rounds || weeklyProgression[h.week].rounds} rondes${diffTxt}</div></div><button class="btn-del-log" onclick="handleDeleteSession(${idx}, this)" title="Verwijder training">🗑️</button></div>${starsRow}${noteRow}</div>`;
+        logs.forEach(({ h, idx }) => {
+            const hd = normalizeDifficulty(h.difficulty), dt = hd !== 1 ? ` • ${DIFF_LABELS[hd]}` : '';
+            const sb = h.partial ? `<span class="log-badge partial">Gedeeltelijk${typeof h.stepsDone === 'number' && h.totalSteps ? ' ' + h.stepsDone + '/' + h.totalSteps : ''}</span>` : `<span class="log-badge done">Voltooid</span>`;
+            const cb = h.coreOnly ? `<span class="log-badge core">Alleen Core</span>` : '';
+            const rt = Number(h.rating) || 0, sr = rt > 0 ? `<div class="log-stars">${'★'.repeat(rt)}<span style="opacity:0.22;">${'★'.repeat(5 - rt)}</span></div>` : '';
+            const nr = h.note ? `<div class="log-note">${escapeHtml(h.note)}</div>` : '';
+            logCards += `<div class="log-card"><div class="log-top"><div><div class="log-main"><span>Week ${h.week} • ${formatDurationShort(h.duration)}</span>${sb}${cb}</div><div class="log-sub">${formatDateShort(h.date)} • ${h.rounds || weeklyProgression[h.week].rounds} rondes${dt}</div></div><div style="display:flex; gap:6px; align-items:center;"><button class="btn-del-log" style="border-color:rgba(0,240,255,0.4); color:#00f0ff;" onclick="openHistorySummaryCard(${idx})" title="Opslaan als foto">📸</button><button class="btn-del-log" onclick="handleDeleteSession(${idx}, this)" title="Verwijder training">🗑️</button></div></div>${sr}${nr}</div>`;
         });
-        const logsHtml = `<div class="panel-card"><div class="panel-header-row"><h3 style="color:var(--accent-pink);">TRAININGSGESCHIEDENIS</h3><span class="tap-hint">${workoutHistory.length} SESSIES</span></div>${logCards}</div>`;
+        const logsHtml = `<div class="panel-card"><div class="panel-header-row"><h3 style="color:var(--accent-pink);">TRAININGSGESCHIEDENIS</h3><span class="tap-hint">${wHist.length} SESSIES</span></div>${logCards}</div>`;
 
-        const grandList = [...profileExList];
-        allExList.forEach(ex => { if (grandTotal[ex.id] > 0 && !grandList.some(item => item.id === ex.id)) grandList.push(ex); });
-        let grandRows = '';
-        grandList.forEach(ex => { grandRows += `<div class="stats-detail-row"><span>${ex.name}</span><span class="stats-val-gold">${grandTotal[ex.id]} ${ex.unit}</span></div>`; });
-        const grandHtml = `<div class="panel-card"><div class="panel-header-row"><h3 style="color:var(--accent-pink);">TOTAAL ALLER TIJDEN</h3></div><div class="stats-time-big">⏱️ ${formatDurationShort(totalSecondsTrained)}</div>${grandRows}</div>`;
-
-        container.innerHTML = logsHtml + grandHtml + weeksHtml;
+        const gList = [...profEx]; allEx.forEach(ex => { if (grand[ex.id] > 0 && !gList.some(it => it.id === ex.id)) gList.push(ex); });
+        let gRows = ''; gList.forEach(ex => { gRows += `<div class="stats-detail-row"><span>${ex.name}</span><span class="stats-val-gold">${grand[ex.id]} ${ex.unit}</span></div>`; });
+        cont.innerHTML = logsHtml + `<div class="panel-card"><div class="panel-header-row"><h3 style="color:var(--accent-pink);">TOTAAL ALLER TIJDEN</h3></div><div class="stats-time-big">⏱️ ${formatDurationShort(totSec)}</div>${gRows}</div>` + weeksHtml;
     }
 
     /* ================= INIT ================= */
-    function initApp() {
-        loadLocalCache();
-        renderProfileGrid();
-        refreshProfilesFromCloud();
-    }
+    function initApp() { loadLocalCache(); renderProfileGrid(); refreshProfilesFromCloud(); }
     initApp();
 </script>
 </body>
